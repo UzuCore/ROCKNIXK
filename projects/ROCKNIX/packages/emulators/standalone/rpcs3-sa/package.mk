@@ -2,7 +2,7 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="rpcs3-sa"
-PKG_VERSION="58317c9350983d71f18df2b0a346433161d6b13c"
+PKG_VERSION="6ecaa5607ad51159291a82ba78d54fae2fcb8f35"
 PKG_LICENSE="GPL-2.0-or-later.txt"
 PKG_SITE="https://github.com/RPCS3/rpcs3"
 PKG_URL="${PKG_SITE}.git"
@@ -51,7 +51,7 @@ makeinstall_target() {
   mkdir -p ${INSTALL}/usr/bin
     DESTDIR=${INSTALL} cmake --install ${PKG_BUILD}/.${TARGET_NAME}
     mv ${INSTALL}/usr/bin/rpcs3 ${INSTALL}/usr/bin/rpcs3-sa
-    cp -a ${PKG_DIR}/scripts/start_rpcs3.sh ${INSTALL}/usr/bin
+    install -Dm755 ${PKG_DIR}/scripts/start_rpcs3.sh ${INSTALL}/usr/bin/start_rpcs3.sh
 
   mkdir -p ${INSTALL}/usr/config/rpcs3
     cp -aL ${PKG_DIR}/config/${DEVICE}/* ${INSTALL}/usr/config/rpcs3
