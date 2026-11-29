@@ -179,6 +179,19 @@
         <image>./images/heroic.svg</image>
     </game>
     <game>
+        <path>./Start AetherSX2.sh</path>
+        <name>Start AetherSX2</name>
+        <desc>Opens the AetherSX2 GUI (PS2) to enable global configuration changes to be made directly to the emulator. It's recommended to have a mouse 
+and keyboard to modify settings.</desc>
+        <developer>ROCKNIX</developer>
+        <publisher>ROCKNIX</publisher>
+        <rating>5.0</rating>
+        <releasedate>2021</releasedate>
+        <genre>Emulator</genre>
+        <players>1</players>
+        <image>./images/aethersx2.svg</image>
+    </game>
+    <game>
         <path>./Start Azahar.sh</path>
         <name>Azahar 실행</name>
         <desc>Nintendo 3DS 에뮬레이터 Azahar의 설정 화면을 엽니다. 게임패드로 마우스를 조작할 수 있지만 세부 설정에는 마우스와 키보드 사용을 권장합니다.</desc>

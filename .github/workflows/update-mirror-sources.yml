@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: [RK3326, RK3399, RK3566, RK3576, RK3588, H700, S922X, SM8250, SM8550, SM8650, SM8750, SM6115, SM4450, T618, SDM845]
+        device: [RK3326, RK3399, RK3566, RK3576, RK3588, H700, S922X, SM8250, SM8550, SM8650, SM8750, SM6115, SM4450, SM6450, T618, SDM845]
     steps:
       - name: Maximize build space
         uses: justinthelaw/maximize-github-runner-space@v0.9.0
@@ -84,7 +84,7 @@ jobs:
           merge-multiple: true
           path: collected-sources/
       - name: print number of downloaded artifacts
-        run: find collected-sources/ -type f \( -name "*.tar.gz" -o -name "*.tar.xz" -o -name "*.tgz" -o -name "*.tar.bz2" -o -name "*.deb" -o -name "*.tar.zst" \) | wc -l
+        run: find collected-sources/ -type f \( -name "*.tar.gz" -o -name "*.tar.xz" -o -name "*.tgz" -o -name "*.tar.bz2" -o -name "*.deb" -o -name "*.tar.zst" -o -name "*.AppImage" \) | wc -l
       - name: Find missing artifacts
         id: find_missing
         run: |
@@ -95,7 +95,7 @@ jobs:
           from pathlib import Path
 
           groups = {}
-          suffixes = (".tar.gz", ".tar.xz", ".tgz", ".tar.bz2", ".deb", ".tar.zst")
+          suffixes = (".tar.gz", ".tar.xz", ".tgz", ".tar.bz2", ".deb", ".tar.zst", ".AppImage")
           for path in sorted(Path("collected-sources").rglob("*")):
               if path.is_file() and path.name.endswith(suffixes):
                   if path.stat().st_size == 0:
