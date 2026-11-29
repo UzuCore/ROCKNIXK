@@ -1,0 +1,11 @@
+--- a/rpcs3/Emu/Cell/SPUNativeCode.cpp
++++ b/rpcs3/Emu/Cell/SPUNativeCode.cpp
+@@ -147,7 +147,7 @@
+ 		// flushed denormal)", -0 and NaNs following the recompiler's formula exactly
+ 		inline uint32x4_t clamp_below_zero(uint32x4_t x)
+ 		{
+-			const uint32x4_t below = vbicq_u32(vreinterpretq_u32_s32(vcltzq_s32(vreinterpretq_s32_u32(x))), fcmeq_zero(x));
++			const uint32x4_t below = vbicq_u32(vcltzq_s32(vreinterpretq_s32_u32(x)), fcmeq_zero(x));
+ 			return vbicq_u32(x, below);
+ 		}
+ 

@@ -1,0 +1,14 @@
+--- a/rpcs3/Emu/RSX/GL/GLPresent.cpp
++++ b/rpcs3/Emu/RSX/GL/GLPresent.cpp
+@@ -18,7 +18,11 @@
+ extern atomic_t<bool> g_user_asked_for_screenshot;
+ extern atomic_t<recording_mode> g_recording_mode;
+ // android/src/armsx3-core.cpp: Cardboard VR, packed (see _armsx3_setCardboardVr)
++#ifdef __ANDROID__
+ extern atomic_t<u32> g_cardboard_vr;
++#else
++static atomic_t<u32> g_cardboard_vr{0};
++#endif
+ 
+ namespace gl
+ {
