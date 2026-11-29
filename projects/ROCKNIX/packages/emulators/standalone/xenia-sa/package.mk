@@ -2,7 +2,7 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="xenia-sa"
-PKG_VERSION="c885006936a378169ddfbb37dd04497a822eedce"
+PKG_VERSION="19a9d5b274573f6766ed411e4fccddd6db7e9c06" # 20261127.1
 PKG_LICENSE="BSD-3-Clause"
 PKG_SITE="https://github.com/has207/xenia-edge"
 PKG_URL="${PKG_SITE}.git"

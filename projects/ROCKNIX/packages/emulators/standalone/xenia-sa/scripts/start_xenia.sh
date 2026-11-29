@@ -93,4 +93,9 @@ if [ -n "${ROM}" ]; then
   ARGS+=("${ROM}")
 fi
 
+if [ -r /usr/share/turnip/turnip-env.sh ]; then
+  . /usr/share/turnip/turnip-env.sh
+  rocknix_turnip_apply xenia "$(get_setting turnip_driver "${PLATFORM}" "${GAME}")"
+fi
+
 /usr/bin/xenia_edge "${ARGS[@]}"
