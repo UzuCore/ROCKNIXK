@@ -43,6 +43,11 @@ on:
       SM4450:
         default: false
         type: boolean
+      SM6450:
+        description: 'SM6450'
+        required: false
+        default: false
+        type: boolean
   workflow_call:
     inputs:
       build_type:
@@ -97,7 +102,7 @@ jobs:
           import json
           import os
 
-          devices = "RK3326 RK3399 RK3566 RK3576 RK3588 S922X H700 SM8250 SM8550 SM8650 SM8750 SM6115 SM4450 T618 SDM845".split()
+          devices = "RK3326 RK3399 RK3566 RK3576 RK3588 S922X H700 SM8250 SM8550 SM8650 SM8750 SM6115 SM4450 SM6450 T618 SDM845".split()
           build_type = os.environ["BUILD_TYPE"].split(" - ", 1)[0]
           if os.environ["EVENT_NAME"] == "schedule":
               scheduled = os.environ.get("SCHEDULE_DEVICES", "")

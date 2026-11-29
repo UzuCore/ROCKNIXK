@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="armsx2-sa"
-PKG_VERSION="ce3743fa039f9aea4c53e4f2fd7d200043dc86ab"
-PKG_SHA256="3745c342a45951bdc3101a5bf70338f63ae012f24119e55bcd3d0df50cbdbf10"
+PKG_VERSION="2.9.7"
+PKG_SHA256="3041bf67b2105d5f405f27c0ae7f6551eb092ad872a1632fd5f4c4671e52e98e"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/ARMSX2/ARMSX2"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
@@ -16,7 +16,7 @@ if [ "${DEVICE}" = "T618" ]; then
   PKG_DEPENDS_TARGET+=" scummvm-sa"
 fi
 
-PATCHES_URL="https://github.com/PCSX2/pcsx2_patches/releases/download/latest/patches.zip"
+PATCHES_URL="https://github.com/PCSX2/pcsx2_patches/releases/latest/download/patches.zip"
 
 get_graphicdrivers
 
@@ -37,7 +37,7 @@ esac
 pre_configure_target() {
   PCSX2_CMAKE_BASE=(
     # Reported version
-    -DARMSX2_VERSION=2.9.1
+    -DARMSX2_VERSION=2.9.7
     -DCMAKE_BUILD_TYPE=Release
     # Release builds don't need the unit tests or the recompiler test hooks
     -DENABLE_TESTS=OFF
