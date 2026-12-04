@@ -63,7 +63,7 @@
     FIRMWARE="extra-firmware"
 
   # Additional packages to install
-    ADDITIONAL_PACKAGES="gamepadcalibration inputplumber openabl"
+    ADDITIONAL_PACKAGES="gamepadcalibration inputplumber openabl rocknix-turnip-selector armsx2-turnip"
 
   # Debug tty path
     DEBUG_TTY="/dev/ttyMSM0"

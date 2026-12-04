@@ -1,0 +1,112 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+set -eu
+
+CONFIG_DIR="${TURNIP_SELECTION_DIR:-/storage/.config/turnip-drivers}"
+DRIVER_DIR="${TURNIP_DRIVER_ROOT:-/usr/share/turnip}"
+
+usage() {
+  echo "Usage: turnip-select list | status | get <emu> | set <emu> <stock|rocknix|elite|armsx2> | reset <emu> | run <driver> -- <command...>"
+  echo "Emulators: rpcs3 armsx3 armsx2 xenia eden steam banananative peanuts-native hakux sm2-emu lichii hokkaido"
+}
+
+valid_emulator() {
+  case "$1" in
+    rpcs3|armsx3|armsx2|xenia|eden|steam|banananative|peanuts-native|hakux|sm2-emu|lichii|hokkaido) return 0 ;;
+    *) echo "Unsupported emulator: $1" >&2; return 1 ;;
+  esac
+}
+
+valid_driver() {
+  case "$1" in
+    stock|rocknix|elite|armsx2) return 0 ;;
+    *) echo "Unsupported Turnip driver: $1" >&2; return 1 ;;
+  esac
+}
+
+available() {
+  case "$1" in
+    stock) [ -r /usr/share/vulkan/icd.d/freedreno_icd.aarch64.json ] ;;
+    rocknix|elite|armsx2)
+      [ -s "${DRIVER_DIR}/$1/libvulkan_freedreno.so" ] &&
+        [ -r "${DRIVER_DIR}/$1/freedreno_icd.aarch64.json" ]
+      ;;
+  esac
+}
+
+selection() {
+  if [ -r "${CONFIG_DIR}/$1" ]; then
+    IFS= read -r choice < "${CONFIG_DIR}/$1" || :
+    if valid_driver "${choice:-stock}" 2>/dev/null; then
+      echo "${choice:-stock}"
+      return
+    fi
+  fi
+  echo stock
+}
+
+set_env() {
+  if ! available "$1"; then
+    echo "Turnip driver '$1' is not installed" >&2
+    return 1
+  fi
+  if [ "$1" = stock ]; then
+    unset VK_DRIVER_FILES VK_ICD_FILENAMES
+  else
+    VK_DRIVER_FILES="${DRIVER_DIR}/$1/freedreno_icd.aarch64.json"
+    VK_ICD_FILENAMES="${VK_DRIVER_FILES}"
+    export VK_DRIVER_FILES VK_ICD_FILENAMES
+  fi
+}
+
+action="${1:-}"
+[ "$#" -gt 0 ] && shift
+case "${action}" in
+  list)
+    for driver in stock rocknix elite armsx2; do
+      if available "${driver}"; then
+        printf '%-10s installed\n' "${driver}"
+      else
+        printf '%-10s unavailable\n' "${driver}"
+      fi
+    done
+    ;;
+  status)
+    for emulator in rpcs3 armsx3 armsx2 xenia eden steam banananative peanuts-native hakux sm2-emu lichii hokkaido; do
+      printf '%-10s %s\n' "${emulator}" "$(selection "${emulator}")"
+    done
+    ;;
+  get)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    valid_emulator "$1"
+    selection "$1"
+    ;;
+  set)
+    [ "$#" -eq 2 ] || { usage >&2; exit 2; }
+    valid_emulator "$1"
+    valid_driver "$2"
+    available "$2" || { echo "Driver '$2' is not installed" >&2; exit 1; }
+    mkdir -p "${CONFIG_DIR}"
+    temp="${CONFIG_DIR}/.$1.$$"
+    (umask 077; printf '%s\n' "$2" > "${temp}") || exit 1
+    mv -f "${temp}" "${CONFIG_DIR}/$1"
+    echo "$1: $2"
+    ;;
+  reset)
+    [ "$#" -eq 1 ] || { usage >&2; exit 2; }
+    valid_emulator "$1"
+    rm -f "${CONFIG_DIR}/$1"
+    echo "$1: stock (default)"
+    ;;
+  run)
+    [ "$#" -ge 3 ] && [ "$2" = "--" ] || { usage >&2; exit 2; }
+    valid_driver "$1"
+    set_env "$1"
+    shift 2
+    exec "$@"
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

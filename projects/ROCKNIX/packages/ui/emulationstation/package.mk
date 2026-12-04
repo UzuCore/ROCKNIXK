@@ -108,6 +108,16 @@ EOF
   esac
 
   case "${DEVICE}" in
+    SM8750) ;;
+    SM8250|SM8550|SM8650)
+      xmlstarlet ed --inplace -d '//emulator[not(@name="peanuts-native")]//feature[@name="turnip driver"]' ${INSTALL}/usr/config/emulationstation/es_features.cfg
+      ;;
+    *)
+      xmlstarlet ed --inplace -d '//feature[@name="turnip driver"]' ${INSTALL}/usr/config/emulationstation/es_features.cfg
+      ;;
+  esac
+
+  case "${DEVICE}" in
     SM8250|SM8550)
       xmlstarlet ed --inplace -d '//emulator[@name="hakux"]//feature[@name="turnip driver"]' ${INSTALL}/usr/config/emulationstation/es_features.cfg
       ;;
