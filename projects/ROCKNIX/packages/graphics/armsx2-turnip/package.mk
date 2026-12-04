@@ -2,8 +2,8 @@
 # Copyright (C) 2026-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="armsx2-turnip"
-PKG_VERSION="axfl3-005"
-PKG_SHA256="4553139ab48ecd98f632fda6b54c0865378ebc709b924de505c14ca14a2053cd"
+PKG_VERSION="axfl3-007"
+PKG_SHA256="3eaf04dd6a73487ba9792fce062185132ee834418c824c247c2babb54518dce1"
 PKG_LICENSE="MIT"
 PKG_SITE="https://github.com/bmdhacks/armsx2-turnip"
 PKG_URL="${PKG_SITE}/releases/download/${PKG_VERSION}/turnip-${PKG_VERSION}-aarch64.tar.gz"
