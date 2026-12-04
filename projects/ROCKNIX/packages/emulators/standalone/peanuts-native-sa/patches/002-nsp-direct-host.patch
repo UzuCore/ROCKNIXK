@@ -1,0 +1,24 @@
+--- a/linux/host/CMakeLists.txt
++++ b/linux/host/CMakeLists.txt
+@@ -38,6 +38,12 @@
+ file(GLOB HOST_ANDROID_C CONFIGURE_DEPENDS ${HOST}/android/*.c)
+ list(REMOVE_ITEM HOST_ANDROID_C ${HOST}/android/jni_android.c)   # no Java launcher
+ list(APPEND HOST_C ${HOST_ANDROID_C})
++set(NSP_C ${ROOT}/dm/peanuts/peanuts_nsp.c
++          ${ROOT}/dm/peanuts/import/nx_nca.c
++          ${ROOT}/dm/peanuts/import/nx_crypto.c
++          ${ROOT}/dm/peanuts/import/nx_lz4.c)
++set_source_files_properties(${NSP_C} PROPERTIES COMPILE_OPTIONS -O2)
++list(APPEND HOST_C ${NSP_C})
+ file(GLOB GFX_C CONFIGURE_DEPENDS ${GFX}/*.c ${GFX}/nvn/*.c ${GFX}/tex/*.c ${GFX}/vk_android/*.c)
+ option(NX_LSFG "Lossless Scaling frame generation (GPL-3.0-or-later)" ON)
+ if(NX_LSFG)
+@@ -81,7 +87,7 @@
+ # run time: a libSDL3.so.0 in lib/ next to the binary wins, else the system one
+ set_target_properties(nxhost PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "\$ORIGIN/lib")
+ target_include_directories(nxhost PRIVATE ${GEN_INC} ${GEN} ${PROFILE_DIR} ${GFX}/nvn/include ${TP}/vulkan-headers/include ${TP}/libvpx ${TP}/libvpx/config ${TP}/dav1d/include ${TP}/stb_vorbis ${HOST} ${NX_COOP_VENDOR_DIR})
+-target_compile_definitions(nxhost PRIVATE _GNU_SOURCE __ANDROID__=1 __ANDROID_API__=33 NX_LINUX=1 main=nx_host_main DM_NUP_ZSTD NX_COOP_VENDOR=${NX_COOP_VENDOR} $<$<BOOL:${NX_LSFG}>:NX_LSFG>)
++target_compile_definitions(nxhost PRIVATE _GNU_SOURCE __ANDROID__=1 __ANDROID_API__=33 NX_LINUX=1 main=nx_host_main DM_NUP_ZSTD DM_NSP_DIRECT NX_COOP_VENDOR=${NX_COOP_VENDOR} $<$<BOOL:${NX_LSFG}>:NX_LSFG>)
+ target_compile_options(nxhost PRIVATE -O1 -g -Wall -Wno-unused-function -Wno-format -Wno-builtin-macro-redefined -fvisibility=hidden -include ${SHIM}/include/nx_linux_compat.h)
+ file(GLOB VKA_C ${GFX}/vk_android/*.c)
+ set_source_files_properties(${VKA_C} PROPERTIES COMPILE_OPTIONS -O2)

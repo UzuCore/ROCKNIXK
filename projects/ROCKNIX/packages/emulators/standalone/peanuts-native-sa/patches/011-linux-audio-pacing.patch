@@ -1,0 +1,146 @@
+diff --git a/linux/shim/shim_aaudio.c b/linux/shim/shim_aaudio.c
+--- a/linux/shim/shim_aaudio.c
++++ b/linux/shim/shim_aaudio.c
+@@ -3,9 +3,10 @@
+ #include <SDL3/SDL.h>
+ #include <stdatomic.h>
+ #include <stdlib.h>
+-enum { BURST = 256, CAPACITY = 4096 };
++#include <stdio.h>
++enum { DEFAULT_BURST = 1024, CAPACITY = 4096 };
+ struct AAudioStreamBuilderStruct { int rate, ch; AAudioStream_dataCallback data; AAudioStream_errorCallback err; void *data_ctx, *err_ctx; };
+-struct AAudioStreamStruct { SDL_AudioStream *s; int rate, ch, buffer; _Atomic int state; AAudioStream_dataCallback data; void *data_ctx; int16_t *buf; };
++struct AAudioStreamStruct { SDL_AudioStream *s; int rate, ch, burst, buffer; _Atomic int state; AAudioStream_dataCallback data; void *data_ctx; int16_t *buf; };
+ const char *AAudio_convertResultToText(aaudio_result_t r) {
+     switch (r) { case AAUDIO_OK: return "AAUDIO_OK"; case AAUDIO_ERROR_DISCONNECTED: return "AAUDIO_ERROR_DISCONNECTED"; case AAUDIO_ERROR_NO_SERVICE: return "AAUDIO_ERROR_NO_SERVICE (SDL has no audio device)";
+     case AAUDIO_ERROR_NO_MEMORY: return "AAUDIO_ERROR_NO_MEMORY"; case AAUDIO_ERROR_INVALID_STATE: return "AAUDIO_ERROR_INVALID_STATE"; case AAUDIO_ERROR_TIMEOUT: return "AAUDIO_ERROR_TIMEOUT"; }
+@@ -42,11 +43,26 @@
+     if (!atomic_exchange(&inited, 1)) { SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "512"); SDL_SetHint(SDL_HINT_AUDIO_DEVICE_STREAM_NAME, "Banana Native"); }
+     if (!SDL_WasInit(SDL_INIT_AUDIO) && !SDL_InitSubSystem(SDL_INIT_AUDIO)) return AAUDIO_ERROR_NO_SERVICE;
+     AAudioStream *s = calloc(1, sizeof *s); if (!s) return AAUDIO_ERROR_NO_MEMORY;
+-    s->rate = b->rate ? b->rate : 48000; s->ch = b->ch; s->buffer = 4 * BURST; s->data = b->data; s->data_ctx = b->data_ctx;
++    s->rate = b->rate ? b->rate : 48000; s->ch = b->ch; s->burst = DEFAULT_BURST; s->buffer = CAPACITY; s->data = b->data; s->data_ctx = b->data_ctx;
+     s->buf = malloc((size_t)CAPACITY * 2 * s->ch);
+     SDL_AudioSpec spec = {SDL_AUDIO_S16, s->ch, s->rate};
+     s->s = s->buf ? SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, feed, s) : NULL;   // the device starts paused
+     if (!s->s) { free(s->buf); free(s); return AAUDIO_ERROR_NO_SERVICE; }
++    // SDL reports hardware frames at the hardware rate; callbacks request
++    // source frames at s->rate (PCM16), possibly through SDL's resampler.
++    SDL_AudioSpec device_spec = {0};
++    int device_frames = 0;
++    SDL_AudioDeviceID device = SDL_GetAudioStreamDevice(s->s);
++    bool queried = device && SDL_GetAudioDeviceFormat(device, &device_spec, &device_frames)
++                   && device_frames > 0 && device_spec.freq > 0;
++    if (queried) {
++        int64_t n = ((int64_t)device_frames * s->rate + device_spec.freq - 1) / device_spec.freq;
++        s->burst = n < 1 ? 1 : n > CAPACITY ? CAPACITY : (int)n;
++    }
++    const char *driver = SDL_GetCurrentAudioDriver();
++    fprintf(stderr, "[front] SDL audio: %s, device %d Hz / %d frames, source %d Hz / burst %d frames (%s)\n",
++            driver ? driver : "unknown", device_spec.freq, device_frames, s->rate, s->burst,
++            queried ? "device format" : "conservative fallback");
+     atomic_store(&s->state, AAUDIO_STREAM_STATE_OPEN);
+     *out = s; return AAUDIO_OK;
+ }
+@@ -56,10 +72,10 @@
+ aaudio_result_t AAudioStream_requestStop(AAudioStream *s) { if (!SDL_PauseAudioStreamDevice(s->s)) return AAUDIO_ERROR_DISCONNECTED; SDL_ClearAudioStream(s->s); atomic_store(&s->state, AAUDIO_STREAM_STATE_STOPPED); return AAUDIO_OK; }
+ aaudio_stream_state_t AAudioStream_getState(AAudioStream *s) { return atomic_load(&s->state); }
+ aaudio_result_t AAudioStream_waitForStateChange(AAudioStream *s, aaudio_stream_state_t in, aaudio_stream_state_t *next, int64_t ns) { (void)in; (void)ns; if (next) *next = atomic_load(&s->state); return AAUDIO_OK; }
+-aaudio_result_t AAudioStream_setBufferSizeInFrames(AAudioStream *s, int32_t n) { s->buffer = n < BURST ? BURST : n > CAPACITY ? CAPACITY : n; return s->buffer; }
++aaudio_result_t AAudioStream_setBufferSizeInFrames(AAudioStream *s, int32_t n) { /* Logical AAudio size only; SDL owns the hardware buffer. */ s->buffer = n < s->burst ? s->burst : n > CAPACITY ? CAPACITY : n; return s->buffer; }
+ int32_t AAudioStream_getBufferCapacityInFrames(AAudioStream *s) { (void)s; return CAPACITY; }
+-int32_t AAudioStream_getFramesPerBurst(AAudioStream *s) { (void)s; return BURST; }
++int32_t AAudioStream_getFramesPerBurst(AAudioStream *s) { return s->burst; }
+ int32_t AAudioStream_getSampleRate(AAudioStream *s) { return s->rate; }
+ int32_t AAudioStream_getDeviceId(AAudioStream *s) { (void)s; return 0; }
+ aaudio_sharing_mode_t AAudioStream_getSharingMode(AAudioStream *s) { (void)s; return AAUDIO_SHARING_MODE_SHARED; }
+-aaudio_performance_mode_t AAudioStream_getPerformanceMode(AAudioStream *s) { (void)s; return AAUDIO_PERFORMANCE_MODE_LOW_LATENCY; }
++aaudio_performance_mode_t AAudioStream_getPerformanceMode(AAudioStream *s) { return (int64_t)s->burst * 100 < s->rate ? AAUDIO_PERFORMANCE_MODE_LOW_LATENCY : AAUDIO_PERFORMANCE_MODE_NONE; }
+diff --git a/dm/host/hle_audio.c b/dm/host/hle_audio.c
+--- a/dm/host/hle_audio.c
++++ b/dm/host/hle_audio.c
+@@ -268,19 +268,20 @@
+ // as it was, and DM_AUDIO_FEED=0 / 1 turns the ring off / on for any stream
+ enum { FEED_RING = 8192, FEED_MIN_BURST = 480, FEED_CHUNK = 240, FEED_MAXCH = 8 };
+ struct aa_out { AAudioStream *s; aout *a; int rate, ch; nx_rs rs; int16_t *scratch; uint32_t scratch_frames; _Atomic int lost;
+-                int16_t *ring; uint32_t target; _Atomic uint32_t rh, rt; pthread_t ft; _Atomic int frun; int fon; };   // the ring, in frames of 48 kHz at the device's channels
++                int16_t *ring; _Atomic uint32_t target, rh, rt; pthread_t ft; _Atomic int frun; int fon; };   // the ring, in frames of 48 kHz at the device's channels
+ static void *aa_feeder(void *p) {
+     struct aa_out *o = p; aout *a = o->a; int16_t tmp[FEED_CHUNK * FEED_MAXCH];
+     dm_host_helper_qos(PLAT_QOS_USER_INTERACTIVE);
+     while (atomic_load_explicit(&o->frun, memory_order_acquire)) {
+         uint32_t rt = atomic_load_explicit(&o->rt, memory_order_relaxed), rh = atomic_load_explicit(&o->rh, memory_order_acquire), fill = rt - rh;
+-        if (fill < o->target) {
+-            uint32_t n = o->target - fill; if (n > FEED_CHUNK) n = FEED_CHUNK;
++        uint32_t target = atomic_load_explicit(&o->target, memory_order_relaxed);
++        if (fill < target) {
++            uint32_t n = target - fill; if (n > FEED_CHUNK) n = FEED_CHUNK;
+             n = (uint32_t)(pull_device_x(a, (uint8_t *)tmp, (uint64_t)n * 2 * o->ch, 0) / (2u * o->ch));   // what the game has queued, no silence
+             if (!n) { usleep(1500); continue; }
+             for (uint32_t i = 0; i < n; i++) memcpy(o->ring + (size_t)((rt + i) & (FEED_RING - 1)) * o->ch, tmp + (size_t)i * o->ch, 2u * o->ch);
+             atomic_store_explicit(&o->rt, rt + n, memory_order_release);
+-            if (fill + n < o->target) { usleep(500); continue; }   // the queue gave less than asked: look again soon
++            if (fill + n < target) { usleep(500); continue; }   // the queue gave less than asked: look again soon
+         }
+         usleep(1500);
+     }
+@@ -289,9 +290,9 @@
+ static void aa_feed_start(struct aa_out *o) {
+     if (!o->ring || o->fon) return;
+     atomic_store(&o->rh, 0); atomic_store(&o->rt, 0); atomic_store(&o->frun, 1);
+-    if (pthread_create(&o->ft, NULL, aa_feeder, o)) { atomic_store(&o->frun, 0); return; }
++    if (pthread_create(&o->ft, NULL, aa_feeder, o)) { atomic_store(&o->frun, 0); LOG("[RED] audio #%d: feeder thread failed, using direct output", o->a->id); return; }
+     o->fon = 1;
+-    for (int i = 0; i < 30 && atomic_load(&o->rt) < o->target; i++) usleep(1000);   // the ring is full, or the game has nothing queued, when the stream starts
++    for (int i = 0; i < 30 && atomic_load(&o->rt) < atomic_load(&o->target); i++) usleep(1000);   // the ring is full, or the game has nothing queued, when the stream starts
+ }
+ static void aa_feed_stop(struct aa_out *o) {
+     if (!o->fon) return;
+@@ -323,6 +324,17 @@
+             atomic_store_explicit(&a->st_pending, 1, memory_order_release);
+             a->st_fmin = ~0u; a->st_fmax = 0; a->st_qsum = a->st_count = 0; a->st_u0 = un; a->st_ub0 = ubb;
+         } }
++#ifdef NX_LINUX
++    // SDL can renegotiate its period or request more source frames than its
++    // advertised hardware quantum. Grow the existing feeder target without
++    // allocating, blocking or logging on the audio callback thread.
++    if (o->fon && frames > 0 && o->rate > 0) {
++        uint64_t need = ((uint64_t)frames * RATE + o->rate - 1) / o->rate + RATE / 200;
++        uint32_t target = need > FEED_RING ? FEED_RING : (uint32_t)need;
++        if (target > atomic_load_explicit(&o->target, memory_order_relaxed))
++            atomic_store_explicit(&o->target, target, memory_order_relaxed);
++    }
++#endif
+     uint64_t fb = 2u * (uint64_t)o->ch;
+     if (o->rate == RATE) aa_take(o, data, (uint64_t)frames);   // PEANUTS: from the ring (was pull_device)
+     else {
+@@ -382,9 +394,27 @@
+     }
+     int32_t burst = AAudioStream_getFramesPerBurst(o->s), want = 4 * burst;
+     {   // PEANUTS: the ring (see struct aa_out)
+-        const char *fe = getenv("DM_AUDIO_FEED"); int feed = fe ? atoi(fe) != 0 : !o->a->host_out && burst >= (int32_t)((int64_t)FEED_MIN_BURST * o->rate / RATE);
++        const char *fe = getenv("DM_AUDIO_FEED");
++#ifdef NX_LINUX
++        // SDL's negotiated period may change after open. Keep the existing
++        // feeder available for direct AudioOut, even for a small initial burst.
++        // Do not enable it for the clock-paced audio renderer's own output.
++        int feed = fe ? atoi(fe) != 0 : !o->a->host_out;
++#else
++        int feed = fe ? atoi(fe) != 0 : !o->a->host_out && burst >= (int32_t)((int64_t)FEED_MIN_BURST * o->rate / RATE);
++#endif
+         // (not the audio renderer's own output by default: games pace on its consumption, and Metroid Dread's cutscenes stalled behind the ring, 2026-11-14)
+-        if (feed && o->ch <= FEED_MAXCH && (o->ring = malloc((size_t)FEED_RING * 2 * o->ch))) o->target = (uint32_t)((int64_t)burst * RATE / o->rate) + RATE / 200;
++        atomic_store(&o->target, 0);
++        if (feed && o->ch <= FEED_MAXCH && (o->ring = malloc((size_t)FEED_RING * 2 * o->ch))) {
++            uint64_t n = ((uint64_t)burst * RATE + o->rate - 1) / o->rate + RATE / 200;
++            atomic_store(&o->target, n > FEED_RING ? FEED_RING : (uint32_t)n);
++        }
++#ifdef NX_LINUX
++        LOG("audio #%d Linux feeder: %s, target %u frames at 48 kHz (%.2f ms), %s",
++            o->a->id, o->ring ? "on" : "off", atomic_load(&o->target),
++            atomic_load(&o->target) / 48.0,
++            fe ? "DM_AUDIO_FEED override" : o->a->host_out ? "renderer pacing preserved" : "direct AudioOut");
++#endif
+     }
+     if (want < o->rate / 100) want = o->rate / 100;
+     const char *e = getenv("DM_DBG_AU_FRAMES"); if (e && atoi(e) > 0) want = atoi(e);

@@ -1,0 +1,47 @@
+--- a/linux/host/CMakeLists.txt
++++ b/linux/host/CMakeLists.txt
+@@ -45,6 +45,7 @@
+ set_source_files_properties(${NSP_C} PROPERTIES COMPILE_OPTIONS -O2)
+ list(APPEND HOST_C ${NSP_C})
+ file(GLOB GFX_C CONFIGURE_DEPENDS ${GFX}/*.c ${GFX}/nvn/*.c ${GFX}/tex/*.c ${GFX}/vk_android/*.c)
++list(REMOVE_ITEM GFX_C ${GFX}/vk_android/vka_gl.c)
+ option(NX_LSFG "Lossless Scaling frame generation (GPL-3.0-or-later)" ON)
+ if(NX_LSFG)
+   file(GLOB LSFG_C CONFIGURE_DEPENDS ${GFX}/vk_android/lsfg/*.c)
+--- a/dm/gfx/vk_android/vka_tex.c
++++ b/dm/gfx/vk_android/vka_tex.c
+@@ -2364,6 +2364,7 @@
+ // Known gap: VK_EXT_queue_family_foreign is enabled with the import, but no queue family ownership transfer is recorded: no acquire from VK_QUEUE_FAMILY_FOREIGN_EXT before the
+ // replay samples what GL drew, and no release back before GL draws again. Ordering comes from the CPU waits on the fences (nvnQueueWaitSync, glWaitSync); the buffer is linear
+ // (CPU_READ_RARELY), which Adreno's GL and Vulkan drivers (Turnip, Qualcomm's) read alike without one. A driver that keeps metadata or caches per queue family would need the barriers
++#ifndef NX_LINUX
+ #include <android/hardware_buffer.h>
+ static vka_img *img_create_gl(const tex_t *t, const vka_fmt *f) {
+     if (t->mem || !V.gl_ahb) return NULL;
+@@ -2399,6 +2400,9 @@
+     VLOG("GL texture's image: serial %llu %ux%u VkFormat %d imported from its AHardwareBuffer (%llu bytes, memory type %u)", (unsigned long long)t->serial, im->w, im->h, f->vk, (unsigned long long)hp.allocationSize, mt);
+     return im;
+ }
++#else
++static vka_img *img_create_gl(const tex_t *t, const vka_fmt *f) { (void)t; (void)f; return NULL; }
++#endif
+ // PEANUTS end
+ vka_img *vka_tex_get(const tex_t *t, VkCommandBuffer cb) {
+     if (!t || !t->serial || !vka_ok()) return NULL;
+--- a/dm/gfx/vk_android/vka_dev.c
++++ b/dm/gfx/vk_android/vka_dev.c
+@@ -191,9 +191,14 @@
+     if (x_fd) dext[ndext++] = VK_KHR_EXTERNAL_MEMORY_FD_EXTENSION_NAME;
+     if (V.display_timing) dext[ndext++] = VK_GOOGLE_DISPLAY_TIMING_EXTENSION_NAME;
+     // PEANUTS: a game that imports EGL may share GL textures with NVN (hle_nvn.c GL interop, vka_gl.c): their AHardwareBuffers are imported as images. Other games leave it off
++#ifndef NX_LINUX
+     V.gl_ahb = dm_game_imports("eglGetDisplay") && has_ext(de, nde, VK_ANDROID_EXTERNAL_MEMORY_ANDROID_HARDWARE_BUFFER_EXTENSION_NAME) && has_ext(de, nde, VK_EXT_QUEUE_FAMILY_FOREIGN_EXTENSION_NAME);
+     if (V.gl_ahb) { dext[ndext++] = VK_ANDROID_EXTERNAL_MEMORY_ANDROID_HARDWARE_BUFFER_EXTENSION_NAME; dext[ndext++] = VK_EXT_QUEUE_FAMILY_FOREIGN_EXTENSION_NAME; }
+     if (dm_game_imports("eglGetDisplay")) VLOG("the game imports EGL: GL textures shared with NVN through AHardwareBuffers %s", V.gl_ahb ? "on" : "off (the driver lacks VK_ANDROID_external_memory_android_hardware_buffer or VK_EXT_queue_family_foreign)");
++#else
++    V.gl_ahb = 0;
++    if (dm_game_imports("eglGetDisplay")) VLOG("Android GL interop is not available on Linux");
++#endif
+     // The draw path (vka_draw.c): each one optional, with a fallback when absent
+     int x_push = has_ext(de, nde, VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME), x_vin = has_ext(de, nde, VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME);
+     int core_m5 = ai.apiVersion >= VK_API_VERSION_1_4 && V.props.apiVersion >= VK_API_VERSION_1_4;   // PEANUTS: bounded draw ranges

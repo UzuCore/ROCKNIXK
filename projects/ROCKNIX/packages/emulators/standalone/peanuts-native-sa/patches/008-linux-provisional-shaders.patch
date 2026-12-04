@@ -1,0 +1,21 @@
+diff --git a/scripts/pack_android.py b/scripts/pack_android.py
+--- a/scripts/pack_android.py
++++ b/scripts/pack_android.py
+@@ -1164,6 +1164,17 @@
+     if not current:
+         if a.in_process: raise Error(f'no current shader library {lib}: --in-process does not build one yet (vk_android_build.py starts the translator and spirv-val as programs); --no-shaders packs without')
+         if not pkg.is_dir(): split_shaders(a, g, vdir, pkg, parts, aoc, collected_nros(work))   # also into a --shader-pkg folder that is not there yet
++        # ROCKNIX: the experimental profile starts without a reference map. Publish the split's tables before translating.
++        if os.environ.get('ROCKNIX_PROVISIONAL_PROFILE') == str(g.dir) and not g.table('shader_map.tsv').is_file():
++            for table in ('shader_facts.tsv', 'shader_pairs.tsv', 'pso_pairs.tsv', 'shader_map.tsv.conflicts.tsv', 'shader_map.tsv'):
++                src = pkg.with_name(table)
++                if not src.is_file():
++                    if table == 'shader_map.tsv.conflicts.tsv': continue
++                    raise Error(f'experimental shader split did not produce {table}')
++                profile_table = g.table(table)
++                tmp = profile_table.with_suffix(profile_table.suffix + '.partial')
++                shutil.copyfile(src, tmp); os.replace(tmp, profile_table)
++            print(f'Experimental: generated shader tables in {g.dir}', flush=True)
+         py = shader_python(a.shader_python)
+         print(f'shaders: building the Vulkan library {lib} from {pkg} with {py} (J={a.J}; about 10 minutes on DKB)', flush=True)
+         swork = shader_work(a, work); swork.mkdir(parents=True, exist_ok=True)   # PEANUTS(upstream-candidate): beside a --shader-cache folder (shader_work)

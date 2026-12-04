@@ -1,0 +1,70 @@
+diff --git a/scripts/pack_android.py b/scripts/pack_android.py
+--- a/scripts/pack_android.py
++++ b/scripts/pack_android.py
+@@ -1097,6 +1097,25 @@
+     return d if (d / 'nro.tsv').is_file() and (Path(work) / 'android-nro.key').is_file() else None
+ 
+ 
++def capture_only_glslc(g, ed):
++    # Only an opted-in provisional NVN build with a real GLSLC compiler can bootstrap without a library.
++    if os.environ.get('ROCKNIX_PROVISIONAL_PROFILE') != str(g.dir):
++        return False
++    if g.table('shader_map.tsv').is_file():
++        return False
++    import profile_guess as pg
++    img = pg.nso(ed / 'main')[0]
++    imports = {s for s, defined, _ in pg.nso_syms.dynsyms(img) if not defined}
++    if not {'nvnBootstrapLoader', 'glslcCompile'} <= imports or not pg.glsl_sources(img):
++        return False
++    for m in g.words('modules'):
++        if m == 'main' or not (ed / m).is_file():
++            continue
++        if any(s == 'glslcCompile' and defined for s, defined, _ in pg.nso_syms.dynsyms(pg.nso(ed / m)[0])):
++            return True
++    return False
++
++
+ def split_shaders(a, g, vdir, pkg, parts=None, aoc=(), nros=None):   # parts: the version's (romfs, exefs) when they are not vdir's own (pack_dump.version_part); aoc: add-on RomFS roots to split too; nros: collected_nros
+     """The Switch shader package from the dump, as the phone's split step makes it (the version's romfs and main, android/app PackService "split"): shader_split.py into
+     <pkg> (written beside it, then renamed, so a stopped split leaves no half package). Its tables go beside the package. The library is the profile's (its shader_map.tsv
+@@ -1117,7 +1136,11 @@
+     r = subprocess.run([py, str(SPLIT), str(rd), str(ed / 'main'), str(tmp / 'pkg'),
+                         *[str(tmp / f) for f in ('shader_map.tsv', 'shader_facts.tsv', 'shader_pairs.tsv', 'pso_pairs.tsv')], *([','.join(map(str, aoc))] if aoc else [])], env=env)
+     if r.returncode: raise Error(f'shader_split.py exit code {r.returncode}')
+-    if not map_keys(tmp / 'shader_map.tsv') and not no_nvn_shaders(g): raise Error(empty_split(g, rd, tmp))   # PEANUTS: no shader read is a failure, not an empty library
++    if not map_keys(tmp / 'shader_map.tsv') and not no_nvn_shaders(g):
++        if capture_only_glslc(g, ed):
++            print('Experimental: no static shaders; building a capture-only GLSLC pack (no rendered gameplay yet)', flush=True)
++            return False
++        raise Error(empty_split(g, rd, tmp))   # PEANUTS: no shader read is a failure, not an empty library
+     ver = getattr(a, 'pack_ver', None)   # PEANUTS: the dump's version (main), for the shaders only another listed version has (may_lack)
+     if ooz: ooz_split_checked(ooz, g, tmp, ver)   # PEANUTS: the ooz decoder's output is taken only when the split's keys are the profile's
+     want: set[str] = set(); have: set[str] = set()   # PEANUTS(upstream-candidate): no profile table means no absent keys.
+@@ -1166,7 +1189,9 @@
+         print(f'shaders: {lib} was built from another shader package than {pkg}: building it again', flush=True); current = False
+     if not current:
+         if a.in_process: raise Error(f'no current shader library {lib}: --in-process does not build one yet (vk_android_build.py starts the translator and spirv-val as programs); --no-shaders packs without')
+-        if refresh or not pkg.is_dir(): split_shaders(a, g, vdir, pkg, parts, aoc, collected_nros(work))   # also into a --shader-pkg folder that is not there yet
++        if refresh or not pkg.is_dir():
++            if split_shaders(a, g, vdir, pkg, parts, aoc, collected_nros(work)) is False:
++                return None
+         # ROCKNIX: the experimental profile starts without a reference map. Publish the split's tables before translating.
+         if provisional and (refresh or not g.table('shader_map.tsv').is_file()):
+             for table in ('shader_facts.tsv', 'shader_pairs.tsv', 'pso_pairs.tsv', 'shader_map.tsv.conflicts.tsv', 'shader_map.tsv'):
+@@ -1478,6 +1503,8 @@
+         # PEANUTS(upstream-candidate): pass DLC RomFS directories for program 0 as well as program n > 0 (e.g. Snowdrop DLC .sdfdata shader slices)
+         guest_vk = verified_guest_bank(g, out, ids.get('main'))  # PEANUTS: verify before omitting the NVN translation.
+         shaders = None if guest_vk or a.no_shaders else pack_shaders(a, g, work, out, vdir, (conorig, exe) if a.program else (romfs, exe), list(dlc.values()))
++        capture_only = (shaders is None and not guest_vk and not a.no_shaders and
++                        os.environ.get('ROCKNIX_PROVISIONAL_PROFILE') == str(g.dir))
+         scenes = scene_overlays(g, romfs, out)
+         ready = variant_overlays(g, romfs, out, ids)   # PEANUTS: complete variants and their game data (pack.tsv variant rows)
+         top = folder.parent if pack_dump.nup.is_nup(folder) else folder   # a NUP file's paths are `<name>.nup:<package>/...`, relative to its folder
+@@ -1489,6 +1516,7 @@
+                 *[('aoc', f'{pack_dump.dlc_index(tid, app)}\t{rel(p)}') for tid, p in sorted(dlc.items())],
+                 # program n > 0: which program it is, the application (its save and add-ons), and each program index's RomFS (DM_ROMFS_PROGRAM_<i>: 0 is the game's, "conorig")
+                 *([('program', str(a.program)), ('application', f'{app0:016X}'), ('romfs_program', f'0\t{rel(conorig)}'), ('romfs_program', f'{a.program}\t{rel(romfs)}')] if a.program else []),
++                *([('rocknix_capture_only', 'glslc')] if capture_only else []),
+                 *([('shaders', shaders.relative_to(out).as_posix())] if shaders else []), *[('scene_res', f'{n}\t{p}') for n, p in scenes], *[('variant', f'{v}\t{p}') for v, p in ready], ('packer', commit()), *([('made_by', a.made_by)] if a.made_by else [])]   # PEANUTS: variant rows
+         stage('listing the build\'s files')
+         tmp = out / 'pack.tsv.partial'
