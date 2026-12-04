@@ -4,8 +4,8 @@
 # Copyright (C) 2023 JELOS (https://github.com/JustEnoughLinuxOS)
 
 PKG_NAME="fbneo-lr"
-PKG_VERSION="e30f5e3f9aa7a42865a9a28c8cda38967756e811" # DsNo (261128)
-PKG_SHA256="a515111fca15eaa6349adf715a80284314259bfcb710f8a0803252b3db1d9d16"
+PKG_VERSION="26efc533603c054a865fe267cf4b3c9fa2616cc8" # low-spec
+PKG_SHA256="5e391d05b66bdb70bea210b5e879c914151bcaa8c4451ed1874ed5e2d8f05fca"
 PKG_LICENSE="Non-commercial"
 PKG_SITE="https://github.com/aleksei74/FBNeo"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
