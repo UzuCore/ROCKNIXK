@@ -1,0 +1,91 @@
+diff --git a/scripts/pack_android.py b/scripts/pack_android.py
+--- a/scripts/pack_android.py
++++ b/scripts/pack_android.py
+@@ -1106,7 +1106,8 @@
+     py = shader_python(a.shader_python, split=True)
+     tmp = pkg.with_name(pkg.name + '.tmp'); shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir(parents=True)
+     print(f'shaders: splitting the shaders out of {rd} into {pkg} with {py} (a few minutes)', flush=True)
+-    env = child_env(DM_GAME=g.id, DM_SPLIT_TARGETED='1', **({'DM_NRO_DIR': str(nros)} if nros else {}))   # as the phone: only the files the profile's map names, when the build is the profile's and the tables come out the same
++    refresh = os.environ.get('ROCKNIX_PROVISIONAL_PROFILE') == str(g.dir) and os.environ.get('ROCKNIX_PROVISIONAL_REFRESH') == '1'
++    env = child_env(DM_GAME=g.id, DM_SPLIT_TARGETED='0' if refresh else '1', **({'DM_NRO_DIR': str(nros)} if nros else {}))   # as the phone: only the files the profile's map names, when the build is the profile's and the tables come out the same
+     env.update(peanuts_env('split'))   # PEANUTS: as the phone's split (PackService): the direct scan
+     # PEANUTS: DM_OODLE_OOZ (the PC builder's worker from the open-source ooz decoder, dm/third_party/ooz) decodes in place of the game's own decoder, so its
+     # split counts only against a profile's map (ooz_split_checked below); a game without one is not split with it at all
+@@ -1158,18 +1159,22 @@
+     dst = out / 'shaders' / name
+     stage('checking the saved shaders')  # PEANUTS: build text in the player's words (0.1.8)
+     pkg = (a.shader_pkg or work / 'android-shaders' / 'pkg').resolve()
+-    current = library_current(lib, g)
++    provisional = os.environ.get('ROCKNIX_PROVISIONAL_PROFILE') == str(g.dir)
++    refresh = provisional and os.environ.get('ROCKNIX_PROVISIONAL_REFRESH') == '1'
++    current = not refresh and library_current(lib, g)
+     if current and not package_current(lib, pkg):   # PEANUTS: the profile's inputs are the same, the package is not (#670)
+         print(f'shaders: {lib} was built from another shader package than {pkg}: building it again', flush=True); current = False
+     if not current:
+         if a.in_process: raise Error(f'no current shader library {lib}: --in-process does not build one yet (vk_android_build.py starts the translator and spirv-val as programs); --no-shaders packs without')
+-        if not pkg.is_dir(): split_shaders(a, g, vdir, pkg, parts, aoc, collected_nros(work))   # also into a --shader-pkg folder that is not there yet
++        if refresh or not pkg.is_dir(): split_shaders(a, g, vdir, pkg, parts, aoc, collected_nros(work))   # also into a --shader-pkg folder that is not there yet
+         # ROCKNIX: the experimental profile starts without a reference map. Publish the split's tables before translating.
+-        if os.environ.get('ROCKNIX_PROVISIONAL_PROFILE') == str(g.dir) and not g.table('shader_map.tsv').is_file():
++        if provisional and (refresh or not g.table('shader_map.tsv').is_file()):
+             for table in ('shader_facts.tsv', 'shader_pairs.tsv', 'pso_pairs.tsv', 'shader_map.tsv.conflicts.tsv', 'shader_map.tsv'):
+                 src = pkg.with_name(table)
+                 if not src.is_file():
+-                    if table == 'shader_map.tsv.conflicts.tsv': continue
++                    if table == 'shader_map.tsv.conflicts.tsv':
++                        g.table(table).unlink(missing_ok=True)
++                        continue
+                     raise Error(f'experimental shader split did not produce {table}')
+                 profile_table = g.table(table)
+                 tmp = profile_table.with_suffix(profile_table.suffix + '.partial')
+diff --git a/dm/host/hle_glslc.c b/dm/host/hle_glslc.c
+--- a/dm/host/hle_glslc.c
++++ b/dm/host/hle_glslc.c
+@@ -6,21 +6,39 @@
+ // game itself reads after the call (main+0x9c8a04)
+ #include "hle.h"
+ #include <sys/stat.h>
++#include <unistd.h>
++
++static const char *capture_dir;
++static pthread_once_t capture_once = PTHREAD_ONCE_INIT;
++
++static void capture_init(void) {
++    capture_dir = getenv("DM_GLSLC_CAPTURE");
++    if (capture_dir && *capture_dir) {
++        mkdir(capture_dir, 0755);
++        LOG("glslc: run-time compile outputs are saved to %s", capture_dir);
++    } else capture_dir = NULL;
++}
+ 
+ static void capture(const void *obj) {
+-    static const char *dir; static int init;
+-    if (!init) { init = 1; dir = getenv("DM_GLSLC_CAPTURE"); if (dir) { mkdir(dir, 0755); LOG("glslc: run-time compile outputs are saved to %s", dir); } }
+-    if (!dir) return;
++    pthread_once(&capture_once, capture_init);
++    if (!capture_dir) return;
+     const uint8_t *const *res = *(const uint8_t *const *const *)obj;
+     if (!res || !res[0] || !res[1] || !res[0][0xc] || res[0][0xd]) return;
+     const uint8_t *out = res[1]; uint32_t n = *(const uint32_t *)(out + 0x44);
+     if (*(const uint32_t *)out != 0x19866891 || n < 0x48 || n > (64u << 20)) { LOG("[RED] glslc: unknown output header (magic %#x length %#x), not saved", *(const uint32_t *)out, n); return; }
+     uint64_t h = 0xcbf29ce484222325ull; for (uint32_t i = 0; i < n; i++) h = (h ^ out[i]) * 0x100000001b3ull;
+-    char path[1024]; snprintf(path, sizeof path, "%s/%016llx.glslc", dir, (unsigned long long)h);
+-    struct stat st; if (!stat(path, &st)) return;
+-    FILE *f = fopen(path, "wb"); if (!f) { LOG("[RED] glslc: cannot write %s", path); return; }
+-    fwrite(out, 1, n, f); fclose(f);
+-    LOG("glslc: saved a run-time compile output %s (%u bytes)", path, n);
++    char path[1024], tmp[1040];
++    if (snprintf(path, sizeof path, "%s/%016llx.glslc", capture_dir, (unsigned long long)h) >= (int)sizeof path) return;
++    struct stat st; if (!stat(path, &st) && st.st_size == n) return;
++    snprintf(tmp, sizeof tmp, "%s.XXXXXX", path);
++    int fd = mkstemp(tmp);
++    if (fd < 0) { LOG("[RED] glslc: cannot write %s", path); return; }
++    FILE *f = fdopen(fd, "wb");
++    if (!f) { close(fd); unlink(tmp); return; }
++    int ok = fwrite(out, 1, n, f) == n && !fflush(f) && !fsync(fd);
++    if (fclose(f)) ok = 0;
++    if (ok && !rename(tmp, path)) LOG("glslc: saved a run-time compile output %s (%u bytes)", path, n);
++    else { unlink(tmp); LOG("[RED] glslc: cannot save %s", path); }
+ }
+ 
+ // The GPU code version the game's own GLSLC writes (glslcGetVersion returns GLSLCversion {apiMajor, apiMinor, gpuCodeVersionMajor, gpuCodeVersionMinor, package, …}, 0x34 bytes, through x8),

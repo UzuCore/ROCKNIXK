@@ -115,6 +115,5 @@ if [ -n "${1:-}" ]; then
     # overrides the saved setting and the game starts behind the menu bar.
     /usr/bin/lichii -f "${1}"
 else
-    sway_fullscreen "lichii" "class" &
     /usr/bin/lichii
 fi

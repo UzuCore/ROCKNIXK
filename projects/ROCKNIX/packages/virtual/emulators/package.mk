@@ -140,6 +140,12 @@ case "${DEVICE}" in
     ;;
 esac
 
+case "${ARCH}:${DEVICE}" in
+  aarch64:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
+    PKG_EMUS+=" peanuts-native-sa"
+    ;;
+esac
+
 # Split building emulators into 2 stages, needed to fit the jobs into the 6 hour GH runner time limit.
 case "${TARGET_TYPE}" in
   cores_only)
@@ -734,6 +740,11 @@ makeinstall_target() {
   case ${DEVICE} in
     SDM845|SM8250|SM8550|SM8650|SM8750)
       add_emu_core switch eden eden-sa true
+      case "${ARCH}:${DEVICE}" in
+        aarch64:SM8250|aarch64:SM8550|aarch64:SM8650|aarch64:SM8750)
+          add_emu_core switch peanuts-native peanuts-native-sa false
+          ;;
+      esac
       add_es_system switch
       install_script "Start Eden.sh"
     ;;
@@ -1804,10 +1815,8 @@ makeinstall_target() {
   mkdir -p ${INSTALL}/usr/config/emulationstation
   cp -f ${ESTMP}/es_systems.cfg ${INSTALL}/usr/config/emulationstation
 
-  if [ "${WINDOWMANAGER}" = "weston" ]; then
-    sed -i 's~%RUNCOMMAND%~weston-terminal --command="%ROM%"~g' ${INSTALL}/usr/config/emulationstation/es_systems.cfg
-  elif [ "${WINDOWMANAGER}" = "swaywm-env" ]; then
-    sed -i 's~%RUNCOMMAND%~/usr/bin/foot %ROM%~g' ${INSTALL}/usr/config/emulationstation/es_systems.cfg
+  if [ "${WINDOWMANAGER}" = "kwin-env" ]; then
+    sed -i 's~%RUNCOMMAND%~/usr/bin/es-run /usr/bin/foot %ROM%~g' ${INSTALL}/usr/config/emulationstation/es_systems.cfg
   else
     sed -i 's~%RUNCOMMAND%~/usr/bin/run %ROM%~g' ${INSTALL}/usr/config/emulationstation/es_systems.cfg
   fi

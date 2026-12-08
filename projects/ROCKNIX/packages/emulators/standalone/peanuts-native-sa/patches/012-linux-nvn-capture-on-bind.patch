@@ -1,0 +1,134 @@
+diff --git a/dm/gfx/nvn/hle_nvn.c b/dm/gfx/nvn/hle_nvn.c
+--- a/dm/gfx/nvn/hle_nvn.c
++++ b/dm/gfx/nvn/hle_nvn.c
+@@ -1195,6 +1195,10 @@
+ }
+ // The Android frame replayer (vka_replay.c): a captured program's stage keys (its shader data is not in the capture)
+ void nvn_prog_keys_set(const prog_t *p, const uint8_t key[6][8], uint8_t ok) { prog_keys_t *k = pk_get(p, 1); memcpy(k->key, key, sizeof k->key); k->ok = ok; }
++#ifdef NX_LINUX
++// Capture while NVN guarantees the control section and keys_hash has verified the code is readable.
++void rocknix_nvn_capture(const uint8_t md[8], const NVNshaderData *sd);
++#endif
+ NVN(nvnProgramSetShaders, NVNboolean, NVNprogram *p, int n, const NVNshaderData *sd) {
+     prog_t *o = (prog_t *)p;
+     if (n < 0 || n > 6) { LOG("[RED] ProgramSetShaders stage count %d", n); return 0; }
+@@ -1206,7 +1210,13 @@
+     prog_keys_t *k = pk_get(o, 1);
+     k->ok = 0; k->owner = o;   // PEANUTS(upstream-candidate): the record's owner (nvn_pk_may_drop)
+     for (int i = 0; i < n; i++) {
+-        if (keys_hash(&sd[i], 1, k->key[i])) { k->ok |= (uint8_t)(1u << i); nvn_tf_ctl_note(k->key[i], sd[i].control); /* PEANUTS: transform feedback layout (above) */ }
++        if (keys_hash(&sd[i], 1, k->key[i])) {
++            k->ok |= (uint8_t)(1u << i);
++            nvn_tf_ctl_note(k->key[i], sd[i].control);
++#ifdef NX_LINUX
++            rocknix_nvn_capture(k->key[i], &sd[i]);
++#endif
++        }
+         // Diagnostic: trace the loader of selected shader keys (comma-separated hex).
+         if (trace && (k->ok & (1u << i))) {
+             char key[17]; for (int j = 0; j < 8; j++) snprintf(key + j * 2, 3, "%02x", k->key[i][j]);
+diff --git a/dm/gfx/vk_android/vka_shader.c b/dm/gfx/vk_android/vka_shader.c
+--- a/dm/gfx/vk_android/vka_shader.c
++++ b/dm/gfx/vk_android/vka_shader.c
+@@ -197,6 +197,101 @@
+     if (ck && atoi(ck)) vka_shlib_check_all(&g_lib);
+     return 1;
+ }
++#ifdef NX_LINUX
++// Experimental mode: save readable NVN stages at SetShaders, not from a
++// replay program whose control pointer might have expired. No retained
++// control copies and no changes to the game's shader binding or draw path.
++static const char *rk_dump_dir;
++static pthread_once_t rk_dump_once = PTHREAD_ONCE_INIT;
++static pthread_mutex_t rk_dump_mu = PTHREAD_MUTEX_INITIALIZER;
++enum { RK_DUMP_SLOTS = 8192, RK_DUMP_LIMIT = 256 * 1024 * 1024 };
++static uint64_t rk_seen[RK_DUMP_SLOTS];
++static uint64_t rk_dump_bytes;
++static unsigned rk_errors;
++static void rk_dump_init(void) {
++    const char *dir = getenv("DM_ROCKNIX_NVN_CAPTURE");
++    if (dir && *dir && strcmp(dir, "0")) {
++        struct stat st;
++        if (!stat(dir, &st) && S_ISDIR(st.st_mode)) {
++            rk_dump_dir = dir;
++            VLOG("Rocknix NVN capture: enabled (%s)", dir);
++        } else VRED("Rocknix NVN capture: directory unavailable: %s", dir);
++    }
++}
++static int rk_dump_same(const char *path, const void *data, size_t n) {
++    FILE *f = fopen(path, "rb"); if (!f) return 0;
++    const uint8_t *p = data; uint8_t buf[4096]; int ok = 1;
++    while (n) {
++        size_t len = n < sizeof buf ? n : sizeof buf;
++        if (fread(buf, 1, len, f) != len || memcmp(buf, p, len)) { ok = 0; break; }
++        p += len; n -= len;
++    }
++    if (ok && fgetc(f) != EOF) ok = 0;
++    fclose(f); return ok;
++}
++static int rk_dump_write(const char *path, const void *data, size_t n) {
++    char tmp[1050];
++    if (snprintf(tmp, sizeof tmp, "%s.XXXXXX", path) >= (int)sizeof tmp) return 0;
++    int fd = mkstemp(tmp); if (fd < 0) return 0;
++    FILE *f = fdopen(fd, "wb");
++    if (!f) { close(fd); unlink(tmp); return 0; }
++    int ok = fwrite(data, 1, n, f) == n && !fflush(f);
++    if (fclose(f)) ok = 0;
++    if (ok && !rename(tmp, path)) return 1;
++    unlink(tmp); return 0;
++}
++void rocknix_nvn_capture(const uint8_t md[8], const NVNshaderData *sd) {
++    pthread_once(&rk_dump_once, rk_dump_init);
++    if (!rk_dump_dir || !sd->control || !sd->data) return;
++    uint64_t key = vka_shlib_key(md); if (!key) return;
++    size_t slot = (key ^ (key >> 32)) & (RK_DUMP_SLOTS - 1);
++    pthread_mutex_lock(&rk_dump_mu);
++    if (rk_seen[slot] == key) goto done;
++    // Do not force the Vulkan library to load before device initialization.
++    pthread_mutex_lock(&g_mu);
++    const vka_shlib *L;
++    int known = g_lib_state > 0 && lib_find(key, &L) != NULL;
++    pthread_mutex_unlock(&g_mu);
++    if (known) { rk_seen[slot] = key; goto done; }
++    uint32_t nctl = 0, ncode = 0;
++    nvn_ctl_lens(sd->control, &nctl, &ncode);
++    // Only Switch 1 NVN profiles are supported by the ROCKNIX experiment.
++    if (nctl < 0x760 || nctl > 0x880 || !ncode || ncode >= (1u << 24)) goto done;
++    uint8_t ctl[0x880], hashctl[0x880], digest[32];
++    memcpy(ctl, sd->control, nctl);
++    memcpy(hashctl, ctl, nctl);
++    if (DM_GAME_SHADER_KEY_SKIP_LEN && DM_GAME_SHADER_KEY_SKIP_OFF + DM_GAME_SHADER_KEY_SKIP_LEN <= nctl)
++        memset(hashctl + DM_GAME_SHADER_KEY_SKIP_OFF, 0, DM_GAME_SHADER_KEY_SKIP_LEN);
++    uint8_t *code = malloc(ncode); if (!code) goto done;
++    memcpy(code, (const void *)(uintptr_t)sd->data, ncode);
++    // Reject bytes changed between the original key and this snapshot.
++    plat_sha256_t hc; plat_sha256_init(&hc);
++    plat_sha256_update(&hc, hashctl, nctl); plat_sha256_update(&hc, code, ncode);
++    plat_sha256_final(digest, &hc);
++    if (memcmp(digest, md, 8)) { free(code); goto done; }
++    char cpath[1024], kpath[1024];
++    if (snprintf(cpath, sizeof cpath, "%s/%016llx.ctl", rk_dump_dir, (unsigned long long)key) >= (int)sizeof cpath ||
++        snprintf(kpath, sizeof kpath, "%s/%016llx.code", rk_dump_dir, (unsigned long long)key) >= (int)sizeof kpath) {
++        free(code); goto done;
++    }
++    if (rk_dump_same(cpath, ctl, nctl) && rk_dump_same(kpath, code, ncode)) {
++        rk_seen[slot] = key;
++    } else if (rk_dump_bytes + nctl + ncode > RK_DUMP_LIMIT) {
++        if (rk_errors++ < 4) VRED("Rocknix NVN capture: per-run 256 MiB limit reached");
++    } else {
++        // The preparation lock prevents a split while a game is running.
++        // Publish complete files via rename; a missing half is retried next run.
++        if (rk_dump_write(cpath, ctl, nctl) && rk_dump_write(kpath, code, ncode)) {
++            rk_dump_bytes += nctl + ncode;
++            rk_seen[slot] = key;
++            VLOG("Rocknix NVN capture: saved %016llx (%u control + %u code bytes)", (unsigned long long)key, nctl, ncode);
++        } else if (rk_errors++ < 8) VRED("Rocknix NVN capture: failed to save %016llx", (unsigned long long)key);
++    }
++    free(code);
++done:
++    pthread_mutex_unlock(&rk_dump_mu);
++}
++#endif
+ // The library played as one number: FNV-1a of its header (chains, game, profile inputs, table sizes, blob size, ABI), which every rebuild or shader update changes. 0 = none
+ uint64_t vka_shader_lib_id(void) {
+     if (!lib_load()) return 0;

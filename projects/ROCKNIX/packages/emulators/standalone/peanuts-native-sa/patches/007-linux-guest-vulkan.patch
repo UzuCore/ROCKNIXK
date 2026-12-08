@@ -1,0 +1,435 @@
+diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
+--- a/dm/gfx/vk_android/vka_guest.c
++++ b/dm/gfx/vk_android/vka_guest.c
+@@ -13,6 +13,12 @@
+ static PFN_vkGetDeviceProcAddr real_gdpa;
+ static PFN_vkCreateInstance create_instance;
+ static PFN_vkEnumerateInstanceExtensionProperties enumerate_extensions;
++#ifdef NX_LINUX
++extern int nx_linux_vk_instance_exts(const char **out, int max);
++extern int nx_linux_vk_surface(ANativeWindow *w, void *instance, void *surface_out);
++static const char *linux_exts[16], *linux_surface_ext;
++static int linux_ext_count;
++#endif
+ static PFN_vkCreateGraphicsPipelines compile_pipelines __attribute__((used));  // read by the entry below
+ 
+ // KH2 draws on a 72 KiB nn::os fiber. A cold Android pipeline compile may use
+@@ -87,8 +93,15 @@
+ static void load_proxy(void);
+ static void open_loader(void) {
+     loader = vka_driver_open();
++#ifdef NX_LINUX
++    if (!loader) loader = dlopen("libvulkan.so.1", RTLD_NOW | RTLD_LOCAL);
++    linux_ext_count = nx_linux_vk_instance_exts(linux_exts, 16);
++    for (int k = 0; k < linux_ext_count; k++)
++        if (strcmp(linux_exts[k], VK_KHR_SURFACE_EXTENSION_NAME) && strstr(linux_exts[k], "_surface")) linux_surface_ext = linux_exts[k];
++    if (!linux_surface_ext) die("[RED] guest Vulkan: no SDL surface extension");
++#endif
+     if (!loader) loader = dlopen("libvulkan.so", RTLD_NOW | RTLD_LOCAL);
+-    if (!loader) die("[RED] guest Vulkan: cannot open Android's Vulkan loader: %s", dlerror());
++    if (!loader) die("[RED] guest Vulkan: cannot open Vulkan loader: %s", dlerror());
+     gipa = (PFN_vkGetInstanceProcAddr)dlsym(loader, "vkGetInstanceProcAddr");
+     create_instance = (PFN_vkCreateInstance)dlsym(loader, "vkCreateInstance");
+     enumerate_extensions = (PFN_vkEnumerateInstanceExtensionProperties)dlsym(loader, "vkEnumerateInstanceExtensionProperties");
+@@ -107,23 +120,56 @@
+     if (!gipa || !create_instance || !enumerate_extensions) die("[RED] guest Vulkan: selected loader lacks Vulkan instance dispatch");
+     load_noalloc();
+     load_proxy();
++#ifdef NX_LINUX
++    VLOG("guest Vulkan: Linux loader (%s), mapping VI to %s", vka_driver_tag() ? vka_driver_tag() : "system", linux_surface_ext);
++#else
+     VLOG("guest Vulkan: Android loader (%s), mapping VI surfaces to the game window", vka_driver_tag() ? vka_driver_tag() : "system");
++#endif
+ }
+ 
+ static VkResult enumerate(const char *layer, uint32_t *count, VkExtensionProperties *props) {
+     VkResult r = enumerate_extensions(layer, count, props);
+-    if (props && (r == VK_SUCCESS || r == VK_INCOMPLETE)) guest_extension_names(props, *count);
++    if (props && (r == VK_SUCCESS || r == VK_INCOMPLETE)) {
++#ifdef NX_LINUX
++        for (uint32_t k = 0; k < *count; k++) if (!strcmp(props[k].extensionName, linux_surface_ext)) {
++            strcpy(props[k].extensionName, VK_NN_VI_SURFACE_EXTENSION_NAME);
++            props[k].specVersion = VK_NN_VI_SURFACE_SPEC_VERSION;
++        }
++#else
++        guest_extension_names(props, *count);
++#endif
++    }
+     return r;
+ }
+ 
+ static VkResult create(const VkInstanceCreateInfo *in, const VkAllocationCallbacks *alloc, VkInstance *instance) {
+-    const char *local[8], **names = local;
+-    if (in->enabledExtensionCount > sizeof local / sizeof *local) {
+-        names = malloc((size_t)in->enabledExtensionCount * sizeof *names);
++    const char *local[24], **names = local;
++    size_t capacity = in->enabledExtensionCount;
++#ifdef NX_LINUX
++    capacity += linux_ext_count;
++#endif
++    if (capacity > sizeof local / sizeof *local) {
++        names = malloc(capacity * sizeof *names);
+         if (!names) return VK_ERROR_OUT_OF_HOST_MEMORY;
+     }
++    VkInstanceCreateInfo ci = *in;
++#ifdef NX_LINUX
++    uint32_t n = 0;
++    int vi = 0;
++    for (uint32_t i = 0; i < in->enabledExtensionCount; i++) {
++        const char *name = in->ppEnabledExtensionNames[i];
++        if (!strcmp(name, VK_NN_VI_SURFACE_EXTENSION_NAME)) { vi = 1; continue; }
++        names[n++] = name;
++    }
++    if (vi) for (int k = 0; k < linux_ext_count; k++) {
++        uint32_t i = 0;
++        while (i < n && strcmp(names[i], linux_exts[k])) i++;
++        if (i == n) names[n++] = linux_exts[k];
++    }
++    ci.enabledExtensionCount = n;
++#else
+     for (uint32_t i = 0; i < in->enabledExtensionCount; ++i) names[i] = android_extension_name(in->ppEnabledExtensionNames[i]);
+-    VkInstanceCreateInfo ci = *in;
++#endif
+     ci.ppEnabledExtensionNames = names;
+     FP_IN; VkResult r = create_instance(&ci, NULL, instance); FP_OUT;
+     if (names != local) free(names);
+@@ -147,11 +193,19 @@
+     VkSwapchainKHR real; uint64_t epoch; uint32_t nreal; VkImage img[GMAX]; VkSemaphore copied[GMAX], acq[GMAX]; uint32_t acq_at;
+     uint32_t n; VkImage proxy[GMAX]; VkDeviceMemory mem[GMAX]; VkFence done[GMAX]; int busy[GMAX];
+     uint32_t family; VkQueue cq; VkCommandPool pool; VkCommandBuffer cb[GMAX];
++#ifdef NX_LINUX
++    VkExtent2D real_extent;
++    uint64_t serial, acquired_serial[GMAX];
++    uint32_t next_proxy, acquired_real[GMAX];
++    int acquired[GMAX];
++#endif
+ } GSwap;
+ static GSurf *surfaces; static GSwap *swaps;
+ static pthread_mutex_t present_mu = PTHREAD_MUTEX_INITIALIZER;   // the surface / swapchain lists and every real swapchain call but the acquire
++#ifndef NX_LINUX
+ static int crop_applied;  // reset on swapchain creation, even for a recycled native window
+ static guest_crop_rect last_crop;
++#endif
+ static struct { VkQueue q; uint32_t family; pthread_mutex_t mu; } queues[16] = {[0 ... 15] = {.mu = PTHREAD_MUTEX_INITIALIZER}}; static _Atomic unsigned nqueues;
+ static pthread_mutex_t other_queue_mu = PTHREAD_MUTEX_INITIALIZER;   // a queue not from vkGetDeviceQueue
+ static pthread_mutex_t *queue_lock(VkQueue q) {
+@@ -164,12 +218,20 @@
+     X(vkCmdPipelineBarrier) X(vkCmdCopyImage) X(vkCreateSemaphore) X(vkDestroySemaphore) X(vkCreateFence) X(vkDestroyFence) X(vkResetFences) \
+     X(vkGetPhysicalDeviceMemoryProperties) \
+     X(vkGetPhysicalDeviceQueueFamilyProperties)
++#ifdef NX_LINUX
++static PFN_vkCmdBlitImage px_vkCmdBlitImage;
++static PFN_vkGetPhysicalDeviceFormatProperties px_vkGetPhysicalDeviceFormatProperties;
++#endif
+ #define PX_DECL(f) static PFN_##f px_##f;
+ PROXY_FNS(PX_DECL)
+ #undef PX_DECL
+ static void load_proxy(void) {
+ #define PX_LOAD(f) px_##f = (PFN_##f)dlsym(loader, #f); if (!px_##f) die("[RED] guest Vulkan: selected loader lacks " #f);
+     PROXY_FNS(PX_LOAD)
++#ifdef NX_LINUX
++    PX_LOAD(vkCmdBlitImage)
++    PX_LOAD(vkGetPhysicalDeviceFormatProperties)
++#endif
+ #undef PX_LOAD
+ }
+ static GSurf *surf_of(VkSurfaceKHR h) { for (GSurf *s = surfaces; s; s = s->next) if ((uint64_t)(uintptr_t)s == (uint64_t)h) return s; return NULL; }
+@@ -205,31 +267,71 @@
+     for (GSwap *s = swaps; s; s = s->next) if (s->surf == g && s->real) swap_drop_real(s);   // made on the old window
+     if (g->real) real_vkDestroySurfaceKHR(g->inst, g->real, NULL);
+     g->real = VK_NULL_HANDLE;
++#ifdef NX_LINUX
++    FP_IN; VkResult r = nx_linux_vk_surface(w, g->inst, &g->real) ? VK_ERROR_INITIALIZATION_FAILED : VK_SUCCESS; FP_OUT;
++#else
+     PFN_vkCreateAndroidSurfaceKHR fn = (PFN_vkCreateAndroidSurfaceKHR)gipa(g->inst, "vkCreateAndroidSurfaceKHR");
+     VkAndroidSurfaceCreateInfoKHR ci = {.sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR, .window = w};
+     FP_IN; VkResult r = fn ? fn(g->inst, &ci, NULL, &g->real) : VK_ERROR_EXTENSION_NOT_PRESENT; FP_OUT;
++#endif
+     ANativeWindow_release(w); vka_guest_end_wsi();
+-    if (r != VK_SUCCESS) { g->real = VK_NULL_HANDLE; VRED("guest Vulkan: the Android surface on window %p: %d", (void *)w, r); return 0; }
+-    static int n; if (n++ < 8) VLOG("guest surface: Android surface on window %p (window generation %llu)", (void *)w, (unsigned long long)e);
++    if (r != VK_SUCCESS) { g->real = VK_NULL_HANDLE; VRED("guest Vulkan: surface on window %p: %d", (void *)w, r); return 0; }
++    static int n; if (n++ < 8) VLOG("guest surface: surface on window %p (window generation %llu)", (void *)w, (unsigned long long)e);
+     g->epoch = e;
+     return 1;
+ }
++#ifdef NX_LINUX
++static VkExtent2D linux_extent(const VkSurfaceCapabilitiesKHR *caps, ANativeWindow *w, VkExtent2D fallback) {
++    if (caps->currentExtent.width != UINT32_MAX) return caps->currentExtent;
++    int width = ANativeWindow_getWidth(w), height = ANativeWindow_getHeight(w);
++    VkExtent2D ext = {width > 0 ? (uint32_t)width : fallback.width, height > 0 ? (uint32_t)height : fallback.height};
++    if (ext.width < caps->minImageExtent.width) ext.width = caps->minImageExtent.width;
++    if (ext.height < caps->minImageExtent.height) ext.height = caps->minImageExtent.height;
++    if (ext.width > caps->maxImageExtent.width) ext.width = caps->maxImageExtent.width;
++    if (ext.height > caps->maxImageExtent.height) ext.height = caps->maxImageExtent.height;
++    return ext;
++}
++#endif
+ // The real swapchain on the current window, as many images as the guest asked for; under present_mu. 0: no window now
+ static int swap_window(GSwap *s) {
+     if (!surf_window(s->surf)) return 0;
+     if (s->real && s->epoch == s->surf->epoch) return 1;
+     if (s->real) swap_drop_real(s);
+     uint64_t e = s->surf->epoch;
+-    if (!vka_guest_begin_wsi(e)) return 0;
++    ANativeWindow *win = vka_guest_begin_wsi(e);
++    if (!win) return 0;
+     VkSwapchainCreateInfoKHR ci = s->ci;
++#ifdef NX_LINUX
++    uint32_t families[16], nf = 0;
++#endif
+     ci.surface = s->surf->real; ci.oldSwapchain = VK_NULL_HANDLE; ci.minImageCount = s->want_min;
+     ci.imageUsage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+     if (last_physical) {   // Android lists IDENTITY / rotations and OPAQUE / INHERIT; a Switch game may ask for a transform or alpha the Android surface lacks
+         VkSurfaceCapabilitiesKHR caps;
+         if (real_vkGetPhysicalDeviceSurfaceCapabilitiesKHR(last_physical, ci.surface, &caps) == VK_SUCCESS) {
++#ifdef NX_LINUX
++            ci.imageExtent = linux_extent(&caps, win, ci.imageExtent);
++            if (ci.minImageCount < caps.minImageCount) ci.minImageCount = caps.minImageCount;
++            if (caps.maxImageCount && ci.minImageCount > caps.maxImageCount) ci.minImageCount = caps.maxImageCount;
++            ci.imageUsage = VK_IMAGE_USAGE_TRANSFER_DST_BIT;
++            if (!ci.imageExtent.width || !ci.imageExtent.height || !(caps.supportedUsageFlags & ci.imageUsage)) {
++                vka_guest_end_wsi(); VRED("guest swapchain: Linux surface has no usable extent or transfer destination"); return 0;
++            }
++            for (unsigned k = 0, nq = atomic_load(&nqueues); k < nq; k++) {
++                uint32_t j = 0;
++                while (j < nf && families[j] != queues[k].family) j++;
++                if (j == nf) families[nf++] = queues[k].family;
++            }
++            if (nf > 1) { ci.imageSharingMode = VK_SHARING_MODE_CONCURRENT; ci.queueFamilyIndexCount = nf; ci.pQueueFamilyIndices = families; }
++#endif
+             if (!(caps.supportedTransforms & ci.preTransform)) ci.preTransform = caps.currentTransform;
+             if (!(caps.supportedCompositeAlpha & ci.compositeAlpha))
++#ifdef NX_LINUX
++                ci.compositeAlpha = caps.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR ? VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR :
++                    (VkCompositeAlphaFlagBitsKHR)(caps.supportedCompositeAlpha & (0u - caps.supportedCompositeAlpha));
++#else
+                 ci.compositeAlpha = caps.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR ? VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR : VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
++#endif
+             if (!(caps.supportedUsageFlags & VK_IMAGE_USAGE_TRANSFER_DST_BIT)) VRED("guest swapchain: the Android surface lists no transfer destination use (0x%x)", caps.supportedUsageFlags);
+             static int told; if (told++ < 4) VLOG("guest surface caps: current %ux%u transform 0x%x (supported 0x%x), alpha 0x%x, images %u..%u", caps.currentExtent.width, caps.currentExtent.height,
+                  caps.currentTransform, caps.supportedTransforms, caps.supportedCompositeAlpha, caps.minImageCount, caps.maxImageCount);
+@@ -238,6 +340,9 @@
+     FP_IN; VkResult r = real_vkCreateSwapchainKHR(s->dev, &ci, NULL, &s->real); FP_OUT;
+     // The Switch gives exactly the images asked for. Android's WSI adds the compositor's undequeued buffers: ask for fewer until the count matches (crash with a 4th image, 2026-11-30)
+     uint32_t n = 0;
++#ifdef NX_LINUX
++    if (r == VK_SUCCESS) r = real_vkGetSwapchainImagesKHR(s->dev, s->real, &n, NULL);
++#else
+     for (int tries = 0; r == VK_SUCCESS && tries < 4; tries++) {
+         n = 0; real_vkGetSwapchainImagesKHR(s->dev, s->real, &n, NULL);
+         VLOG("guest swapchain: %u images for minImageCount %u (game asked %u)", n, ci.minImageCount, s->asked);
+@@ -247,7 +352,8 @@
+         ci.minImageCount = want;
+         FP_IN; r = real_vkCreateSwapchainKHR(s->dev, &ci, NULL, &s->real); FP_OUT;
+     }
+-    if (r == VK_SUCCESS && (!n || n > GMAX)) { real_vkDestroySwapchainKHR(s->dev, s->real, NULL); r = VK_ERROR_INITIALIZATION_FAILED; }
++#endif
++    if (r == VK_SUCCESS && (!n || n > GMAX)) { real_vkDestroySwapchainKHR(s->dev, s->real, NULL); s->real = VK_NULL_HANDLE; r = VK_ERROR_INITIALIZATION_FAILED; }
+     if (r == VK_SUCCESS) { s->nreal = n; real_vkGetSwapchainImagesKHR(s->dev, s->real, &s->nreal, s->img); }
+     VkSemaphoreCreateInfo sci = {.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
+     for (uint32_t i = 0; r == VK_SUCCESS && i < s->nreal; i++) {
+@@ -256,11 +362,18 @@
+     }
+     VLOG("guest vkCreateSwapchainKHR: %d (%ux%u, format %d, %u images, transform 0x%x, present mode %d; Android swapchain under the guest's)", r, ci.imageExtent.width, ci.imageExtent.height,
+          ci.imageFormat, s->nreal, ci.preTransform, ci.presentMode);
++#ifndef NX_LINUX
+     crop_applied = 0;  // WSI may reconfigure the producer, including on a failed replacement
++#endif
+     vka_guest_end_wsi();
+     if (r != VK_SUCCESS) { if (s->real) swap_drop_real(s); s->real = VK_NULL_HANDLE; return 0; }
+     s->want_min = ci.minImageCount; s->epoch = e;
++#ifdef NX_LINUX
++    s->real_extent = ci.imageExtent; ++s->serial;
++    VLOG("guest swapchain: Linux %u real images for %u guest images, %ux%u", s->nreal, s->n, ci.imageExtent.width, ci.imageExtent.height);
++#else
+     if (s->nreal != s->n) VRED("guest swapchain: %u Android images for the guest's %u", s->nreal, s->n);
++#endif
+     return 1;
+ }
+ 
+@@ -365,17 +478,45 @@
+     if (g && surf_window(g) && vka_guest_begin_wsi(g->epoch)) { VkSurfaceKHR rs = g->real; r = real_##name args; vka_guest_end_wsi(); } \
+     pthread_mutex_unlock(&present_mu); return r; }
+ SURFACE_QUERY(vkGetPhysicalDeviceSurfaceSupportKHR, (VkPhysicalDevice d, uint32_t queue, VkSurfaceKHR s, VkBool32 *out), (d, queue, rs, out))
++#ifdef NX_LINUX
++static VkResult guest_vkGetPhysicalDeviceSurfaceCapabilitiesKHR(VkPhysicalDevice d, VkSurfaceKHR s, VkSurfaceCapabilitiesKHR *out) {
++    pthread_mutex_lock(&present_mu);
++    GSurf *g = surf_of(s);
++    VkResult r = VK_ERROR_SURFACE_LOST_KHR;
++    if (g && surf_window(g)) {
++        ANativeWindow *w = vka_guest_begin_wsi(g->epoch);
++        if (w) {
++            r = real_vkGetPhysicalDeviceSurfaceCapabilitiesKHR(d, g->real, out);
++            if (r == VK_SUCCESS) {
++                out->currentExtent = linux_extent(out, w, (VkExtent2D){1280, 720});
++                // Proxy images are independent of the compositor's minimum.
++                if (out->minImageCount > 2) out->minImageCount = 2;
++                out->maxImageCount = 3;
++            }
++            vka_guest_end_wsi();
++        }
++    }
++    pthread_mutex_unlock(&present_mu);
++    return r;
++}
++#else
+ SURFACE_QUERY(vkGetPhysicalDeviceSurfaceCapabilitiesKHR, (VkPhysicalDevice d, VkSurfaceKHR s, VkSurfaceCapabilitiesKHR *out), (d, rs, out))
++#endif
+ SURFACE_QUERY(vkGetPhysicalDeviceSurfaceFormatsKHR, (VkPhysicalDevice d, VkSurfaceKHR s, uint32_t *n, VkSurfaceFormatKHR *out), (d, rs, n, out))
+ SURFACE_QUERY(vkGetPhysicalDeviceSurfacePresentModesKHR, (VkPhysicalDevice d, VkSurfaceKHR s, uint32_t *n, VkPresentModeKHR *out), (d, rs, n, out))
+ #undef SURFACE_QUERY
+ 
+ // A real image for s on the current window, made again if the window changed. idx: the real index. sem / fence: what the acquire signals.
+ // VK_NOT_READY: no window now (the caller waits). Called without present_mu, takes it to (re)make the swapchain
+-static VkResult real_acquire(GSwap *s, uint64_t timeout, VkSemaphore sem, VkFence f, uint32_t *idx) {
++static VkResult real_acquire(GSwap *s, uint64_t timeout, VkSemaphore sem, VkFence f, uint32_t *idx, uint64_t *serial) {
+     pthread_mutex_lock(&present_mu);
+     int ok = swap_window(s);
+     VkSwapchainKHR real = s->real; uint64_t e = s->epoch;
++#ifdef NX_LINUX
++    if (serial) *serial = s->serial;
++#else
++    (void)serial;
++#endif
+     pthread_mutex_unlock(&present_mu);
+     if (!ok) return VK_NOT_READY;
+     if (!vka_guest_begin_wsi(e)) return VK_NOT_READY;
+@@ -399,19 +540,47 @@
+     for (;;) {
+         uint64_t spent = now_ns() - start, left = timeout == UINT64_MAX ? UINT64_MAX : timeout > spent ? timeout - spent : 0;
+         uint32_t j = 0;
++#ifdef NX_LINUX
++        uint32_t slot = UINT32_MAX;
++        uint64_t serial = 0;
++        pthread_mutex_lock(&present_mu);
++        for (uint32_t k = 0; k < s->n; k++) {
++            uint32_t i = (s->next_proxy + k) % s->n;
++            if (!s->acquired[i]) { slot = i; s->acquired[i] = 1; s->next_proxy = (i + 1) % s->n; break; }
++        }
++        pthread_mutex_unlock(&present_mu);
++        if (slot == UINT32_MAX) {
++            if (timeout != UINT64_MAX && now_ns() - start >= timeout) return timeout ? VK_TIMEOUT : VK_NOT_READY;
++            wait_window(); continue;
++        }
++#endif
+         // An infinite acquire on a disappearing window must not deadlock surfaceDestroyed: the driver is asked in slices
+-        VkResult r = real_acquire(s, left < slice ? left : slice, sem, f, &j);
++#ifdef NX_LINUX
++        VkResult r = real_acquire(s, left < slice ? left : slice, sem, f, &j, &serial);
++#else
++        VkResult r = real_acquire(s, left < slice ? left : slice, sem, f, &j, NULL);
++#endif
+         if (r == VK_SUCCESS) {
++#ifdef NX_LINUX
++            uint32_t i = slot;
++#else
+             uint32_t i = j % s->n;
++#endif
+             pthread_mutex_lock(&present_mu);
++#ifdef NX_LINUX
++            s->acquired_real[i] = j; s->acquired_serial[i] = serial;
++#endif
+             if (s->busy[i]) { FP_IN; fpreal_vkWaitForFences(s->dev, 1, &s->done[i], VK_TRUE, UINT64_MAX); FP_OUT; }   // the last copy out of this image (a present after a window change)
+             pthread_mutex_unlock(&present_mu);
+             if (waiting) { VLOG("guest vkAcquireNextImageKHR: a window again after %d waits", waiting); waiting = 0; }
+             *image = i;
+             return VK_SUCCESS;
+         }
++#ifdef NX_LINUX
++        pthread_mutex_lock(&present_mu); s->acquired[slot] = 0; pthread_mutex_unlock(&present_mu);
++#endif
+         if (r != VK_TIMEOUT && r != VK_NOT_READY) return r;
+-        if (timeout != UINT64_MAX && now_ns() - start >= timeout) return VK_TIMEOUT;
++        if (timeout != UINT64_MAX && now_ns() - start >= timeout) return timeout ? VK_TIMEOUT : VK_NOT_READY;
+         if (r == VK_NOT_READY) { if (!waiting++) VLOG("guest vkAcquireNextImageKHR: no window: waiting for one"); wait_window(); }
+     }
+ }
+@@ -455,7 +624,11 @@
+         VkQueueFamilyProperties fp[16]; uint32_t nf = 16;
+         px_vkGetPhysicalDeviceQueueFamilyProperties(last_physical, &nf, fp);
+         uint32_t fam = UINT32_MAX; VkQueue cq = VK_NULL_HANDLE; unsigned nq = atomic_load(&nqueues);
++#ifdef NX_LINUX
++        const VkQueueFlags runs = VK_QUEUE_GRAPHICS_BIT;
++#else
+         const VkQueueFlags runs = VK_QUEUE_GRAPHICS_BIT | VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT;
++#endif
+         for (unsigned k = 0; k < nq; k++) if (queues[k].q == q && queues[k].family < nf && (fp[queues[k].family].queueFlags & runs)) { cq = q; fam = queues[k].family; }
+         for (unsigned k = 0; k < nq && !cq; k++) if (queues[k].family < nf && (fp[queues[k].family].queueFlags & VK_QUEUE_GRAPHICS_BIT)) { cq = queues[k].q; fam = queues[k].family; }
+         if (!cq) { VRED("guest present: no queue of the game's runs transfer commands (present queue %p)", (void *)q); return VK_ERROR_INITIALIZATION_FAILED; }
+@@ -478,9 +651,27 @@
+     px_vkBeginCommandBuffer(cb, &bi);
+     barrier(cb, s->proxy[i], VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, 0, VK_ACCESS_TRANSFER_READ_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT);
+     barrier(cb, s->img[j], VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT);
+-    VkImageCopy rg = {.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1}, .dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
+-                      .extent = {s->ci.imageExtent.width, s->ci.imageExtent.height, 1}};
+-    px_vkCmdCopyImage(cb, s->proxy[i], VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, s->img[j], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &rg);
++#ifdef NX_LINUX
++    int xywh[4]; dm_vi_layer_crop(xywh);
++    guest_crop_rect rect = guest_buffer_crop(xywh, s->ci.imageExtent.width, s->ci.imageExtent.height);
++    if (rect.right || s->ci.imageExtent.width != s->real_extent.width || s->ci.imageExtent.height != s->real_extent.height) {
++        if (!rect.right) rect = (guest_crop_rect){0, 0, s->ci.imageExtent.width, s->ci.imageExtent.height};
++        VkImageBlit blit = {.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
++            .srcOffsets = {{rect.left, rect.top, 0}, {rect.right, rect.bottom, 1}},
++            .dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
++            .dstOffsets = {{0, 0, 0}, {s->real_extent.width, s->real_extent.height, 1}}};
++        VkFormatProperties fp; px_vkGetPhysicalDeviceFormatProperties(last_physical, s->ci.imageFormat, &fp);
++        const VkFormatFeatureFlags need = VK_FORMAT_FEATURE_BLIT_SRC_BIT | VK_FORMAT_FEATURE_BLIT_DST_BIT;
++        if ((fp.optimalTilingFeatures & need) != need) { px_vkEndCommandBuffer(cb); VRED("guest present: format %d cannot blit", s->ci.imageFormat); return VK_ERROR_FORMAT_NOT_SUPPORTED; }
++        VkFilter filter = fp.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT ? VK_FILTER_LINEAR : VK_FILTER_NEAREST;
++        px_vkCmdBlitImage(cb, s->proxy[i], VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, s->img[j], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &blit, filter);
++    } else
++#endif
++    {
++        VkImageCopy rg = {.srcSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1}, .dstSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1},
++                          .extent = {s->ci.imageExtent.width, s->ci.imageExtent.height, 1}};
++        px_vkCmdCopyImage(cb, s->proxy[i], VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, s->img[j], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &rg);
++    }
+     barrier(cb, s->img[j], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_ACCESS_TRANSFER_WRITE_BIT, 0, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT);
+     barrier(cb, s->proxy[i], VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, 0, 0, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT);
+     px_vkEndCommandBuffer(cb);
+@@ -514,13 +705,17 @@
+     // The guest's image i goes to real image i, which its acquire took. After a window change that real image is not acquired: the host takes one
+     // itself (its own semaphore), waiting for a window as the acquire does
+     int same = s->real && s->epoch == s->surf->epoch && s->epoch == now_epoch();
++#ifdef NX_LINUX
++    same = same && s->acquired[i] && s->acquired_serial[i] == s->serial && s->acquired_real[i] < s->nreal;
++    if (same) j = s->acquired_real[i];
++#endif
+     if (!same) {
+         static int waits;
+         for (;;) {
+             VkSemaphore sem = VK_NULL_HANDLE;
+             if (swap_window(s)) { sem = s->acq[s->acq_at++ % s->nreal]; }
+             pthread_mutex_unlock(&present_mu);
+-            r = sem ? real_acquire(s, 16000000, sem, VK_NULL_HANDLE, &j) : VK_NOT_READY;
++            r = sem ? real_acquire(s, 16000000, sem, VK_NULL_HANDLE, &j, NULL) : VK_NOT_READY;
+             pthread_mutex_lock(&present_mu);
+             if (r == VK_SUCCESS) { own = sem; break; }
+             if (r != VK_TIMEOUT && r != VK_NOT_READY) break;
+@@ -541,6 +736,7 @@
+         goto done;
+     }
+     if (r == VK_SUCCESS) {
++#ifndef NX_LINUX
+         // The Android swapchain scales the queued source rectangle to the window. Do not redraw or resize the guest image
+         int xywh[4]; dm_vi_layer_crop(xywh);
+         guest_crop_rect rect = guest_buffer_crop(xywh, s->ci.imageExtent.width, s->ci.imageExtent.height);
+@@ -549,6 +745,7 @@
+             if (err) VRED("guest VI buffer crop rejected: %d", err);
+             else { last_crop = rect; crop_applied = 1; VLOG("guest VI source [%d,%d..%d,%d] on %ux%u (empty = full)", rect.left, rect.top, rect.right, rect.bottom, s->ci.imageExtent.width, s->ci.imageExtent.height); }
+         }
++#endif
+         r = copy_submit(s, q, i, j, info, own);
+         if (r == VK_SUCCESS) {
+             VkPresentInfoKHR pi = {.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR, .waitSemaphoreCount = 1, .pWaitSemaphores = &s->copied[j],
+@@ -567,6 +764,9 @@
+         if (r == VK_SUBOPTIMAL_KHR || r == VK_ERROR_OUT_OF_DATE_KHR || r == VK_ERROR_SURFACE_LOST_KHR) r = VK_SUCCESS;
+     }
+ done:
++#ifdef NX_LINUX
++    if (s) s->acquired[i] = 0;
++#endif
+     pthread_mutex_unlock(&present_mu);
+     if (info->pResults) info->pResults[0] = r;
+     if (r == VK_SUCCESS) {

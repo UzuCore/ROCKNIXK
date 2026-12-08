@@ -38,8 +38,8 @@
   # Displayserver to use (wl / no)
     DISPLAYSERVER="wl"
 
-  # Windowmanager to use (weston / swaywm-env / no)
-    WINDOWMANAGER="swaywm-env"
+  # Windowmanager to use (kwin-env / no)
+    WINDOWMANAGER="kwin-env"
 
   # Additional drivers to install:
   # for a list of additional drivers see packages/linux-drivers
@@ -53,7 +53,7 @@
     FIRMWARE=""
 
   # Additional packages to install
-    ADDITIONAL_PACKAGES="gamepadcalibration openabl inputplumber extra-firmware"
+    ADDITIONAL_PACKAGES="gamepadcalibration openabl inputplumber extra-firmware rocknix-turnip-selector armsx2-turnip"
 
   # Debug tty path
     DEBUG_TTY="/dev/ttyMSM0"

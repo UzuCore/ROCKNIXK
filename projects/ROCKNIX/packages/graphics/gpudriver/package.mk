@@ -42,12 +42,12 @@ post_makeinstall_target() {
   sed -e "s/@DTB_OVERLAY_UNLOAD@/${DTB_OVERLAY_UNLOAD}/g" \
       -i  ${INSTALL}/usr/bin/gpudriver
 
-  # RK3566 must initialize its selected GPU stack before Sway starts.
+  # RK3566 must initialize its selected GPU stack before KWin starts.
   if [ "${DEVICE}" = "RK3566" ]; then
-    mkdir -p "${INSTALL}/usr/lib/systemd/system/sway.service.d"
+    mkdir -p "${INSTALL}/usr/lib/systemd/system/kwin.service.d"
     install -m 0644 "${PKG_DIR}/system.d.rk3566/rocknix-gpudriver.service" \
       "${INSTALL}/usr/lib/systemd/system/rocknix-gpudriver.service"
-    install -m 0644 "${PKG_DIR}/system.d.rk3566/10-gpudriver-before-sway.conf" \
-      "${INSTALL}/usr/lib/systemd/system/sway.service.d/10-gpudriver-before-sway.conf"
+    install -m 0644 "${PKG_DIR}/system.d.rk3566/10-gpudriver-before-kwin.conf" \
+      "${INSTALL}/usr/lib/systemd/system/kwin.service.d/10-gpudriver-before-kwin.conf"
   fi
 }

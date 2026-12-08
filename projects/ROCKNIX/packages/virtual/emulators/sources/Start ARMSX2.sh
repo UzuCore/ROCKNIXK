@@ -25,6 +25,4 @@ set_kill set "armsx2-qt"
 export QT_QPA_PLATFORM=wayland
 export SDL_AUDIODRIVER=pulseaudio
 
-sway_fullscreen "armsx2-qt" &
-
 /usr/share/armsx2-sa/armsx2-qt -datapath /storage/.config >/dev/null 2>&1

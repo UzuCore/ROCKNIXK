@@ -1,0 +1,60 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026-present ROCKNIX
+
+. /etc/profile
+
+MODE="${1:-apply}"
+BUS="unix:path=${XDG_RUNTIME_DIR:-/var/run/0-runtime-dir}/bus"
+DEVICE_ROOT=/org/kde/KWin/InputDevice
+DEVICE_IFACE=org.kde.KWin.InputDevice
+
+dbus_call() {
+  dbus-send --bus="${BUS}" --print-reply --dest=org.kde.KWin "$@" 2>/dev/null
+}
+
+touch_devices() {
+  dbus_call "${DEVICE_ROOT}" org.freedesktop.DBus.Properties.Get \
+    string:org.kde.KWin.InputDeviceManager string:devicesSysNames |
+    sed -n 's/.*string "\(event[0-9][0-9]*\)".*/\1/p' |
+    while read -r dev; do
+      if dbus_call "${DEVICE_ROOT}/${dev}" org.freedesktop.DBus.Properties.Get \
+        string:"${DEVICE_IFACE}" string:touch | grep -q 'boolean true'; then
+        echo "${dev}"
+      fi
+    done
+}
+
+[ "${DEVICE_HAS_TOUCHSCREEN}" = "true" ] || exit 1
+DEVICES=$(touch_devices)
+[ -n "${DEVICES}" ] || exit 1
+
+case "${MODE}" in
+  detect) exit 0 ;;
+  query)
+    for dev in ${DEVICES}; do
+      if dbus_call "${DEVICE_ROOT}/${dev}" org.freedesktop.DBus.Properties.Get \
+        string:"${DEVICE_IFACE}" string:enabled | grep -q 'boolean true'; then
+        echo 1
+        exit 0
+      fi
+    done
+    echo 0
+    exit 0
+    ;;
+  enable) ENABLED=1 ;;
+  disable) ENABLED=0 ;;
+  apply) ENABLED=$(get_setting rocknix.touchscreen.enabled); [ -z "${ENABLED}" ] && ENABLED=1 ;;
+  *) exit 2 ;;
+esac
+
+STATE=true
+[ "${ENABLED}" = 0 ] && STATE=false
+for dev in ${DEVICES}; do
+  dbus_call "${DEVICE_ROOT}/${dev}" org.freedesktop.DBus.Properties.Set \
+    string:"${DEVICE_IFACE}" string:enabled variant:boolean:"${STATE}" >/dev/null || exit 1
+  dbus_call "${DEVICE_ROOT}/${dev}" org.freedesktop.DBus.Properties.Get \
+    string:"${DEVICE_IFACE}" string:enabled | grep -q "boolean ${STATE}" || exit 1
+done
+[ "${MODE}" = apply ] || set_setting rocknix.touchscreen.enabled "${ENABLED}"
+exit 0

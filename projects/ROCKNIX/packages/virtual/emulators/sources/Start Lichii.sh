@@ -7,6 +7,5 @@ source /etc/profile
 
 set_kill set "lichii"
 
-sway_fullscreen "lichii" "class" &
 
 /usr/bin/start_lichii.sh >/dev/null 2>&1

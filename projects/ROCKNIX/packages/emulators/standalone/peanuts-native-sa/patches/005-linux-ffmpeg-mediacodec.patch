@@ -1,0 +1,410 @@
+diff --git a/linux/host/CMakeLists.txt b/linux/host/CMakeLists.txt
+--- a/linux/host/CMakeLists.txt
++++ b/linux/host/CMakeLists.txt
+@@ -94,4 +94,4 @@
+ set_source_files_properties(${VKA_C} PROPERTIES COMPILE_OPTIONS -O2)
+ # -rdynamic: the host looks some of its own symbols up by name (dlsym); the tables it collects are read through __start_ / __stop_
+ target_link_options(nxhost PRIVATE -rdynamic -Wl,--allow-shlib-undefined)
+-target_link_libraries(nxhost PRIVATE vpx dav1d zstddec SDL3 xcb m dl z pthread)   # libvulkan is opened at run time (vka_dev.c)
++target_link_libraries(nxhost PRIVATE vpx dav1d zstddec SDL3 xcb avcodec avutil swscale swresample m dl z pthread)   # libvulkan is opened at run time (vka_dev.c)
+diff --git a/linux/shim/shim_media.c b/linux/shim/shim_media.c
+--- a/linux/shim/shim_media.c
++++ b/linux/shim/shim_media.c
+@@ -1,15 +1,45 @@
+-// AMediaCodec / AMediaFormat: no decoder yet on Linux. AMediaCodec_createDecoderByType gives NULL, as for a type the device has no decoder for, so the host's
+-// own paths run (dav1d and libvpx for AV1 / VP9; H.264 and AAC movies and sounds stay off until this file decodes them)
++// AMediaCodec byte-buffer decoding on Linux, using FFmpeg.
+ #include <media/NdkMediaCodec.h>
++#include <libavcodec/avcodec.h>
++#include <libavutil/channel_layout.h>
++#include <libswresample/swresample.h>
++#include <libswscale/swscale.h>
++#include <limits.h>
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+-struct AMediaFormat { struct { char name[40]; int32_t v; } i[32]; int n; };
++struct AMediaFormat {
++    struct { char name[40]; int32_t v; } i[32];
++    int n, failed;
++    uint8_t *csd[3];
++    size_t csd_size[3];
++};
++struct AMediaCodec {
++    const AVCodec *decoder;
++    AVCodecContext *ctx;
++    AVFrame *frame;
++    AVPacket *packet;
++    struct SwsContext *sws;
++    SwrContext *swr;
++    AVChannelLayout layout;
++    int sample_rate, sample_format;
++    uint8_t *input, *output;
++    size_t input_cap, output_cap;
++    AMediaFormat format;
++    AMediaCodecBufferInfo info;
++    bool started, input_taken, packet_pending, eos_pending, eos_sent, eos_reported;
++    bool output_ready, output_taken, format_changed, have_format;
++};
+ #define K(n, s) const char *AMEDIAFORMAT_KEY_##n = s
+ K(CHANNEL_COUNT, "channel-count"); K(COLOR_FORMAT, "color-format"); K(COLOR_RANGE, "color-range"); K(COLOR_STANDARD, "color-standard"); K(DISPLAY_CROP, "crop"); K(HEIGHT, "height");
+ K(IS_ADTS, "is-adts"); K(MAX_INPUT_SIZE, "max-input-size"); K(MIME, "mime"); K(PCM_ENCODING, "pcm-encoding"); K(SAMPLE_RATE, "sample-rate"); K(SLICE_HEIGHT, "slice-height");
+ K(STRIDE, "stride"); K(WIDTH, "width");
+ AMediaFormat *AMediaFormat_new(void) { return calloc(1, sizeof(AMediaFormat)); }
+-media_status_t AMediaFormat_delete(AMediaFormat *f) { free(f); return AMEDIA_OK; }
++media_status_t AMediaFormat_delete(AMediaFormat *f) {
++    if (f) for (int k = 0; k < 3; k++) free(f->csd[k]);
++    free(f);
++    return AMEDIA_OK;
++}
+ const char *AMediaFormat_toString(AMediaFormat *f) { (void)f; return "{}"; }
+ bool AMediaFormat_getInt32(AMediaFormat *f, const char *name, int32_t *out) { for (int k = 0; f && k < f->n; k++) if (!strcmp(f->i[k].name, name)) { *out = f->i[k].v; return true; } return false; }
+ bool AMediaFormat_getRect(AMediaFormat *f, const char *name, int32_t *l, int32_t *t, int32_t *r, int32_t *b) { (void)f; (void)name; (void)l; (void)t; (void)r; (void)b; return false; }
+@@ -19,19 +49,322 @@
+     if (f->n < 32) { strncpy(f->i[f->n].name, name, sizeof f->i[0].name - 1); f->i[f->n++].v = v; }
+ }
+ void AMediaFormat_setString(AMediaFormat *f, const char *name, const char *value) { (void)f; (void)name; (void)value; }
+-void AMediaFormat_setBuffer(AMediaFormat *f, const char *name, const void *data, size_t size) { (void)f; (void)name; (void)data; (void)size; }
+-AMediaCodec *AMediaCodec_createDecoderByType(const char *mime) { (void)mime; return NULL; }
+-media_status_t AMediaCodec_delete(AMediaCodec *c) { (void)c; return AMEDIA_OK; }
+-media_status_t AMediaCodec_configure(AMediaCodec *c, const AMediaFormat *f, ANativeWindow *s, AMediaCrypto *y, uint32_t flags) { (void)c; (void)f; (void)s; (void)y; (void)flags; return AMEDIA_ERROR_INVALID_OBJECT; }
+-media_status_t AMediaCodec_start(AMediaCodec *c) { (void)c; return AMEDIA_ERROR_INVALID_OBJECT; }
+-media_status_t AMediaCodec_stop(AMediaCodec *c) { (void)c; return AMEDIA_OK; }
+-media_status_t AMediaCodec_flush(AMediaCodec *c) { (void)c; return AMEDIA_OK; }
+-uint8_t *AMediaCodec_getInputBuffer(AMediaCodec *c, size_t idx, size_t *n) { (void)c; (void)idx; if (n) *n = 0; return NULL; }
+-uint8_t *AMediaCodec_getOutputBuffer(AMediaCodec *c, size_t idx, size_t *n) { (void)c; (void)idx; if (n) *n = 0; return NULL; }
+-ssize_t AMediaCodec_dequeueInputBuffer(AMediaCodec *c, int64_t us) { (void)c; (void)us; return AMEDIACODEC_INFO_TRY_AGAIN_LATER; }
+-media_status_t AMediaCodec_queueInputBuffer(AMediaCodec *c, size_t idx, off_t off, size_t size, uint64_t t, uint32_t flags) { (void)c; (void)idx; (void)off; (void)size; (void)t; (void)flags; return AMEDIA_ERROR_INVALID_OBJECT; }
+-ssize_t AMediaCodec_dequeueOutputBuffer(AMediaCodec *c, AMediaCodecBufferInfo *info, int64_t us) { (void)c; (void)info; (void)us; return AMEDIACODEC_INFO_TRY_AGAIN_LATER; }
+-AMediaFormat *AMediaCodec_getOutputFormat(AMediaCodec *c) { (void)c; return NULL; }
+-media_status_t AMediaCodec_releaseOutputBuffer(AMediaCodec *c, size_t idx, bool render) { (void)c; (void)idx; (void)render; return AMEDIA_ERROR_INVALID_OBJECT; }
+-media_status_t AMediaCodec_getName(AMediaCodec *c, char **name) { (void)c; if (name) *name = NULL; return AMEDIA_ERROR_INVALID_OBJECT; }
+-void AMediaCodec_releaseName(AMediaCodec *c, char *name) { (void)c; (void)name; }
++void AMediaFormat_setBuffer(AMediaFormat *f, const char *name, const void *data, size_t size) {
++    if (!f || strlen(name) != 5 || strncmp(name, "csd-", 4) || name[4] < '0' || name[4] > '2') return;
++    int k = name[4] - '0';
++    uint8_t *p = size ? malloc(size) : NULL;
++    if (size && (!p || !data)) { free(p); f->failed = 1; return; }
++    if (size) memcpy(p, data, size);
++    free(f->csd[k]);
++    f->csd[k] = p;
++    f->csd_size[k] = size;
++}
++
++static void codec_error(AMediaCodec *c, const char *where, int err) {
++    char msg[AV_ERROR_MAX_STRING_SIZE];
++    av_strerror(err, msg, sizeof msg);
++    fprintf(stderr, "[media] FFmpeg %s %s: %s\n", c->decoder->name, where, msg);
++}
++
++AMediaCodec *AMediaCodec_createDecoderByType(const char *mime) {
++    if (!mime) return NULL;
++    enum AVCodecID id = AV_CODEC_ID_NONE;
++    if (!strcmp(mime, "video/avc")) id = AV_CODEC_ID_H264;
++    else if (!strcmp(mime, "video/hevc")) id = AV_CODEC_ID_HEVC;
++    else if (!strcmp(mime, "audio/mp4a-latm")) id = AV_CODEC_ID_AAC;
++    // AV1 and VP9 retain the host's existing software decoder paths.
++    if (id == AV_CODEC_ID_NONE) return NULL;
++    const AVCodec *decoder = avcodec_find_decoder(id);
++    if (!decoder) return NULL;
++    AMediaCodec *c = calloc(1, sizeof *c);
++    if (c) c->decoder = decoder;
++    return c;
++}
++
++media_status_t AMediaCodec_delete(AMediaCodec *c) {
++    if (!c) return AMEDIA_OK;
++    avcodec_free_context(&c->ctx);
++    av_frame_free(&c->frame);
++    av_packet_free(&c->packet);
++    sws_freeContext(c->sws);
++    swr_free(&c->swr);
++    av_channel_layout_uninit(&c->layout);
++    free(c->input);
++    av_free(c->output);
++    free(c);
++    return AMEDIA_OK;
++}
++
++media_status_t AMediaCodec_configure(AMediaCodec *c, const AMediaFormat *f, ANativeWindow *s, AMediaCrypto *y, uint32_t flags) {
++    if (!c || !f || f->failed || c->ctx || s || y || flags) return AMEDIA_ERROR_INVALID_PARAMETER;
++    c->ctx = avcodec_alloc_context3(c->decoder);
++    c->frame = av_frame_alloc();
++    c->packet = av_packet_alloc();
++    if (!c->ctx || !c->frame || !c->packet) return AMEDIA_ERROR_UNKNOWN;
++    AVCodecContext *ctx = c->ctx;
++    int32_t v = 0;
++    AMediaFormat_getInt32((AMediaFormat *)f, AMEDIAFORMAT_KEY_WIDTH, &ctx->width);
++    AMediaFormat_getInt32((AMediaFormat *)f, AMEDIAFORMAT_KEY_HEIGHT, &ctx->height);
++    AMediaFormat_getInt32((AMediaFormat *)f, AMEDIAFORMAT_KEY_SAMPLE_RATE, &ctx->sample_rate);
++    if (AMediaFormat_getInt32((AMediaFormat *)f, AMEDIAFORMAT_KEY_CHANNEL_COUNT, &v) && v > 0 && v <= 32)
++        av_channel_layout_default(&ctx->ch_layout, v);
++    ctx->pkt_timebase = (AVRational){1, 1000000};
++    ctx->thread_count = ctx->codec_type == AVMEDIA_TYPE_VIDEO ? 2 : 1;
++    ctx->thread_type = FF_THREAD_SLICE;
++    if (AMediaFormat_getInt32((AMediaFormat *)f, "low-latency", &v) && v) ctx->flags |= AV_CODEC_FLAG_LOW_DELAY;
++    size_t extra = 0;
++    for (int k = 0; k < 3; k++) {
++        if (f->csd_size[k] > INT_MAX - AV_INPUT_BUFFER_PADDING_SIZE - extra) return AMEDIA_ERROR_INVALID_PARAMETER;
++        extra += f->csd_size[k];
++    }
++    if (extra) {
++        ctx->extradata = av_mallocz(extra + AV_INPUT_BUFFER_PADDING_SIZE);
++        if (!ctx->extradata) return AMEDIA_ERROR_UNKNOWN;
++        ctx->extradata_size = (int)extra;
++        size_t off = 0;
++        for (int k = 0; k < 3; k++) {
++            if (f->csd_size[k]) memcpy(ctx->extradata + off, f->csd[k], f->csd_size[k]);
++            off += f->csd_size[k];
++        }
++    }
++    c->input_cap = 1 << 20;
++    if (AMediaFormat_getInt32((AMediaFormat *)f, AMEDIAFORMAT_KEY_MAX_INPUT_SIZE, &v) && v > 0)
++        c->input_cap = v;
++    if (c->input_cap > (64u << 20)) return AMEDIA_ERROR_INVALID_PARAMETER;
++    c->input = malloc(c->input_cap);
++    if (!c->input) return AMEDIA_ERROR_UNKNOWN;
++    int err = avcodec_open2(ctx, c->decoder, NULL);
++    if (err < 0) { codec_error(c, "open", err); return AMEDIA_ERROR_UNSUPPORTED; }
++    return AMEDIA_OK;
++}
++
++media_status_t AMediaCodec_start(AMediaCodec *c) {
++    if (!c || !c->ctx || !avcodec_is_open(c->ctx)) return AMEDIA_ERROR_INVALID_OBJECT;
++    c->started = true;
++    return AMEDIA_OK;
++}
++
++media_status_t AMediaCodec_flush(AMediaCodec *c) {
++    if (!c || !c->ctx || !avcodec_is_open(c->ctx)) return AMEDIA_ERROR_INVALID_OBJECT;
++    avcodec_flush_buffers(c->ctx);
++    av_packet_unref(c->packet);
++    av_frame_unref(c->frame);
++    swr_free(&c->swr);
++    c->input_taken = c->packet_pending = c->eos_pending = c->eos_sent = c->eos_reported = false;
++    c->output_ready = c->output_taken = c->format_changed = c->have_format = false;
++    return AMEDIA_OK;
++}
++
++media_status_t AMediaCodec_stop(AMediaCodec *c) {
++    if (!c) return AMEDIA_ERROR_INVALID_OBJECT;
++    if (c->ctx && avcodec_is_open(c->ctx)) AMediaCodec_flush(c);
++    c->started = false;
++    return AMEDIA_OK;
++}
++
++uint8_t *AMediaCodec_getInputBuffer(AMediaCodec *c, size_t idx, size_t *n) {
++    bool ok = c && c->input_taken && idx == 0;
++    if (n) *n = ok ? c->input_cap : 0;
++    return ok ? c->input : NULL;
++}
++
++ssize_t AMediaCodec_dequeueInputBuffer(AMediaCodec *c, int64_t us) {
++    (void)us;
++    if (!c || !c->started || c->input_taken || c->packet_pending || c->eos_pending || c->eos_sent)
++        return AMEDIACODEC_INFO_TRY_AGAIN_LATER;
++    c->input_taken = true;
++    return 0;
++}
++
++static int send_pending(AMediaCodec *c) {
++    int err;
++    if (c->packet_pending) {
++        err = avcodec_send_packet(c->ctx, c->packet);
++        if (err == AVERROR(EAGAIN)) return err;
++        c->packet_pending = false;
++        av_packet_unref(c->packet);
++        if (err < 0) { codec_error(c, "send", err); return err; }
++    }
++    if (c->eos_pending) {
++        err = avcodec_send_packet(c->ctx, NULL);
++        if (err == AVERROR(EAGAIN)) return err;
++        c->eos_pending = false;
++        c->eos_sent = true;
++        if (err < 0 && err != AVERROR_EOF) { codec_error(c, "drain", err); return err; }
++    }
++    return 0;
++}
++
++media_status_t AMediaCodec_queueInputBuffer(AMediaCodec *c, size_t idx, off_t off, size_t size, uint64_t t, uint32_t flags) {
++    if (!c || !c->started || !c->input_taken || idx) return AMEDIA_ERROR_INVALID_OBJECT;
++    c->input_taken = false;
++    if (off < 0 || (size_t)off > c->input_cap || size > c->input_cap - (size_t)off ||
++        (flags & AMEDIACODEC_BUFFER_FLAG_PARTIAL_FRAME)) return AMEDIA_ERROR_INVALID_PARAMETER;
++    if (size) {
++        if (av_new_packet(c->packet, (int)size) < 0) return AMEDIA_ERROR_UNKNOWN;
++        memcpy(c->packet->data, c->input + off, size);
++        c->packet->pts = (int64_t)t;
++        c->packet->dts = AV_NOPTS_VALUE;
++        c->packet_pending = true;
++    }
++    c->eos_pending = (flags & AMEDIACODEC_BUFFER_FLAG_END_OF_STREAM) != 0;
++    int err = send_pending(c);
++    return err >= 0 || err == AVERROR(EAGAIN) ? AMEDIA_OK : AMEDIA_ERROR_MALFORMED;
++}
++
++static int output_alloc(AMediaCodec *c, size_t size) {
++    if (size > INT32_MAX - AV_INPUT_BUFFER_PADDING_SIZE) return AVERROR(EINVAL);
++    if (size > c->output_cap || !c->output) {
++        uint8_t *p = av_realloc(c->output, size + AV_INPUT_BUFFER_PADDING_SIZE);
++        if (!p) return AVERROR(ENOMEM);
++        c->output = p;
++        c->output_cap = size;
++    }
++    return 0;
++}
++
++static int output_video(AMediaCodec *c, AVFrame *f, AMediaFormat *fmt) {
++    int w = f->width, h = f->height;
++    if (w <= 0 || h <= 0 || w > 16384 || h > 16384) return AVERROR(EINVAL);
++    int stride = (w + 63) & ~63, slice = (h + 1) & ~1;
++    size_t ysize = (size_t)stride * slice, size = ysize + ysize / 2;
++    int err = output_alloc(c, size);
++    if (err < 0) return err;
++    memset(c->output, 16, ysize);
++    memset(c->output + ysize, 128, size - ysize);
++    uint8_t *dst[] = {c->output, c->output + ysize, NULL, NULL};
++    int lines[] = {stride, stride, 0, 0};
++    bool bt709 = f->colorspace == AVCOL_SPC_BT709 || (f->colorspace == AVCOL_SPC_UNSPECIFIED && h >= 720);
++    bool full = f->color_range == AVCOL_RANGE_JPEG;
++    if (f->format == AV_PIX_FMT_YUV420P || f->format == AV_PIX_FMT_YUVJ420P || f->format == AV_PIX_FMT_NV12) {
++        if (f->format == AV_PIX_FMT_YUVJ420P) full = true;
++        for (int y = 0; y < h; y++) memcpy(dst[0] + (size_t)y * stride, f->data[0] + (ptrdiff_t)y * f->linesize[0], w);
++        for (int y = 0; y < (h + 1) / 2; y++) {
++            uint8_t *d = dst[1] + (size_t)y * stride;
++            const uint8_t *u = f->data[1] + (ptrdiff_t)y * f->linesize[1];
++            if (f->format == AV_PIX_FMT_NV12) memcpy(d, u, (w + 1) & ~1);
++            else {
++                const uint8_t *v = f->data[2] + (ptrdiff_t)y * f->linesize[2];
++                for (int x = 0; x < (w + 1) / 2; x++) { d[2*x] = u[x]; d[2*x+1] = v[x]; }
++            }
++        }
++    } else {
++        c->sws = sws_getCachedContext(c->sws, w, h, f->format, w, h, AV_PIX_FMT_NV12, SWS_BILINEAR, NULL, NULL, NULL);
++        if (!c->sws) return AVERROR(EINVAL);
++        const int *matrix = sws_getCoefficients(bt709 ? SWS_CS_ITU709 : SWS_CS_ITU601);
++        sws_setColorspaceDetails(c->sws, matrix, full, matrix, full, 0, 1 << 16, 1 << 16);
++        err = sws_scale(c->sws, (const uint8_t *const *)f->data, f->linesize, 0, h, dst, lines);
++        if (err != h) return err < 0 ? err : AVERROR(EINVAL);
++    }
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_WIDTH, w);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_HEIGHT, h);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_STRIDE, stride);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_SLICE_HEIGHT, slice);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_COLOR_FORMAT, 21);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_COLOR_STANDARD, bt709 ? 1 : 2);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_COLOR_RANGE, full ? 1 : 2);
++    return (int)size;
++}
++
++static int output_audio(AMediaCodec *c, AVFrame *f, AMediaFormat *fmt) {
++    int ch = f->ch_layout.nb_channels, rate = f->sample_rate;
++    if (ch <= 0 || ch > 32 || rate <= 0 || f->nb_samples < 0) return AVERROR(EINVAL);
++    if (!c->swr || c->sample_rate != rate || c->sample_format != f->format ||
++        av_channel_layout_compare(&c->layout, &f->ch_layout)) {
++        swr_free(&c->swr);
++        av_channel_layout_uninit(&c->layout);
++        int err = av_channel_layout_copy(&c->layout, &f->ch_layout);
++        if (err < 0) return err;
++        err = swr_alloc_set_opts2(&c->swr, &c->layout, AV_SAMPLE_FMT_S16, rate, &f->ch_layout, f->format, rate, 0, NULL);
++        if (err < 0 || (err = swr_init(c->swr)) < 0) { swr_free(&c->swr); return err; }
++        c->sample_rate = rate;
++        c->sample_format = f->format;
++    }
++    int count = swr_get_out_samples(c->swr, f->nb_samples);
++    if (count < 0) return count;
++    int err = output_alloc(c, (size_t)count * ch * 2);
++    if (err < 0) return err;
++    uint8_t *dst[] = {c->output};
++    int got = swr_convert(c->swr, dst, count, (const uint8_t **)f->extended_data, f->nb_samples);
++    if (got < 0) return got;
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_CHANNEL_COUNT, ch);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_SAMPLE_RATE, rate);
++    AMediaFormat_setInt32(fmt, AMEDIAFORMAT_KEY_PCM_ENCODING, 2);
++    return got * ch * 2;
++}
++
++static int receive_output(AMediaCodec *c) {
++    int err = avcodec_receive_frame(c->ctx, c->frame);
++    if (err == AVERROR(EAGAIN) && (c->packet_pending || c->eos_pending)) {
++        err = send_pending(c);
++        if (err < 0 && err != AVERROR(EAGAIN)) return err;
++        err = avcodec_receive_frame(c->ctx, c->frame);
++    }
++    if (err == AVERROR_EOF && !c->eos_reported) {
++        c->info = (AMediaCodecBufferInfo){.flags = AMEDIACODEC_BUFFER_FLAG_END_OF_STREAM};
++        c->output_ready = c->eos_reported = true;
++        return 0;
++    }
++    if (err < 0) return err;
++    AMediaFormat fmt = {0};
++    AVFrame *f = c->frame;
++    int size = c->ctx->codec_type == AVMEDIA_TYPE_VIDEO ? output_video(c, f, &fmt) : output_audio(c, f, &fmt);
++    int64_t pts = f->best_effort_timestamp;
++    if (pts == AV_NOPTS_VALUE) pts = f->pts;
++    av_frame_unref(f);
++    if (size < 0) return size;
++    if (!c->have_format || memcmp(&fmt, &c->format, sizeof fmt)) {
++        c->format = fmt;
++        c->have_format = c->format_changed = true;
++    }
++    c->info = (AMediaCodecBufferInfo){.size = size, .presentationTimeUs = pts == AV_NOPTS_VALUE ? 0 : pts};
++    c->output_ready = true;
++    return 0;
++}
++
++ssize_t AMediaCodec_dequeueOutputBuffer(AMediaCodec *c, AMediaCodecBufferInfo *info, int64_t us) {
++    (void)us;
++    if (!c || !c->started || !info || c->output_taken) return AMEDIACODEC_INFO_TRY_AGAIN_LATER;
++    if (!c->output_ready) {
++        int err = receive_output(c);
++        if (err < 0) {
++            if (err != AVERROR(EAGAIN) && err != AVERROR_EOF) codec_error(c, "receive", err);
++            return AMEDIACODEC_INFO_TRY_AGAIN_LATER;
++        }
++    }
++    if (c->format_changed) { c->format_changed = false; return AMEDIACODEC_INFO_OUTPUT_FORMAT_CHANGED; }
++    *info = c->info;
++    c->output_ready = false;
++    c->output_taken = true;
++    return 0;
++}
++
++uint8_t *AMediaCodec_getOutputBuffer(AMediaCodec *c, size_t idx, size_t *n) {
++    bool ok = c && c->output_taken && idx == 0;
++    if (n) *n = ok ? c->info.size : 0;
++    return ok ? c->output : NULL;
++}
++
++AMediaFormat *AMediaCodec_getOutputFormat(AMediaCodec *c) {
++    if (!c || !c->have_format) return NULL;
++    AMediaFormat *f = AMediaFormat_new();
++    if (f) *f = c->format;
++    return f;
++}
++
++media_status_t AMediaCodec_releaseOutputBuffer(AMediaCodec *c, size_t idx, bool render) {
++    (void)render;
++    if (!c || !c->output_taken || idx) return AMEDIA_ERROR_INVALID_OBJECT;
++    c->output_taken = false;
++    return AMEDIA_OK;
++}
++
++media_status_t AMediaCodec_getName(AMediaCodec *c, char **name) {
++    if (!c || !name) return AMEDIA_ERROR_INVALID_OBJECT;
++    size_t n = strlen(c->decoder->name) + sizeof "ffmpeg.";
++    *name = malloc(n);
++    if (!*name) return AMEDIA_ERROR_UNKNOWN;
++    snprintf(*name, n, "ffmpeg.%s", c->decoder->name);
++    return AMEDIA_OK;
++}
++void AMediaCodec_releaseName(AMediaCodec *c, char *name) { (void)c; free(name); }
+diff --git a/linux/shim/include/media/NdkMediaCodec.h b/linux/shim/include/media/NdkMediaCodec.h
+--- a/linux/shim/include/media/NdkMediaCodec.h
++++ b/linux/shim/include/media/NdkMediaCodec.h
+@@ -1,4 +1,4 @@
+-// The part of AMediaCodec the host uses; linux/shim/shim_media.c implements it (no decoder yet: AMediaCodec_createDecoderByType gives NULL, as for a type the device lacks)
++// The part of AMediaCodec the host uses; linux/shim/shim_media.c implements it.
+ #pragma once
+ #include <sys/types.h>
+ #include <android/native_window.h>

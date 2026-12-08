@@ -1,0 +1,760 @@
+diff --git a/linux/host/CMakeLists.txt b/linux/host/CMakeLists.txt
+new file mode 100644
+index 0000000..7a55e61
+--- /dev/null
++++ b/linux/host/CMakeLists.txt
+@@ -0,0 +1,90 @@
++# nxhost for aarch64 Linux (glibc): the Android host's sources, built as an executable against the stand-ins in linux/shim for the Android NDK interfaces.
++# The host's own sources are compiled with __ANDROID__ defined (they select their Linux-kernel paths with it) and NX_LINUX=1 (the few places where Bionic and glibc differ).
++#   cmake -S linux/host -B linux/build -G Ninja -DCMAKE_TOOLCHAIN_FILE=linux/host/aarch64-clang.cmake -DGAME=<base game title ID>
++cmake_minimum_required(VERSION 3.22)
++project(nxhost_linux C ASM)
++if(NOT CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
++  message(FATAL_ERROR "nxhost runs the game's own ARM64 code: build for aarch64")
++endif()
++find_package(Python3 REQUIRED COMPONENTS Interpreter)
++get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
++set(HOST ${ROOT}/dm/host)
++set(GFX ${ROOT}/dm/gfx)
++set(TP ${ROOT}/dm/third_party)
++set(SHIM ${ROOT}/linux/shim)
++set(AND ${ROOT}/android/host)
++set(GEN ${CMAKE_CURRENT_BINARY_DIR}/gen)
++
++set(ASM_IN ${HOST}/entry.S ${GFX}/nvn/nvn_entry.S ${GFX}/nvn/nvn_thunks.S)
++set(ASM_OUT)
++foreach(s ${ASM_IN})
++  get_filename_component(n ${s} NAME_WE)
++  set(o ${GEN}/asm/${n}.S)
++  add_custom_command(OUTPUT ${o} COMMAND ${Python3_EXECUTABLE} ${AND}/macho_asm_to_elf.py ${s} ${o} DEPENDS ${s} ${AND}/macho_asm_to_elf.py)
++  list(APPEND ASM_OUT ${o})
++endforeach()
++
++file(GLOB HOST_C CONFIGURE_DEPENDS ${HOST}/*.c)
++list(REMOVE_ITEM HOST_C ${HOST}/hle_movie_avc.c)
++list(APPEND HOST_C ${HOST}/plat/plat_android.c ${HOST}/plat/movie_avc_android.c ${HOST}/plat/front_android.c)
++set(NX_COOP_VENDOR_DIR "${TP}/pokopia-coop" CACHE PATH "The portable co-op module's sources")
++set(NX_COOP_VENDOR 0)
++if(EXISTS "${NX_COOP_VENDOR_DIR}/coop.h")
++  foreach(part ldn vnet mpnet plat auth disc)
++    list(APPEND HOST_C "${NX_COOP_VENDOR_DIR}/coop_${part}.c")
++  endforeach()
++  set(NX_COOP_VENDOR 1)
++endif()
++file(GLOB HOST_ANDROID_C CONFIGURE_DEPENDS ${HOST}/android/*.c)
++list(REMOVE_ITEM HOST_ANDROID_C ${HOST}/android/jni_android.c)   # no Java launcher
++list(APPEND HOST_C ${HOST_ANDROID_C})
++file(GLOB GFX_C CONFIGURE_DEPENDS ${GFX}/*.c ${GFX}/nvn/*.c ${GFX}/tex/*.c ${GFX}/vk_android/*.c)
++option(NX_LSFG "Lossless Scaling frame generation (GPL-3.0-or-later)" ON)
++if(NX_LSFG)
++  file(GLOB LSFG_C CONFIGURE_DEPENDS ${GFX}/vk_android/lsfg/*.c)
++  list(APPEND GFX_C ${LSFG_C})
++endif()
++file(GLOB SHIM_C CONFIGURE_DEPENDS ${SHIM}/*.c)
++
++file(GLOB_RECURSE VPX_C CONFIGURE_DEPENDS ${TP}/libvpx/*.c)
++add_library(vpx STATIC ${VPX_C})
++target_include_directories(vpx PRIVATE ${TP}/libvpx ${TP}/libvpx/config)
++target_compile_options(vpx PRIVATE -O2 -w)
++add_library(zstddec STATIC ${TP}/zstd/zstddeclib.c)
++target_compile_options(zstddec PRIVATE -O2 -w -fvisibility=hidden)
++file(GLOB DAV1D_C CONFIGURE_DEPENDS ${TP}/dav1d/src/*.c ${TP}/dav1d/config/tmpl/*.c)
++list(FILTER DAV1D_C EXCLUDE REGEX "_tmpl\\.c$")
++list(APPEND DAV1D_C ${TP}/dav1d/src/arm/cpu.c)
++file(GLOB DAV1D_S CONFIGURE_DEPENDS ${TP}/dav1d/src/arm/64/*.S)
++list(FILTER DAV1D_S EXCLUDE REGEX "(_tmpl|/util)\\.S$")
++add_library(dav1d STATIC ${DAV1D_C} ${DAV1D_S})
++target_include_directories(dav1d PRIVATE ${AND}/dav1d_config ${TP}/dav1d ${TP}/dav1d/include ${TP}/dav1d/config)
++target_compile_options(dav1d PRIVATE -O2 -w -fvisibility=hidden)
++target_compile_definitions(dav1d PRIVATE _GNU_SOURCE)
++
++set(PROFILE_DIR ${ROOT}/dm/peanuts/profile)
++set(GEN_INC ${GEN}/generic)
++configure_file(${PROFILE_DIR}/game_profile_generic.h ${GEN_INC}/game_profile.h COPYONLY)
++configure_file(${PROFILE_DIR}/vk_prewarm_seed_generic.h ${GEN_INC}/vk_prewarm_seed.h COPYONLY)
++set(SCHEMA_H ${GEN}/schema_stamp.h)
++add_custom_command(OUTPUT ${SCHEMA_H}
++  COMMAND ${Python3_EXECUTABLE} ${PROFILE_DIR}/gen_runtime_profile.py schema-stamp ${SCHEMA_H}
++  DEPENDS ${PROFILE_DIR}/gen_runtime_profile.py ${ROOT}/dm/games/game.py)
++# tls_slot.c first: its variable must be the first of the executable's thread-local block (linux/host/tls_slot.c)
++add_executable(nxhost ${CMAKE_CURRENT_SOURCE_DIR}/tls_slot.c ${CMAKE_CURRENT_SOURCE_DIR}/main_linux.c ${CMAKE_CURRENT_SOURCE_DIR}/front_sdl.c ${HOST_C} ${GFX_C} ${ROOT}/dm/peanuts/peanuts_audiosync.c ${ROOT}/dm/peanuts/peanuts_audiovoice.c ${SHIM_C} ${ASM_OUT} ${PROFILE_DIR}/profile_rt.c ${SCHEMA_H})
++set_target_properties(nxhost PROPERTIES OUTPUT_NAME nxhost_peanuts)
++target_include_directories(nxhost BEFORE PRIVATE ${SHIM}/include)
++# SDL3 (window, gamepads, audio): headers and library of the target system copied into linux/sysroot, else SDL3 built from source (linux/build.sh)
++set(NX_SYSROOT ${ROOT}/linux/sysroot CACHE PATH "include/SDL3 and lib/libSDL3.so of the target system")
++target_include_directories(nxhost PRIVATE ${NX_SYSROOT}/include)
++target_link_directories(nxhost PRIVATE ${NX_SYSROOT}/lib)
++# run time: a libSDL3.so.0 in lib/ next to the binary wins, else the system one
++set_target_properties(nxhost PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "\$ORIGIN/lib")
++target_include_directories(nxhost PRIVATE ${GEN_INC} ${GEN} ${PROFILE_DIR} ${GFX}/nvn/include ${TP}/vulkan-headers/include ${TP}/libvpx ${TP}/libvpx/config ${TP}/dav1d/include ${TP}/stb_vorbis ${HOST} ${NX_COOP_VENDOR_DIR})
++target_compile_definitions(nxhost PRIVATE _GNU_SOURCE __ANDROID__=1 __ANDROID_API__=33 NX_LINUX=1 main=nx_host_main DM_NUP_ZSTD NX_COOP_VENDOR=${NX_COOP_VENDOR} $<$<BOOL:${NX_LSFG}>:NX_LSFG>)
++target_compile_options(nxhost PRIVATE -O1 -g -Wall -Wno-unused-function -Wno-format -Wno-builtin-macro-redefined -fvisibility=hidden -include ${SHIM}/include/nx_linux_compat.h)
++file(GLOB VKA_C ${GFX}/vk_android/*.c)
++set_source_files_properties(${VKA_C} PROPERTIES COMPILE_OPTIONS -O2)
++# -rdynamic: the host looks some of its own symbols up by name (dlsym); the tables it collects are read through __start_ / __stop_
++target_link_options(nxhost PRIVATE -rdynamic -Wl,--allow-shlib-undefined)
++target_link_libraries(nxhost PRIVATE vpx dav1d zstddec SDL3 xcb m dl z pthread)   # libvulkan is opened at run time (vka_dev.c)
+diff --git a/linux/host/aarch64-clang.cmake b/linux/host/aarch64-clang.cmake
+new file mode 100644
+index 0000000..a980ae7
+--- /dev/null
++++ b/linux/host/aarch64-clang.cmake
+@@ -0,0 +1,8 @@
++# Cross build from x86_64 with clang and an arm64 multiarch sysroot (Debian / Ubuntu: /usr/lib/aarch64-linux-gnu)
++set(CMAKE_SYSTEM_NAME Linux)
++set(CMAKE_SYSTEM_PROCESSOR aarch64)
++set(CMAKE_C_COMPILER clang)
++set(CMAKE_ASM_COMPILER clang)
++set(CMAKE_C_COMPILER_TARGET aarch64-linux-gnu)
++set(CMAKE_ASM_COMPILER_TARGET aarch64-linux-gnu)
++set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+diff --git a/linux/host/front_sdl.c b/linux/host/front_sdl.c
+new file mode 100644
+index 0000000..2a24e55
+--- /dev/null
++++ b/linux/host/front_sdl.c
+@@ -0,0 +1,198 @@
++// The window, gamepads and touch on Linux, through SDL3, in the place of the Android launcher (android/app): a thread of its own makes the window and forwards SDL's events
++// to the functions the launcher calls (dm/host/android/input_android.h). The Vulkan replay makes its surface from the window through nx_linux_vk_surface.
++#define VK_USE_PLATFORM_XCB_KHR
++#include <xcb/xcb.h>
++#include <vulkan/vulkan.h>
++#include <SDL3/SDL.h>
++#include <SDL3/SDL_vulkan.h>
++#include <android/native_window.h>
++#include <pthread.h>
++#include <signal.h>
++#include <stdatomic.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++#include "android/input_android.h"
++
++static ANativeWindow g_anw;
++static SDL_Window *g_win;
++static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;
++static pthread_cond_t g_cv = PTHREAD_COND_INITIALIZER;
++static int g_ready;   // 1 window made, -1 none
++
++#define PADS 8
++static struct { SDL_JoystickID id; SDL_Gamepad *pad; int player, motion, has_acc; float acc[3]; } g_pad[PADS];
++static int pad_slot(SDL_JoystickID id) { for (int i = 0; i < PADS; i++) if (g_pad[i].pad && g_pad[i].id == id) return i; return -1; }
++// A pad's own motion sensors (SDL3: accelerometer m/s², gyroscope rad/s, as Android's InputDevice sensors) go to nxhost_input_motion, the path the Android
++// launcher feeds from a DualSense (pad_motion.h: rest offset, DM_MOTION_AXES). Off when the host says controller motion is off (DM_MOTION=0, DM_PAD_MOTION=0)
++static void pad_motion_on(int i) {
++    SDL_Gamepad *p = g_pad[i].pad;
++    if (!SDL_GamepadHasSensor(p, SDL_SENSOR_GYRO) || !SDL_GamepadHasSensor(p, SDL_SENSOR_ACCEL)) return;
++    if (!SDL_SetGamepadSensorEnabled(p, SDL_SENSOR_GYRO, true) || !SDL_SetGamepadSensorEnabled(p, SDL_SENSOR_ACCEL, true)) return;
++    g_pad[i].motion = 1; g_pad[i].has_acc = 0;
++    fprintf(stderr, "[front] gamepad %d: motion sensors on (gyro %.0f Hz)\n", (int)g_pad[i].id, SDL_GetGamepadSensorDataRate(p, SDL_SENSOR_GYRO));
++}
++static void pad_sensor(SDL_JoystickID id, int sensor, const float d[3]) {
++    int i = pad_slot(id); if (i < 0 || !g_pad[i].motion) return;
++    if (sensor == SDL_SENSOR_ACCEL) { for (int k = 0; k < 3; k++) g_pad[i].acc[k] = d[k]; g_pad[i].has_acc = 1; return; }
++    if (sensor != SDL_SENSOR_GYRO || !g_pad[i].has_acc) return;
++    if (!nxhost_input_motion((int)id, g_pad[i].acc, d)) {   // controller motion off: stop reading the sensors
++        SDL_SetGamepadSensorEnabled(g_pad[i].pad, SDL_SENSOR_GYRO, false); SDL_SetGamepadSensorEnabled(g_pad[i].pad, SDL_SENSOR_ACCEL, false); g_pad[i].motion = 0;
++    }
++}
++static void pad_add(SDL_JoystickID id) {
++    if (pad_slot(id) >= 0) return;
++    for (int i = 0; i < PADS; i++) if (!g_pad[i].pad) {
++        SDL_Gamepad *p = SDL_OpenGamepad(id); if (!p) return;
++        const char *name = SDL_GetGamepadName(p);
++        g_pad[i].id = id; g_pad[i].pad = p; g_pad[i].player = nxhost_input_device_added((int)id, name ? name : "gamepad", 0);
++        if (g_pad[i].player >= 0) nxhost_rumble_route(g_pad[i].player, true);
++        fprintf(stderr, "[front] gamepad %d '%s': player %d\n", (int)id, name ? name : "", g_pad[i].player + 1);
++        g_pad[i].motion = 0; pad_motion_on(i);
++        return;
++    }
++}
++static void pad_remove(SDL_JoystickID id) {
++    int i = pad_slot(id); if (i < 0) return;
++    nxhost_input_device_removed((int)id); SDL_CloseGamepad(g_pad[i].pad); g_pad[i].pad = NULL;
++    fprintf(stderr, "[front] gamepad %d removed\n", (int)id);
++}
++// SDL names the face buttons by position, as Android does (BUTTON_A bottom, B right, X left, Y top); the host maps positions to the Switch's labels (input_map.c)
++static int pad_key(int b) {
++    switch (b) {
++    case SDL_GAMEPAD_BUTTON_SOUTH: return AK_BUTTON_A; case SDL_GAMEPAD_BUTTON_EAST: return AK_BUTTON_B; case SDL_GAMEPAD_BUTTON_WEST: return AK_BUTTON_X; case SDL_GAMEPAD_BUTTON_NORTH: return AK_BUTTON_Y;
++    case SDL_GAMEPAD_BUTTON_LEFT_SHOULDER: return AK_BUTTON_L1; case SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER: return AK_BUTTON_R1;
++    case SDL_GAMEPAD_BUTTON_LEFT_STICK: return AK_BUTTON_THUMBL; case SDL_GAMEPAD_BUTTON_RIGHT_STICK: return AK_BUTTON_THUMBR;
++    case SDL_GAMEPAD_BUTTON_START: return AK_BUTTON_START; case SDL_GAMEPAD_BUTTON_BACK: return AK_BUTTON_SELECT; case SDL_GAMEPAD_BUTTON_GUIDE: return AK_BUTTON_MODE;
++    case SDL_GAMEPAD_BUTTON_DPAD_UP: return AK_DPAD_UP; case SDL_GAMEPAD_BUTTON_DPAD_DOWN: return AK_DPAD_DOWN; case SDL_GAMEPAD_BUTTON_DPAD_LEFT: return AK_DPAD_LEFT; case SDL_GAMEPAD_BUTTON_DPAD_RIGHT: return AK_DPAD_RIGHT;
++    }
++    return -1;
++}
++static void pad_axis(SDL_JoystickID id, int axis, int v) {
++    float f = v < 0 ? v / 32768.0f : v / 32767.0f; int a;
++    switch (axis) {
++    case SDL_GAMEPAD_AXIS_LEFTX: a = AA_X; break; case SDL_GAMEPAD_AXIS_LEFTY: a = AA_Y; break;
++    case SDL_GAMEPAD_AXIS_RIGHTX: a = AA_Z; break; case SDL_GAMEPAD_AXIS_RIGHTY: a = AA_RZ; break;
++    case SDL_GAMEPAD_AXIS_LEFT_TRIGGER: a = AA_LTRIGGER; break; case SDL_GAMEPAD_AXIS_RIGHT_TRIGGER: a = AA_RTRIGGER; break;
++    default: return;
++    }
++    nxhost_input_axis((int)id, a, f);
++}
++// The host's rumble thread: intensity 0 stops it; sharpness picks the motor (low frequency: the large one)
++static void rumble(void *ctx, int player, float intensity, float sharpness) {
++    (void)ctx;
++    for (int i = 0; i < PADS; i++) if (g_pad[i].pad && g_pad[i].player == player) {
++        Uint16 lo = (Uint16)(65535 * intensity * (1 - 0.5f * sharpness)), hi = (Uint16)(65535 * intensity * (0.5f + 0.5f * sharpness));
++        SDL_RumbleGamepad(g_pad[i].pad, lo, hi, intensity > 0 ? 1000 : 0);
++    }
++}
++static void size_update(void) {
++    int w = 0, h = 0; SDL_GetWindowSizeInPixels(g_win, &w, &h);
++    if (w > 0 && h > 0) { g_anw.width = w; g_anw.height = h; nxhost_touch_layout((float)w, (float)h, 0, 0, 1, 1); }
++}
++static void quit(const char *why) { fprintf(stderr, "[front] %s: the host is asked to end (SIGTERM)\n", why); kill(getpid(), SIGTERM); }
++// Select + Start held for 2 s on any pad quits: on a handheld's desktop there is no keyboard for Shift+Esc and a full-screen window has no close button
++// (seen on the Odin 2 Pro, 2026-11-17: a game started from the desktop could only be ended by a reboot). The buttons still reach the game as well
++#define QUIT_HOLD_MS 2000
++static unsigned g_quit_bits;   // bit 0 Select (Back), bit 1 Start, of any pad
++static Uint64 g_quit_since;
++static void quit_combo(int button, bool down) {
++    unsigned b = button == SDL_GAMEPAD_BUTTON_BACK ? 1u : button == SDL_GAMEPAD_BUTTON_START ? 2u : 0u;
++    if (!b) return;
++    g_quit_bits = down ? g_quit_bits | b : g_quit_bits & ~b;
++    if (g_quit_bits == 3u) { if (!g_quit_since) g_quit_since = SDL_GetTicks(); } else g_quit_since = 0;
++}
++
++static void *front_thread(void *arg) {
++    (void)arg;
++    SDL_SetAppMetadata("Banana Native", NULL, "dev.bananative.linux");
++    SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
++    int ok = SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD);
++    if (ok) {
++        const char *ws = getenv("NX_WINDOW");   // NX_WINDOW=1280x720: a window of that size instead of the whole screen
++        int w = 1280, h = 720; SDL_WindowFlags fl = SDL_WINDOW_VULKAN | SDL_WINDOW_HIGH_PIXEL_DENSITY;
++        if (ws && sscanf(ws, "%dx%d", &w, &h) == 2 && w > 0 && h > 0) fl |= SDL_WINDOW_RESIZABLE; else { w = 1280; h = 720; fl |= SDL_WINDOW_FULLSCREEN; }
++        g_win = SDL_CreateWindow("Banana Native", w, h, fl);
++    }
++    pthread_mutex_lock(&g_mu);
++    if (g_win) { size_update(); g_anw.surface = g_win; g_anw.kind = 1; g_ready = 1; fprintf(stderr, "[front] SDL %s window %dx%d\n", SDL_GetCurrentVideoDriver(), g_anw.width, g_anw.height); }
++    else {   // a game nobody sees and nobody can close is worse than none: the reason is logged with the display environment and the host ends (NX_NO_WINDOW_OK=1 runs on)
++        const char *e[] = {"DISPLAY", "WAYLAND_DISPLAY", "XAUTHORITY", "SDL_VIDEODRIVER", "XDG_RUNTIME_DIR", "XDG_SESSION_TYPE"};
++        fprintf(stderr, "[RED] [front] no window (%s)\n", SDL_GetError());
++        for (size_t i = 0; i < sizeof e / sizeof *e; i++) { const char *v = getenv(e[i]); fprintf(stderr, "[front]   %s=%s\n", e[i], v ? v : "(unset)"); }
++        fprintf(stderr, "[front]   SDL video drivers built in:"); for (int i = 0; i < SDL_GetNumVideoDrivers(); i++) fprintf(stderr, " %s", SDL_GetVideoDriver(i)); fprintf(stderr, "\n");
++        const char *k = getenv("NX_NO_WINDOW_OK");
++        if (!(k && *k == '1')) { fprintf(stderr, "[RED] [front] the host ends: there is nothing to show the game in\n"); fflush(stderr); _exit(3); }
++        g_ready = -1;
++    }
++    pthread_cond_broadcast(&g_cv); pthread_mutex_unlock(&g_mu);
++    if (!ok) return NULL;
++    SDL_HideCursor();
++    { int n = 0; SDL_JoystickID *j = SDL_GetJoysticks(&n); fprintf(stderr, "[front] %d joysticks\n", n);
++      for (int i = 0; j && i < n; i++) fprintf(stderr, "[front] joystick %d '%s' %04x:%04x: %s\n", (int)j[i], SDL_GetJoystickNameForID(j[i]), SDL_GetJoystickVendorForID(j[i]), SDL_GetJoystickProductForID(j[i]), SDL_IsGamepad(j[i]) ? "a gamepad" : "no gamepad mapping");
++      SDL_free(j); }
++    nxhost_touch_controls_enable(false);   // no on-screen controls are drawn here: every touch goes to the game
++    nxhost_rumble_callback(rumble, NULL);
++    for (SDL_Event e;;) {
++        int got = SDL_WaitEventTimeout(&e, 250);   // (a timeout so a held quit combo is seen without a new event)
++        if (g_quit_since && SDL_GetTicks() - g_quit_since >= QUIT_HOLD_MS) { g_quit_since = 0; quit("Select+Start held 2 s"); }
++        if (!got) continue;
++        switch (e.type) {
++        case SDL_EVENT_QUIT: quit("window closed"); break;
++        case SDL_EVENT_KEY_DOWN: if (e.key.key == SDLK_ESCAPE && (e.key.mod & SDL_KMOD_SHIFT)) quit("Shift+Esc"); break;
++        case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED: size_update(); break;
++        case SDL_EVENT_GAMEPAD_ADDED: pad_add(e.gdevice.which); break;
++        case SDL_EVENT_GAMEPAD_REMOVED: pad_remove(e.gdevice.which); break;
++        case SDL_EVENT_GAMEPAD_BUTTON_DOWN: case SDL_EVENT_GAMEPAD_BUTTON_UP: { int k = pad_key(e.gbutton.button); if (k >= 0) nxhost_input_key((int)e.gbutton.which, k, e.gbutton.down);
++                                                                         quit_combo(e.gbutton.button, e.gbutton.down); break; }
++        case SDL_EVENT_GAMEPAD_AXIS_MOTION: pad_axis(e.gaxis.which, e.gaxis.axis, e.gaxis.value); break;
++        case SDL_EVENT_GAMEPAD_SENSOR_UPDATE: pad_sensor(e.gsensor.which, e.gsensor.sensor, e.gsensor.data); break;
++        case SDL_EVENT_FINGER_DOWN: nxhost_input_touch(AM_POINTER_DOWN, (int)(e.tfinger.fingerID & 0x7fff), e.tfinger.x, e.tfinger.y); break;
++        case SDL_EVENT_FINGER_MOTION: nxhost_input_touch(AM_MOVE, (int)(e.tfinger.fingerID & 0x7fff), e.tfinger.x, e.tfinger.y); break;
++        case SDL_EVENT_FINGER_UP: case SDL_EVENT_FINGER_CANCELED: nxhost_input_touch(AM_POINTER_UP, (int)(e.tfinger.fingerID & 0x7fff), e.tfinger.x, e.tfinger.y); break;
++        }
++    }
++    return NULL;
++}
++
++// The window for nxhost_set_window, or NULL when there is no display (NX_HEADLESS=1 asks for none)
++ANativeWindow *nx_linux_window(void) {
++    static int started;
++    if (getenv("NX_HEADLESS")) return NULL;
++    pthread_mutex_lock(&g_mu);
++    if (!started) { started = 1; pthread_t t; if (pthread_create(&t, NULL, front_thread, NULL)) g_ready = -1; else pthread_detach(t); }
++    while (!g_ready) pthread_cond_wait(&g_cv, &g_mu);
++    pthread_mutex_unlock(&g_mu);
++    return g_ready > 0 ? &g_anw : NULL;
++}
++// On X11 (gamescope's Xwayland in Game Mode) the surface is an xcb one on a connection of its own. SDL's window lives on SDL's Xlib connection, which its event thread
++// uses; a surface on that same connection has the Vulkan driver's present thread talk on it too, and Xlib then aborts (_XEventsQueued, seen 2026-11-14) or presents time out.
++static int on_x11(void) { const char *d = SDL_GetCurrentVideoDriver(); return d && !strcmp(d, "x11"); }
++// The instance extensions the window's surface needs (dm/gfx/vk_android/vka_dev.c); 0 without a window
++int nx_linux_vk_instance_exts(const char **out, int max) {
++    if (g_ready <= 0) return 0;
++    if (on_x11() && max >= 2) { out[0] = VK_KHR_SURFACE_EXTENSION_NAME; out[1] = VK_KHR_XCB_SURFACE_EXTENSION_NAME; return 2; }
++    Uint32 n = 0; const char *const *e = SDL_Vulkan_GetInstanceExtensions(&n); if (!e || (int)n > max) return 0;
++    for (Uint32 i = 0; i < n; i++) out[i] = e[i];
++    return (int)n;
++}
++// The window's VkSurfaceKHR (vka_present.c window_take); 0 = made
++int nx_linux_vk_surface(ANativeWindow *w, void *instance, void *surface_out) {
++    if (!w || !w->surface) return -1;
++    SDL_Window *win = w->surface;
++    if (on_x11()) {
++        static xcb_connection_t *c;
++        if (!c) { c = xcb_connect(NULL, NULL); if (xcb_connection_has_error(c)) { fprintf(stderr, "[RED] [front] no X connection for the surface\n"); c = NULL; return -1; } }
++        xcb_window_t xw = (xcb_window_t)SDL_GetNumberProperty(SDL_GetWindowProperties(win), SDL_PROP_WINDOW_X11_WINDOW_NUMBER, 0);
++        PFN_vkGetInstanceProcAddr gipa = (PFN_vkGetInstanceProcAddr)SDL_Vulkan_GetVkGetInstanceProcAddr();
++        PFN_vkCreateXcbSurfaceKHR mk = gipa ? (PFN_vkCreateXcbSurfaceKHR)gipa((VkInstance)instance, "vkCreateXcbSurfaceKHR") : NULL;
++        VkXcbSurfaceCreateInfoKHR si = {VK_STRUCTURE_TYPE_XCB_SURFACE_CREATE_INFO_KHR, .connection = c, .window = xw};
++        VkResult r = mk && xw ? mk((VkInstance)instance, &si, NULL, (VkSurfaceKHR *)surface_out) : VK_ERROR_INITIALIZATION_FAILED;
++        if (r) { fprintf(stderr, "[RED] [front] vkCreateXcbSurfaceKHR on window %#x: %d\n", xw, r); return -1; }
++        fprintf(stderr, "[front] xcb surface on window %#x, on a connection of its own\n", xw);
++        return 0;
++    }
++    if (!SDL_Vulkan_CreateSurface(win, (VkInstance)instance, NULL, (VkSurfaceKHR *)surface_out)) { fprintf(stderr, "[RED] [front] SDL_Vulkan_CreateSurface: %s\n", SDL_GetError()); return -1; }
++    return 0;
++}
+diff --git a/linux/host/main_linux.c b/linux/host/main_linux.c
+new file mode 100644
+index 0000000..9590315
+--- /dev/null
++++ b/linux/host/main_linux.c
+@@ -0,0 +1,28 @@
++// Entry on Linux: checks the thread slot word (tls_slot.c), then runs the Vulkan selftest (--vk-selftest [frames]) or the host (the arguments dmhost takes: main.c)
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <stdint.h>
++struct ANativeWindow;
++int nxhost_main(int argc, char **argv);
++int nxhost_vk_selftest(struct ANativeWindow *w, int frames);
++void *nx_tls_slot_app_addr(void);
++struct ANativeWindow *nx_linux_window(void);   // front_sdl.c
++void nxhost_set_window(struct ANativeWindow *w);
++int nx_linux_entry(int argc, char **argv) {
++    void **tp; __asm__ volatile("mrs %0, tpidr_el0" : "=r"(tp));
++    if ((void *)(tp + 2) != nx_tls_slot_app_addr()) {
++        fprintf(stderr, "[RED] thread slot word: tpidr_el0 + 0x10 is %p but nx_tls_slot_app is at %p: another thread-local variable comes first, or the block is aligned above 16\n", (void *)(tp + 2), nx_tls_slot_app_addr());
++        return 70;
++    }
++    if (argc > 1 && !strcmp(argv[1], "--vk-selftest")) {
++        int frames = argc > 2 ? atoi(argv[2]) : 60;
++        int r = nxhost_vk_selftest(nx_linux_window(), frames);
++        fprintf(stderr, "vk selftest: %d\n", r);
++        return r;
++    }
++    struct ANativeWindow *w = nx_linux_window(); if (w) nxhost_set_window(w);
++    return nxhost_main(argc, argv);
++}
++#undef main
++int main(int argc, char **argv) { return nx_linux_entry(argc, argv); }
+diff --git a/linux/host/tls_slot.c b/linux/host/tls_slot.c
+new file mode 100644
+index 0000000..7c68395
+--- /dev/null
++++ b/linux/host/tls_slot.c
+@@ -0,0 +1,6 @@
++// The word the rewritten game code reads its thread slots through: [tpidr_el0 + 0x10] (patch_nso.py --target android; Bionic's TLS_SLOT_APP, dm/host/plat/plat_android.c).
++// With glibc on arm64 the thread pointer points at a 16-byte header and the executable's own thread-local block follows it, so the executable's first thread-local variable is
++// that same word, as long as the block's alignment is at most 16. This file is linked first and its variable is initialised (.tdata comes before .tbss), which makes it the first.
++// main_linux.c checks the address at start; plat_slot_check (plat_android.c) then checks the load the game makes.
++__thread void *nx_tls_slot_app __attribute__((tls_model("local-exec"), used, section(".tdata"))) = (void *)0;   // .tdata by name: a zero initialiser would otherwise put it in .tbss, after every initialised variable
++void *nx_tls_slot_app_addr(void) { return &nx_tls_slot_app; }
+diff --git a/linux/shim/include/aaudio/AAudio.h b/linux/shim/include/aaudio/AAudio.h
+new file mode 100644
+index 0000000..b805797
+--- /dev/null
++++ b/linux/shim/include/aaudio/AAudio.h
+@@ -0,0 +1,49 @@
++// The part of AAudio the host uses (dm/host/hle_audio.c), with the NDK's values; linux/shim/shim_aaudio.c implements it
++#pragma once
++#include <stdint.h>
++typedef int32_t aaudio_result_t, aaudio_stream_state_t, aaudio_direction_t, aaudio_format_t, aaudio_sharing_mode_t, aaudio_performance_mode_t, aaudio_usage_t, aaudio_content_type_t, aaudio_data_callback_result_t;
++enum { AAUDIO_OK = 0, AAUDIO_ERROR_BASE = -900, AAUDIO_ERROR_DISCONNECTED = -899, AAUDIO_ERROR_ILLEGAL_ARGUMENT = -898, AAUDIO_ERROR_INTERNAL = -896, AAUDIO_ERROR_INVALID_STATE = -895,
++       AAUDIO_ERROR_INVALID_HANDLE = -892, AAUDIO_ERROR_UNIMPLEMENTED = -890, AAUDIO_ERROR_UNAVAILABLE = -889, AAUDIO_ERROR_NO_FREE_HANDLES = -888, AAUDIO_ERROR_NO_MEMORY = -887,
++       AAUDIO_ERROR_NULL = -886, AAUDIO_ERROR_TIMEOUT = -885, AAUDIO_ERROR_WOULD_BLOCK = -884, AAUDIO_ERROR_INVALID_FORMAT = -883, AAUDIO_ERROR_OUT_OF_RANGE = -882,
++       AAUDIO_ERROR_NO_SERVICE = -881, AAUDIO_ERROR_INVALID_RATE = -880 };
++enum { AAUDIO_STREAM_STATE_UNINITIALIZED = 0, AAUDIO_STREAM_STATE_UNKNOWN, AAUDIO_STREAM_STATE_OPEN, AAUDIO_STREAM_STATE_STARTING, AAUDIO_STREAM_STATE_STARTED, AAUDIO_STREAM_STATE_PAUSING,
++       AAUDIO_STREAM_STATE_PAUSED, AAUDIO_STREAM_STATE_FLUSHING, AAUDIO_STREAM_STATE_FLUSHED, AAUDIO_STREAM_STATE_STOPPING, AAUDIO_STREAM_STATE_STOPPED, AAUDIO_STREAM_STATE_CLOSING,
++       AAUDIO_STREAM_STATE_CLOSED, AAUDIO_STREAM_STATE_DISCONNECTED };
++enum { AAUDIO_DIRECTION_OUTPUT = 0, AAUDIO_DIRECTION_INPUT = 1 };
++enum { AAUDIO_FORMAT_PCM_I16 = 1, AAUDIO_FORMAT_PCM_FLOAT = 2 };
++enum { AAUDIO_SHARING_MODE_EXCLUSIVE = 0, AAUDIO_SHARING_MODE_SHARED = 1 };
++enum { AAUDIO_PERFORMANCE_MODE_NONE = 10, AAUDIO_PERFORMANCE_MODE_POWER_SAVING = 11, AAUDIO_PERFORMANCE_MODE_LOW_LATENCY = 12 };
++enum { AAUDIO_USAGE_MEDIA = 1, AAUDIO_USAGE_GAME = 14 };
++enum { AAUDIO_CONTENT_TYPE_SPEECH = 1, AAUDIO_CONTENT_TYPE_MUSIC = 2 };
++enum { AAUDIO_CALLBACK_RESULT_CONTINUE = 0, AAUDIO_CALLBACK_RESULT_STOP = 1 };
++typedef struct AAudioStreamStruct AAudioStream;
++typedef struct AAudioStreamBuilderStruct AAudioStreamBuilder;
++typedef aaudio_data_callback_result_t (*AAudioStream_dataCallback)(AAudioStream *stream, void *userData, void *audioData, int32_t numFrames);
++typedef void (*AAudioStream_errorCallback)(AAudioStream *stream, void *userData, aaudio_result_t error);
++const char *AAudio_convertResultToText(aaudio_result_t r);
++const char *AAudio_convertStreamStateToText(aaudio_stream_state_t s);
++aaudio_result_t AAudio_createStreamBuilder(AAudioStreamBuilder **builder);
++void AAudioStreamBuilder_setDirection(AAudioStreamBuilder *b, aaudio_direction_t v);
++void AAudioStreamBuilder_setSampleRate(AAudioStreamBuilder *b, int32_t v);
++void AAudioStreamBuilder_setChannelCount(AAudioStreamBuilder *b, int32_t v);
++void AAudioStreamBuilder_setFormat(AAudioStreamBuilder *b, aaudio_format_t v);
++void AAudioStreamBuilder_setSharingMode(AAudioStreamBuilder *b, aaudio_sharing_mode_t v);
++void AAudioStreamBuilder_setPerformanceMode(AAudioStreamBuilder *b, aaudio_performance_mode_t v);
++void AAudioStreamBuilder_setUsage(AAudioStreamBuilder *b, aaudio_usage_t v);
++void AAudioStreamBuilder_setContentType(AAudioStreamBuilder *b, aaudio_content_type_t v);
++void AAudioStreamBuilder_setDataCallback(AAudioStreamBuilder *b, AAudioStream_dataCallback cb, void *userData);
++void AAudioStreamBuilder_setErrorCallback(AAudioStreamBuilder *b, AAudioStream_errorCallback cb, void *userData);
++aaudio_result_t AAudioStreamBuilder_openStream(AAudioStreamBuilder *b, AAudioStream **stream);
++aaudio_result_t AAudioStreamBuilder_delete(AAudioStreamBuilder *b);
++aaudio_result_t AAudioStream_close(AAudioStream *s);
++aaudio_result_t AAudioStream_requestStart(AAudioStream *s);
++aaudio_result_t AAudioStream_requestStop(AAudioStream *s);
++aaudio_stream_state_t AAudioStream_getState(AAudioStream *s);
++aaudio_result_t AAudioStream_waitForStateChange(AAudioStream *s, aaudio_stream_state_t inputState, aaudio_stream_state_t *nextState, int64_t timeoutNanoseconds);
++aaudio_result_t AAudioStream_setBufferSizeInFrames(AAudioStream *s, int32_t numFrames);
++int32_t AAudioStream_getBufferCapacityInFrames(AAudioStream *s);
++int32_t AAudioStream_getFramesPerBurst(AAudioStream *s);
++int32_t AAudioStream_getSampleRate(AAudioStream *s);
++int32_t AAudioStream_getDeviceId(AAudioStream *s);
++aaudio_sharing_mode_t AAudioStream_getSharingMode(AAudioStream *s);
++aaudio_performance_mode_t AAudioStream_getPerformanceMode(AAudioStream *s);
+diff --git a/linux/shim/include/android/looper.h b/linux/shim/include/android/looper.h
+new file mode 100644
+index 0000000..6ea8a04
+--- /dev/null
++++ b/linux/shim/include/android/looper.h
+@@ -0,0 +1,8 @@
++#pragma once
++typedef struct ALooper ALooper;
++typedef int (*ALooper_callbackFunc)(int fd, int events, void *data);
++enum { ALOOPER_POLL_WAKE = -1, ALOOPER_POLL_CALLBACK = -2, ALOOPER_POLL_TIMEOUT = -3, ALOOPER_POLL_ERROR = -4 };
++enum { ALOOPER_PREPARE_ALLOW_NON_CALLBACKS = 1 };
++ALooper *ALooper_prepare(int opts);
++int ALooper_pollOnce(int timeoutMillis, int *outFd, int *outEvents, void **outData);
++void ALooper_wake(ALooper *looper);
+diff --git a/linux/shim/include/android/native_window.h b/linux/shim/include/android/native_window.h
+new file mode 100644
+index 0000000..2a299b3
+--- /dev/null
++++ b/linux/shim/include/android/native_window.h
+@@ -0,0 +1,10 @@
++// ANativeWindow on Linux: a counted record of the window the Vulkan surface is made from (linux/shim/shim_window.c)
++#pragma once
++#include <stdint.h>
++typedef struct ANativeWindow ANativeWindow;
++struct ANativeWindow { int refs, width, height; void *display, *surface; uint32_t xcb_window; int kind; };   // kind: 0 none, 1 Wayland (wl_display, wl_surface), 2 xcb (xcb_connection_t, window)
++void ANativeWindow_acquire(ANativeWindow *w);
++void ANativeWindow_release(ANativeWindow *w);
++int32_t ANativeWindow_getWidth(ANativeWindow *w);
++int32_t ANativeWindow_getHeight(ANativeWindow *w);
++enum { ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_DEFAULT = 0, ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE = 1 };
+diff --git a/linux/shim/include/android/sensor.h b/linux/shim/include/android/sensor.h
+new file mode 100644
+index 0000000..3333244
+--- /dev/null
++++ b/linux/shim/include/android/sensor.h
+@@ -0,0 +1,22 @@
++// Motion sensors: none yet on Linux (ASensorManager_getDefaultSensor gives NULL, as on a device without the sensor)
++#pragma once
++#include <stdint.h>
++#include <sys/types.h>
++#include <android/looper.h>
++typedef struct ASensorManager ASensorManager;
++typedef struct ASensorEventQueue ASensorEventQueue;
++typedef struct ASensor ASensor;
++enum { ASENSOR_TYPE_ACCELEROMETER = 1, ASENSOR_TYPE_MAGNETIC_FIELD = 2, ASENSOR_TYPE_GYROSCOPE = 4 };
++typedef struct ASensorVector { union { float v[3]; struct { float x, y, z; }; struct { float azimuth, pitch, roll; }; }; int8_t status; uint8_t reserved[3]; } ASensorVector;
++typedef struct ASensorEvent {
++    int32_t version, sensor, type, reserved0; int64_t timestamp;
++    union { union { float data[16]; ASensorVector vector, acceleration, gyro, magnetic; float temperature, distance, light, pressure; }; union { uint64_t data[8]; uint64_t step_counter; } u64; };
++    uint32_t flags; int32_t reserved1[3];
++} ASensorEvent;
++ASensorManager *ASensorManager_getInstanceForPackage(const char *packageName);
++const ASensor *ASensorManager_getDefaultSensor(ASensorManager *m, int type);
++ASensorEventQueue *ASensorManager_createEventQueue(ASensorManager *m, ALooper *looper, int ident, ALooper_callbackFunc cb, void *data);
++int ASensorManager_destroyEventQueue(ASensorManager *m, ASensorEventQueue *q);
++int ASensorEventQueue_registerSensor(ASensorEventQueue *q, const ASensor *s, int32_t samplingPeriodUs, int64_t maxBatchReportLatencyUs);
++int ASensorEventQueue_disableSensor(ASensorEventQueue *q, const ASensor *s);
++ssize_t ASensorEventQueue_getEvents(ASensorEventQueue *q, ASensorEvent *events, size_t count);
+diff --git a/linux/shim/include/media/NdkMediaCodec.h b/linux/shim/include/media/NdkMediaCodec.h
+new file mode 100644
+index 0000000..6d6a170
+--- /dev/null
++++ b/linux/shim/include/media/NdkMediaCodec.h
+@@ -0,0 +1,25 @@
++// The part of AMediaCodec the host uses; linux/shim/shim_media.c implements it (no decoder yet: AMediaCodec_createDecoderByType gives NULL, as for a type the device lacks)
++#pragma once
++#include <sys/types.h>
++#include <android/native_window.h>
++#include <media/NdkMediaFormat.h>
++typedef struct AMediaCodec AMediaCodec;
++typedef struct AMediaCrypto AMediaCrypto;
++typedef struct AMediaCodecBufferInfo { int32_t offset, size; int64_t presentationTimeUs; uint32_t flags; } AMediaCodecBufferInfo;
++enum { AMEDIACODEC_BUFFER_FLAG_CODEC_CONFIG = 2, AMEDIACODEC_BUFFER_FLAG_END_OF_STREAM = 4, AMEDIACODEC_BUFFER_FLAG_PARTIAL_FRAME = 8 };
++enum { AMEDIACODEC_INFO_OUTPUT_BUFFERS_CHANGED = -3, AMEDIACODEC_INFO_OUTPUT_FORMAT_CHANGED = -2, AMEDIACODEC_INFO_TRY_AGAIN_LATER = -1 };
++AMediaCodec *AMediaCodec_createDecoderByType(const char *mime);
++media_status_t AMediaCodec_delete(AMediaCodec *c);
++media_status_t AMediaCodec_configure(AMediaCodec *c, const AMediaFormat *format, ANativeWindow *surface, AMediaCrypto *crypto, uint32_t flags);
++media_status_t AMediaCodec_start(AMediaCodec *c);
++media_status_t AMediaCodec_stop(AMediaCodec *c);
++media_status_t AMediaCodec_flush(AMediaCodec *c);
++uint8_t *AMediaCodec_getInputBuffer(AMediaCodec *c, size_t idx, size_t *out_size);
++uint8_t *AMediaCodec_getOutputBuffer(AMediaCodec *c, size_t idx, size_t *out_size);
++ssize_t AMediaCodec_dequeueInputBuffer(AMediaCodec *c, int64_t timeoutUs);
++media_status_t AMediaCodec_queueInputBuffer(AMediaCodec *c, size_t idx, off_t offset, size_t size, uint64_t time, uint32_t flags);
++ssize_t AMediaCodec_dequeueOutputBuffer(AMediaCodec *c, AMediaCodecBufferInfo *info, int64_t timeoutUs);
++AMediaFormat *AMediaCodec_getOutputFormat(AMediaCodec *c);
++media_status_t AMediaCodec_releaseOutputBuffer(AMediaCodec *c, size_t idx, bool render);
++media_status_t AMediaCodec_getName(AMediaCodec *c, char **out_name);
++void AMediaCodec_releaseName(AMediaCodec *c, char *name);
+diff --git a/linux/shim/include/media/NdkMediaFormat.h b/linux/shim/include/media/NdkMediaFormat.h
+new file mode 100644
+index 0000000..4c348ae
+--- /dev/null
++++ b/linux/shim/include/media/NdkMediaFormat.h
+@@ -0,0 +1,19 @@
++// The part of AMediaFormat the host uses; linux/shim/shim_media.c implements it
++#pragma once
++#include <stdbool.h>
++#include <stddef.h>
++#include <stdint.h>
++typedef struct AMediaFormat AMediaFormat;
++typedef enum { AMEDIA_OK = 0, AMEDIA_ERROR_BASE = -10000, AMEDIA_ERROR_UNKNOWN = -10000, AMEDIA_ERROR_MALFORMED = -10001, AMEDIA_ERROR_UNSUPPORTED = -10002, AMEDIA_ERROR_INVALID_OBJECT = -10003,
++               AMEDIA_ERROR_INVALID_PARAMETER = -10004, AMEDIA_ERROR_INVALID_OPERATION = -10005 } media_status_t;
++AMediaFormat *AMediaFormat_new(void);
++media_status_t AMediaFormat_delete(AMediaFormat *f);
++const char *AMediaFormat_toString(AMediaFormat *f);
++bool AMediaFormat_getInt32(AMediaFormat *f, const char *name, int32_t *out);
++bool AMediaFormat_getRect(AMediaFormat *f, const char *name, int32_t *left, int32_t *top, int32_t *right, int32_t *bottom);
++void AMediaFormat_setInt32(AMediaFormat *f, const char *name, int32_t value);
++void AMediaFormat_setString(AMediaFormat *f, const char *name, const char *value);
++void AMediaFormat_setBuffer(AMediaFormat *f, const char *name, const void *data, size_t size);
++extern const char *AMEDIAFORMAT_KEY_CHANNEL_COUNT, *AMEDIAFORMAT_KEY_COLOR_FORMAT, *AMEDIAFORMAT_KEY_COLOR_RANGE, *AMEDIAFORMAT_KEY_COLOR_STANDARD, *AMEDIAFORMAT_KEY_DISPLAY_CROP,
++    *AMEDIAFORMAT_KEY_HEIGHT, *AMEDIAFORMAT_KEY_IS_ADTS, *AMEDIAFORMAT_KEY_MAX_INPUT_SIZE, *AMEDIAFORMAT_KEY_MIME, *AMEDIAFORMAT_KEY_PCM_ENCODING, *AMEDIAFORMAT_KEY_SAMPLE_RATE,
++    *AMEDIAFORMAT_KEY_SLICE_HEIGHT, *AMEDIAFORMAT_KEY_STRIDE, *AMEDIAFORMAT_KEY_WIDTH;
+diff --git a/linux/shim/include/nx_linux_compat.h b/linux/shim/include/nx_linux_compat.h
+new file mode 100644
+index 0000000..fef0984
+--- /dev/null
++++ b/linux/shim/include/nx_linux_compat.h
+@@ -0,0 +1,11 @@
++// Included before every host source on Linux (linux/host/CMakeLists.txt, -include): what Bionic's headers give that glibc's do not
++#pragma once
++#ifndef __ASSEMBLER__
++#include <stdbool.h>
++#define M_BIONIC_SET_HEAP_TAGGING_LEVEL (-204)
++#define M_HEAP_TAGGING_LEVEL_NONE 0
++#include <pthread.h>
++#include <sys/types.h>
++pid_t nx_pthread_gettid(pthread_t t);   // Bionic's pthread_gettid_np (glibc has it from 2.42): linux/shim/shim_sys.c
++#define pthread_gettid_np nx_pthread_gettid
++#endif
+diff --git a/linux/shim/include/sys/auxv.h b/linux/shim/include/sys/auxv.h
+new file mode 100644
+index 0000000..8979cce
+--- /dev/null
++++ b/linux/shim/include/sys/auxv.h
+@@ -0,0 +1,4 @@
++// glibc's <sys/auxv.h> includes <elf.h>, whose Elf64_* types collide with the host's own (dm/host/dm.h); the host needs only getauxval and the AT_ numbers
++#pragma once
++#include <linux/auxvec.h>
++unsigned long getauxval(unsigned long type);
+diff --git a/linux/shim/include/sys/system_properties.h b/linux/shim/include/sys/system_properties.h
+new file mode 100644
+index 0000000..f31cd1c
+--- /dev/null
++++ b/linux/shim/include/sys/system_properties.h
+@@ -0,0 +1,4 @@
++// Android system properties: none on Linux (linux/shim/shim_sys.c answers the product ones from /sys/class/dmi and /proc/device-tree)
++#pragma once
++#define PROP_VALUE_MAX 92
++int __system_property_get(const char *name, char *value);
+diff --git a/linux/shim/shim_aaudio.c b/linux/shim/shim_aaudio.c
+new file mode 100644
+index 0000000..bad7dae
+--- /dev/null
++++ b/linux/shim/shim_aaudio.c
+@@ -0,0 +1,65 @@
++// AAudio on SDL3 (PipeWire underneath): one SDL audio stream per AAudio stream, whose callback asks the host's data callback for the frames the device wants
++#include <aaudio/AAudio.h>
++#include <SDL3/SDL.h>
++#include <stdatomic.h>
++#include <stdlib.h>
++enum { BURST = 256, CAPACITY = 4096 };
++struct AAudioStreamBuilderStruct { int rate, ch; AAudioStream_dataCallback data; AAudioStream_errorCallback err; void *data_ctx, *err_ctx; };
++struct AAudioStreamStruct { SDL_AudioStream *s; int rate, ch, buffer; _Atomic int state; AAudioStream_dataCallback data; void *data_ctx; int16_t *buf; };
++const char *AAudio_convertResultToText(aaudio_result_t r) {
++    switch (r) { case AAUDIO_OK: return "AAUDIO_OK"; case AAUDIO_ERROR_DISCONNECTED: return "AAUDIO_ERROR_DISCONNECTED"; case AAUDIO_ERROR_NO_SERVICE: return "AAUDIO_ERROR_NO_SERVICE (SDL has no audio device)";
++    case AAUDIO_ERROR_NO_MEMORY: return "AAUDIO_ERROR_NO_MEMORY"; case AAUDIO_ERROR_INVALID_STATE: return "AAUDIO_ERROR_INVALID_STATE"; case AAUDIO_ERROR_TIMEOUT: return "AAUDIO_ERROR_TIMEOUT"; }
++    return "AAUDIO_ERROR";
++}
++const char *AAudio_convertStreamStateToText(aaudio_stream_state_t s) {
++    switch (s) { case AAUDIO_STREAM_STATE_OPEN: return "OPEN"; case AAUDIO_STREAM_STATE_STARTED: return "STARTED"; case AAUDIO_STREAM_STATE_STOPPED: return "STOPPED"; case AAUDIO_STREAM_STATE_CLOSED: return "CLOSED"; }
++    return "?";
++}
++aaudio_result_t AAudio_createStreamBuilder(AAudioStreamBuilder **b) { *b = calloc(1, sizeof **b); if (!*b) return AAUDIO_ERROR_NO_MEMORY; (*b)->ch = 2; return AAUDIO_OK; }
++void AAudioStreamBuilder_setDirection(AAudioStreamBuilder *b, aaudio_direction_t v) { (void)b; (void)v; }
++void AAudioStreamBuilder_setSampleRate(AAudioStreamBuilder *b, int32_t v) { b->rate = v; }
++void AAudioStreamBuilder_setChannelCount(AAudioStreamBuilder *b, int32_t v) { b->ch = v; }
++void AAudioStreamBuilder_setFormat(AAudioStreamBuilder *b, aaudio_format_t v) { (void)b; (void)v; }   // PCM16 is the only one asked for
++void AAudioStreamBuilder_setSharingMode(AAudioStreamBuilder *b, aaudio_sharing_mode_t v) { (void)b; (void)v; }
++void AAudioStreamBuilder_setPerformanceMode(AAudioStreamBuilder *b, aaudio_performance_mode_t v) { (void)b; (void)v; }
++void AAudioStreamBuilder_setUsage(AAudioStreamBuilder *b, aaudio_usage_t v) { (void)b; (void)v; }
++void AAudioStreamBuilder_setContentType(AAudioStreamBuilder *b, aaudio_content_type_t v) { (void)b; (void)v; }
++void AAudioStreamBuilder_setDataCallback(AAudioStreamBuilder *b, AAudioStream_dataCallback cb, void *u) { b->data = cb; b->data_ctx = u; }
++void AAudioStreamBuilder_setErrorCallback(AAudioStreamBuilder *b, AAudioStream_errorCallback cb, void *u) { b->err = cb; b->err_ctx = u; }
++static void SDLCALL feed(void *ctx, SDL_AudioStream *as, int additional, int total) {
++    (void)total; AAudioStream *s = ctx; int frame = 2 * s->ch, frames = additional / frame;
++    while (frames > 0) {
++        int n = frames < CAPACITY ? frames : CAPACITY;
++        SDL_memset(s->buf, 0, (size_t)n * frame);
++        if (s->data) s->data(s, s->data_ctx, s->buf, n);
++        SDL_PutAudioStreamData(as, s->buf, n * frame);
++        frames -= n;
++    }
++}
++aaudio_result_t AAudioStreamBuilder_openStream(AAudioStreamBuilder *b, AAudioStream **out) {
++    *out = NULL;
++    static _Atomic int inited;
++    if (!atomic_exchange(&inited, 1)) { SDL_SetHint(SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES, "512"); SDL_SetHint(SDL_HINT_AUDIO_DEVICE_STREAM_NAME, "Banana Native"); }
++    if (!SDL_WasInit(SDL_INIT_AUDIO) && !SDL_InitSubSystem(SDL_INIT_AUDIO)) return AAUDIO_ERROR_NO_SERVICE;
++    AAudioStream *s = calloc(1, sizeof *s); if (!s) return AAUDIO_ERROR_NO_MEMORY;
++    s->rate = b->rate ? b->rate : 48000; s->ch = b->ch; s->buffer = 4 * BURST; s->data = b->data; s->data_ctx = b->data_ctx;
++    s->buf = malloc((size_t)CAPACITY * 2 * s->ch);
++    SDL_AudioSpec spec = {SDL_AUDIO_S16, s->ch, s->rate};
++    s->s = s->buf ? SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, &spec, feed, s) : NULL;   // the device starts paused
++    if (!s->s) { free(s->buf); free(s); return AAUDIO_ERROR_NO_SERVICE; }
++    atomic_store(&s->state, AAUDIO_STREAM_STATE_OPEN);
++    *out = s; return AAUDIO_OK;
++}
++aaudio_result_t AAudioStreamBuilder_delete(AAudioStreamBuilder *b) { free(b); return AAUDIO_OK; }
++aaudio_result_t AAudioStream_close(AAudioStream *s) { if (!s) return AAUDIO_OK; SDL_DestroyAudioStream(s->s); free(s->buf); free(s); return AAUDIO_OK; }
++aaudio_result_t AAudioStream_requestStart(AAudioStream *s) { if (!SDL_ResumeAudioStreamDevice(s->s)) return AAUDIO_ERROR_DISCONNECTED; atomic_store(&s->state, AAUDIO_STREAM_STATE_STARTED); return AAUDIO_OK; }
++aaudio_result_t AAudioStream_requestStop(AAudioStream *s) { if (!SDL_PauseAudioStreamDevice(s->s)) return AAUDIO_ERROR_DISCONNECTED; SDL_ClearAudioStream(s->s); atomic_store(&s->state, AAUDIO_STREAM_STATE_STOPPED); return AAUDIO_OK; }
++aaudio_stream_state_t AAudioStream_getState(AAudioStream *s) { return atomic_load(&s->state); }
++aaudio_result_t AAudioStream_waitForStateChange(AAudioStream *s, aaudio_stream_state_t in, aaudio_stream_state_t *next, int64_t ns) { (void)in; (void)ns; if (next) *next = atomic_load(&s->state); return AAUDIO_OK; }
++aaudio_result_t AAudioStream_setBufferSizeInFrames(AAudioStream *s, int32_t n) { s->buffer = n < BURST ? BURST : n > CAPACITY ? CAPACITY : n; return s->buffer; }
++int32_t AAudioStream_getBufferCapacityInFrames(AAudioStream *s) { (void)s; return CAPACITY; }
++int32_t AAudioStream_getFramesPerBurst(AAudioStream *s) { (void)s; return BURST; }
++int32_t AAudioStream_getSampleRate(AAudioStream *s) { return s->rate; }
++int32_t AAudioStream_getDeviceId(AAudioStream *s) { (void)s; return 0; }
++aaudio_sharing_mode_t AAudioStream_getSharingMode(AAudioStream *s) { (void)s; return AAUDIO_SHARING_MODE_SHARED; }
++aaudio_performance_mode_t AAudioStream_getPerformanceMode(AAudioStream *s) { (void)s; return AAUDIO_PERFORMANCE_MODE_LOW_LATENCY; }
+diff --git a/linux/shim/shim_media.c b/linux/shim/shim_media.c
+new file mode 100644
+index 0000000..4010b04
+--- /dev/null
++++ b/linux/shim/shim_media.c
+@@ -0,0 +1,37 @@
++// AMediaCodec / AMediaFormat: no decoder yet on Linux. AMediaCodec_createDecoderByType gives NULL, as for a type the device has no decoder for, so the host's
++// own paths run (dav1d and libvpx for AV1 / VP9; H.264 and AAC movies and sounds stay off until this file decodes them)
++#include <media/NdkMediaCodec.h>
++#include <stdlib.h>
++#include <string.h>
++struct AMediaFormat { struct { char name[40]; int32_t v; } i[32]; int n; };
++#define K(n, s) const char *AMEDIAFORMAT_KEY_##n = s
++K(CHANNEL_COUNT, "channel-count"); K(COLOR_FORMAT, "color-format"); K(COLOR_RANGE, "color-range"); K(COLOR_STANDARD, "color-standard"); K(DISPLAY_CROP, "crop"); K(HEIGHT, "height");
++K(IS_ADTS, "is-adts"); K(MAX_INPUT_SIZE, "max-input-size"); K(MIME, "mime"); K(PCM_ENCODING, "pcm-encoding"); K(SAMPLE_RATE, "sample-rate"); K(SLICE_HEIGHT, "slice-height");
++K(STRIDE, "stride"); K(WIDTH, "width");
++AMediaFormat *AMediaFormat_new(void) { return calloc(1, sizeof(AMediaFormat)); }
++media_status_t AMediaFormat_delete(AMediaFormat *f) { free(f); return AMEDIA_OK; }
++const char *AMediaFormat_toString(AMediaFormat *f) { (void)f; return "{}"; }
++bool AMediaFormat_getInt32(AMediaFormat *f, const char *name, int32_t *out) { for (int k = 0; f && k < f->n; k++) if (!strcmp(f->i[k].name, name)) { *out = f->i[k].v; return true; } return false; }
++bool AMediaFormat_getRect(AMediaFormat *f, const char *name, int32_t *l, int32_t *t, int32_t *r, int32_t *b) { (void)f; (void)name; (void)l; (void)t; (void)r; (void)b; return false; }
++void AMediaFormat_setInt32(AMediaFormat *f, const char *name, int32_t v) {
++    if (!f) return;
++    for (int k = 0; k < f->n; k++) if (!strcmp(f->i[k].name, name)) { f->i[k].v = v; return; }
++    if (f->n < 32) { strncpy(f->i[f->n].name, name, sizeof f->i[0].name - 1); f->i[f->n++].v = v; }
++}
++void AMediaFormat_setString(AMediaFormat *f, const char *name, const char *value) { (void)f; (void)name; (void)value; }
++void AMediaFormat_setBuffer(AMediaFormat *f, const char *name, const void *data, size_t size) { (void)f; (void)name; (void)data; (void)size; }
++AMediaCodec *AMediaCodec_createDecoderByType(const char *mime) { (void)mime; return NULL; }
++media_status_t AMediaCodec_delete(AMediaCodec *c) { (void)c; return AMEDIA_OK; }
++media_status_t AMediaCodec_configure(AMediaCodec *c, const AMediaFormat *f, ANativeWindow *s, AMediaCrypto *y, uint32_t flags) { (void)c; (void)f; (void)s; (void)y; (void)flags; return AMEDIA_ERROR_INVALID_OBJECT; }
++media_status_t AMediaCodec_start(AMediaCodec *c) { (void)c; return AMEDIA_ERROR_INVALID_OBJECT; }
++media_status_t AMediaCodec_stop(AMediaCodec *c) { (void)c; return AMEDIA_OK; }
++media_status_t AMediaCodec_flush(AMediaCodec *c) { (void)c; return AMEDIA_OK; }
++uint8_t *AMediaCodec_getInputBuffer(AMediaCodec *c, size_t idx, size_t *n) { (void)c; (void)idx; if (n) *n = 0; return NULL; }
++uint8_t *AMediaCodec_getOutputBuffer(AMediaCodec *c, size_t idx, size_t *n) { (void)c; (void)idx; if (n) *n = 0; return NULL; }
++ssize_t AMediaCodec_dequeueInputBuffer(AMediaCodec *c, int64_t us) { (void)c; (void)us; return AMEDIACODEC_INFO_TRY_AGAIN_LATER; }
++media_status_t AMediaCodec_queueInputBuffer(AMediaCodec *c, size_t idx, off_t off, size_t size, uint64_t t, uint32_t flags) { (void)c; (void)idx; (void)off; (void)size; (void)t; (void)flags; return AMEDIA_ERROR_INVALID_OBJECT; }
++ssize_t AMediaCodec_dequeueOutputBuffer(AMediaCodec *c, AMediaCodecBufferInfo *info, int64_t us) { (void)c; (void)info; (void)us; return AMEDIACODEC_INFO_TRY_AGAIN_LATER; }
++AMediaFormat *AMediaCodec_getOutputFormat(AMediaCodec *c) { (void)c; return NULL; }
++media_status_t AMediaCodec_releaseOutputBuffer(AMediaCodec *c, size_t idx, bool render) { (void)c; (void)idx; (void)render; return AMEDIA_ERROR_INVALID_OBJECT; }
++media_status_t AMediaCodec_getName(AMediaCodec *c, char **name) { (void)c; if (name) *name = NULL; return AMEDIA_ERROR_INVALID_OBJECT; }
++void AMediaCodec_releaseName(AMediaCodec *c, char *name) { (void)c; (void)name; }
+diff --git a/linux/shim/shim_sensor.c b/linux/shim/shim_sensor.c
+new file mode 100644
+index 0000000..cb7ab1e
+--- /dev/null
++++ b/linux/shim/shim_sensor.c
+@@ -0,0 +1,13 @@
++// ALooper / ASensor: no motion sensors yet on Linux (no default sensor, as on a device without one)
++#include <android/sensor.h>
++#include <stddef.h>
++ALooper *ALooper_prepare(int opts) { (void)opts; return NULL; }
++int ALooper_pollOnce(int ms, int *fd, int *ev, void **data) { (void)ms; (void)fd; (void)ev; (void)data; return ALOOPER_POLL_ERROR; }
++void ALooper_wake(ALooper *l) { (void)l; }
++ASensorManager *ASensorManager_getInstanceForPackage(const char *p) { (void)p; return NULL; }
++const ASensor *ASensorManager_getDefaultSensor(ASensorManager *m, int type) { (void)m; (void)type; return NULL; }
++ASensorEventQueue *ASensorManager_createEventQueue(ASensorManager *m, ALooper *l, int ident, ALooper_callbackFunc cb, void *data) { (void)m; (void)l; (void)ident; (void)cb; (void)data; return NULL; }
++int ASensorManager_destroyEventQueue(ASensorManager *m, ASensorEventQueue *q) { (void)m; (void)q; return 0; }
++int ASensorEventQueue_registerSensor(ASensorEventQueue *q, const ASensor *s, int32_t us, int64_t lat) { (void)q; (void)s; (void)us; (void)lat; return -1; }
++int ASensorEventQueue_disableSensor(ASensorEventQueue *q, const ASensor *s) { (void)q; (void)s; return 0; }
++ssize_t ASensorEventQueue_getEvents(ASensorEventQueue *q, ASensorEvent *e, size_t n) { (void)q; (void)e; (void)n; return 0; }
+diff --git a/linux/shim/shim_sys.c b/linux/shim/shim_sys.c
+new file mode 100644
+index 0000000..20b9798
+--- /dev/null
++++ b/linux/shim/shim_sys.c
+@@ -0,0 +1,42 @@
++// Bionic services with no glibc counterpart: system properties and a thread's kernel ID
++#include <dlfcn.h>
++#include <stdatomic.h>
++#include <stdio.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/system_properties.h>
++
++static int read_line(const char *path, char *out, size_t n) {
++    FILE *f = fopen(path, "r"); if (!f) return 0;
++    size_t k = fread(out, 1, n - 1, f); fclose(f); out[k] = 0;
++    for (size_t i = 0; i < k; i++) if (out[i] == '\n' || out[i] == '\r') { out[i] = 0; break; }
++    return (int)strlen(out);
++}
++// Only the product names are asked for (plat_device_model): the board's from DMI or the device tree
++int __system_property_get(const char *name, char *value) {
++    value[0] = 0;
++    if (!strcmp(name, "ro.product.manufacturer")) { if (!read_line("/sys/class/dmi/id/sys_vendor", value, PROP_VALUE_MAX)) strcpy(value, "Linux"); }
++    else if (!strcmp(name, "ro.product.model")) { if (!read_line("/sys/class/dmi/id/product_name", value, PROP_VALUE_MAX)) read_line("/proc/device-tree/model", value, PROP_VALUE_MAX); }
++    return (int)strlen(value);
++}
++
++// glibc 2.42 has pthread_gettid_np; older ones keep the ID in the thread descriptor pthread_t points at. Its offset is found once on the calling thread, whose ID gettid gives:
++// the first int there equal to it, with the same search on a second thread agreeing
++static _Atomic int g_tid_off = -1;
++static int tid_offset(pthread_t self, pid_t tid) { const int *p = (const int *)self; for (int i = 0; i < 512; i++) if (p[i] == tid) return i * 4; return -1; }
++static void *tid_probe(void *out) { *(int *)out = tid_offset(pthread_self(), gettid()); return NULL; }
++pid_t nx_pthread_gettid(pthread_t t) {
++    static pid_t (*real)(pthread_t); static _Atomic int looked;
++    if (!atomic_load(&looked)) { real = (pid_t (*)(pthread_t))dlsym(RTLD_DEFAULT, "pthread_gettid_np"); atomic_store(&looked, 1); }
++    if (real) return real(t);
++    if (pthread_equal(t, pthread_self())) return gettid();
++    int off = atomic_load(&g_tid_off);
++    if (off < 0) {
++        int other = -1; pthread_t th;
++        off = tid_offset(pthread_self(), gettid());
++        if (pthread_create(&th, NULL, tid_probe, &other) == 0) pthread_join(th, NULL);
++        if (off < 0 || off != other) { fprintf(stderr, "[RED] pthread_gettid_np: the thread ID is not where expected in glibc's thread descriptor (%d, %d)\n", off, other); return -1; }
++        atomic_store(&g_tid_off, off);
++    }
++    return *(const pid_t *)((const char *)t + off);
++}
+diff --git a/linux/shim/shim_window.c b/linux/shim/shim_window.c
+new file mode 100644
+index 0000000..2d23b40
+--- /dev/null
++++ b/linux/shim/shim_window.c
+@@ -0,0 +1,7 @@
++// ANativeWindow: a counted record of the window (android/native_window.h in this folder); whoever made it frees what display and surface point at
++#include <android/native_window.h>
++#include <stdatomic.h>
++void ANativeWindow_acquire(ANativeWindow *w) { if (w) atomic_fetch_add((_Atomic int *)&w->refs, 1); }
++void ANativeWindow_release(ANativeWindow *w) { if (w) atomic_fetch_sub((_Atomic int *)&w->refs, 1); }
++int32_t ANativeWindow_getWidth(ANativeWindow *w) { return w ? w->width : 0; }
++int32_t ANativeWindow_getHeight(ANativeWindow *w) { return w ? w->height : 0; }
