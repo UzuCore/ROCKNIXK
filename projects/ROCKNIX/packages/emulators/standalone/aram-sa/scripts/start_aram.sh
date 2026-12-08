@@ -13,7 +13,6 @@ if [ -z "${ROM}" ] || [ ! -f "${ROM}" ]; then
 fi
 
 set_kill set "aram"
-sway_fullscreen "ARAM" &
 
 export ARAM_CPU="fastest"
 exec /usr/bin/aram "${ROM}"

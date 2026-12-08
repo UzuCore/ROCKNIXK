@@ -58,6 +58,5 @@ if [ "$(get_setting vsync "${PLATFORM}" "${GAME}")" = "false" ]; then
   OPTIONS+=(--no-vsync)
 fi
 
-sway_fullscreen keisho &
 echo "Command: keisho ${OPTIONS[*]} ${ROM}" >/var/log/exec.log
 ${EMUPERF} /usr/bin/keisho "${OPTIONS[@]}" "${ROM}" >>/var/log/exec.log 2>&1

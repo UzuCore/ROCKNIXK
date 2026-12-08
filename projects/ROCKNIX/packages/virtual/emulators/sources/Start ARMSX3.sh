@@ -30,5 +30,4 @@ done
 
 export QT_QPA_PLATFORM=xcb
 set_kill set "-9 armsx3-sa"
-sway_fullscreen "RPCS3" "class" &
 /usr/bin/armsx3-sa

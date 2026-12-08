@@ -157,6 +157,5 @@ set_kill set "-9 eden"
 if [ -n "${1:-}" ]; then
     /usr/bin/eden -f "$1"
 else
-    sway_fullscreen "eden" "class" &
     /usr/bin/eden
 fi

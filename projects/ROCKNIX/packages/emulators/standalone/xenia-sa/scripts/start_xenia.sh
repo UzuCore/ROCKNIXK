@@ -54,9 +54,6 @@ export SDL_VIDEODRIVER="x11"
 # file prevents GTK from loading PNG icons.
 unset GDK_PIXBUF_MODULE_FILE
 
-# GTK creates an XWayland window, so match the process PID rather than a
-# Wayland app_id that isn't present.
-sway_fullscreen "xenia_edge" "pidof" &
 
 ARGS=(
   "--gpu=vulkan"

@@ -1,8 +1,8 @@
 [Unit]
-Description=Initialize RK3566 GPU driver before Sway
+Description=Initialize RK3566 GPU driver before KWin
 Requires=rocknix-automount.service
 After=rocknix-automount.service
-Before=sway.service
+Before=kwin.service
 
 [Service]
 Type=oneshot
