@@ -1,0 +1,36 @@
+diff --git a/rpcs3/Emu/RSX/VK/VKGSRender.cpp b/rpcs3/Emu/RSX/VK/VKGSRender.cpp
+--- a/rpcs3/Emu/RSX/VK/VKGSRender.cpp
++++ b/rpcs3/Emu/RSX/VK/VKGSRender.cpp
+@@ -494,6 +494,8 @@
+ 
+ 	if (!gpu_found || adapter_name.empty())
+ 	{
++		// Keep the rejected request separate from the device actually in use.
++		m_unavailable_adapter = adapter_name;
+ 		m_swapchain.reset(m_instance.create_swapchain(display, gpus[0]));
+ 	}
+ 
+@@ -1268,9 +1270,10 @@
+ 		return "";
+ 	}
+ 
+-	// An empty adapter selects the default GPU, which is the one in use
++	// An empty or already rejected adapter request resolves to the GPU in use.
++	// A different explicit request must still be allowed to replace the renderer.
+ 	const std::string adapter = g_cfg.video.vk.adapter.to_string();
+-	return adapter.empty()
++	return (adapter.empty() || adapter == m_unavailable_adapter)
+ 		? logical_id()
+ 		: "Vulkan | " + adapter;
+ }
+diff --git a/rpcs3/Emu/RSX/VK/VKGSRender.h b/rpcs3/Emu/RSX/VK/VKGSRender.h
+--- a/rpcs3/Emu/RSX/VK/VKGSRender.h
++++ b/rpcs3/Emu/RSX/VK/VKGSRender.h
+@@ -121,6 +121,7 @@
+ 	bool m_surface_lost = false;
+ 	vk::instance m_instance;
+ 	vk::render_device *m_device;
++	std::string m_unavailable_adapter;
+ 
+ 	//Vulkan internals
+ 	std::unique_ptr<vk::query_pool_manager> m_occlusion_query_manager;

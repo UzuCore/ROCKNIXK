@@ -1,0 +1,17 @@
+--- a/rpcs3/Emu/RSX/Overlays/overlay_perf_metrics.cpp
++++ b/rpcs3/Emu/RSX/Overlays/overlay_perf_metrics.cpp
+@@ -1,12 +1,12 @@
+ #include "stdafx.h"
+-#include "Emu/RSX/VK/VKFrameGen.h"
+-#include "Emu/RSX/VK/ZeroFG/VKZeroFG.h"
+ #include "overlay_manager.h"
+ #include "overlay_perf_metrics.h"
+ #include "Emu/RSX/RSXThread.h"
+ #include "Emu/Cell/SPUThread.h"
+ #include "Emu/Cell/PPUThread.h"
+ #include "Emu/system_config.h"
++#include "Emu/RSX/VK/VKFrameGen.h"
++#include "Emu/RSX/VK/ZeroFG/VKZeroFG.h"
+ 
+ #include <algorithm>
+ #include <cmath>

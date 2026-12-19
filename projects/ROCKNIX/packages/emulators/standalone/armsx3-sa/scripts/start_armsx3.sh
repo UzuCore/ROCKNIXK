@@ -246,6 +246,95 @@ if [ -r /usr/share/turnip/turnip-env.sh ]; then
   rocknix_turnip_apply armsx3 "$(get_setting turnip_driver "${PLATFORM}" "${GAME}")"
 fi
 
+# Configure the native Vulkan LSFG path independently of RPCS3.
+armsx3_configure_lsfg() {
+  local config="$1" dll="$2" mode="$3" flow="$4" rate="$5" performance="$6"
+  local state renderer zerofg tmp
+  case "$mode" in x2|x3|x4) ;; *) mode=Off ;; esac
+  case "$flow" in 25|30|50|75|100) ;; *) flow=100 ;; esac
+  case "$rate" in 0|60|90|120) ;; *) rate=0 ;; esac
+  case "$performance" in false) ;; *) performance=true ;; esac
+  [ -f "$config" ] || return 1
+  if [ "$mode" != Off ]; then
+    state=$(awk '
+      /^[^[:space:]#]/ { video=($0 ~ /^Video:[[:space:]]*(#.*)?$/) }
+      video && /^  (Renderer|ZeroFG Frame Generation):/ {
+        key=substr($0,3,index($0,":")-3)
+        val=substr($0,index($0,":")+1)
+        sub(/[[:space:]]*#.*/,"",val)
+        gsub(/^[[:space:]]+|[[:space:]]+$/,"",val)
+        gsub(/"/,"",val)
+        values[key]=val
+      }
+      END { print values["Renderer"] "|" values["ZeroFG Frame Generation"] }
+    ' "$config") || return 1
+    renderer=${state%%|*}
+    zerofg=${state#*|}
+    if [ "$renderer" != Vulkan ]; then
+      echo "ARMSX3 LSFG: select Vulkan in ES" >&2
+      mode=Off
+    elif [ -n "$zerofg" ] && [ "$zerofg" != Off ]; then
+      echo "ARMSX3 LSFG: disable ZeroFG first; only one frame generator can run" >&2
+      mode=Off
+    elif [ ! -f "$dll" ] || [ ! -r "$dll" ] || [ ! -s "$dll" ]; then
+      echo "ARMSX3 LSFG: missing or unreadable $dll" >&2
+      mode=Off
+    fi
+  fi
+  tmp=$(mktemp "${config}.lsfg.XXXXXX") || return 1
+  if ! cp -p -- "$config" "$tmp" || ! awk -v mode="$mode" -v dll="$dll" \
+      -v flow="$flow" -v rate="$rate" -v performance="$performance" '
+      BEGIN {
+        key[1]="Frame Generation"; vals[key[1]]=mode; count=1
+        if (mode!="Off") {
+          key[2]="Frame Generation Lossless Path"; vals[key[2]]="\"" dll "\""
+          key[3]="Frame Generation Flow Scale"; vals[key[3]]=flow
+          key[4]="Frame Generation Target Rate"; vals[key[4]]=rate
+          key[5]="Frame Generation Performance Mode"; vals[key[5]]=performance
+          count=5
+        }
+      }
+      function finish( i,k) {
+        for(i=1;i<=count;i++) { k=key[i]; if(!seen[k]) print "  " k ": " vals[k] }
+      }
+      /^[^[:space:]#]/ {
+        if (video) finish()
+        video=($0 ~ /^Video:[[:space:]]*(#.*)?$/)
+        if(video) found=1
+      }
+      video && /^  [^[:space:]#].*:/ {
+        k=substr($0,3,index($0,":")-3)
+        if(k in vals) {
+          if(!seen[k]++) print "  " k ": " vals[k]
+          next
+        }
+      }
+      { print }
+      END { if(!found) exit 1; if(video) finish() }
+    ' "$config" >"$tmp"; then
+    rm -f -- "$tmp"
+    return 1
+  fi
+  if cmp -s "$tmp" "$config"; then
+    rm -f -- "$tmp"
+  elif ! mv -f -- "$tmp" "$config"; then
+    rm -f -- "$tmp"
+    return 1
+  fi
+  if [ "$mode" != Off ]; then
+    export DISABLE_LSFGVK=1
+    unset LSFGVK_ENV LSFGVK_DLL_PATH LSFGVK_MULTIPLIER LSFGVK_FLOW_SCALE LSFGVK_PERFORMANCE_MODE LSFGVK_PACING
+  fi
+}
+
+if ! armsx3_configure_lsfg "${CONFIG_YML}" /storage/roms/bios/Lossless.dll \
+    "$(get_setting lsfg_mode "${PLATFORM}" "${GAME}")" \
+    "$(get_setting lsfg_flow_scale "${PLATFORM}" "${GAME}")" \
+    "$(get_setting lsfg_target_rate "${PLATFORM}" "${GAME}")" \
+    "$(get_setting lsfg_performance_mode "${PLATFORM}" "${GAME}")"; then
+  echo "ARMSX3: could not write LSFG settings" >&2
+fi
+
 # Run ARMSX3
 if [ "$SUI" = "true" ]; then
   export QT_QPA_PLATFORM=wayland

@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="armsx2-sa"
-PKG_VERSION="2.9.7"
-PKG_SHA256="3041bf67b2105d5f405f27c0ae7f6551eb092ad872a1632fd5f4c4671e52e98e"
+PKG_VERSION="3.0.4"
+PKG_SHA256="140373be8d5f524a00dcdb55f72ef3ecc7931de2b16bd424fb58b6c95cddde56"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/ARMSX2/ARMSX2"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
@@ -36,7 +36,7 @@ esac
 pre_configure_target() {
   PCSX2_CMAKE_BASE=(
     # Reported version
-    -DARMSX2_VERSION=2.9.7
+    "-DARMSX2_VERSION=${PKG_VERSION}"
     -DCMAKE_BUILD_TYPE=Release
     # Release builds don't need the unit tests or the recompiler test hooks
     -DENABLE_TESTS=OFF

@@ -1,0 +1,44 @@
+--- a/rpcs3/Emu/Cell/SPUCommonRecompiler.cpp
++++ b/rpcs3/Emu/Cell/SPUCommonRecompiler.cpp
+@@ -2084,6 +2084,20 @@
+ }
+ 
+ #endif
++// SPU codegen switches measured with the offline harness (both in the object cache key above).
++// ARMSX3_SPU_INSERT_SELECT=0 / ARMSX3_SPU_NO_STORE_SINK=0 turn them off.
++bool spu_insert_select_enabled()
++{
++	static const bool s_on = [] { const char* v = std::getenv("ARMSX3_SPU_INSERT_SELECT"); return !(v && v[0] == '0'); }();
++	return s_on;
++}
++
++bool spu_no_store_sink_enabled()
++{
++	static const bool s_on = [] { const char* v = std::getenv("ARMSX3_SPU_NO_STORE_SINK"); return !(v && v[0] == '0'); }();
++	return s_on;
++}
++
+ #if defined(__ANDROID__) || (defined(__APPLE__) && defined(ARCH_ARM64))
+ // The g_cfg values folded into the object cache key, packed bit for bit. The key is made once at
+ // boot, but a setting can still change during play (Accurate RSX reservation access is dynamic),
+@@ -2118,20 +2132,6 @@
+ 		| static_cast<u64>(spu_spill_size_enabled()) << 43
+ #endif
+ 		;
+-}
+-
+-// SPU codegen switches measured with the offline harness (both in the object cache key above).
+-// ARMSX3_SPU_INSERT_SELECT=0 / ARMSX3_SPU_NO_STORE_SINK=0 turn them off.
+-bool spu_insert_select_enabled()
+-{
+-	static const bool s_on = [] { const char* v = std::getenv("ARMSX3_SPU_INSERT_SELECT"); return !(v && v[0] == '0'); }();
+-	return s_on;
+-}
+-
+-bool spu_no_store_sink_enabled()
+-{
+-	static const bool s_on = [] { const char* v = std::getenv("ARMSX3_SPU_NO_STORE_SINK"); return !(v && v[0] == '0'); }();
+-	return s_on;
+ }
+ 
+ bool spu_spill_size_enabled()

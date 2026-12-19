@@ -1,7 +1,10 @@
 diff --git a/rpcs3/Emu/RSX/VK/FrameGen/FrameGenTypes.h b/rpcs3/Emu/RSX/VK/FrameGen/FrameGenTypes.h
 --- a/rpcs3/Emu/RSX/VK/FrameGen/FrameGenTypes.h
 +++ b/rpcs3/Emu/RSX/VK/FrameGen/FrameGenTypes.h
-@@ -28,3 +28,2 @@
+@@ -28,6 +28,5 @@
  #include <algorithm>
  #include <cstddef>
 -#include "FrameGenConfig.h"
+
+ // yuzu/Eden spell the float aliases this way; PCSX2 only defines the integer ones.
+ using f32 = float;

@@ -228,6 +228,20 @@ if [ -r /usr/share/turnip/turnip-env.sh ]; then
   rocknix_turnip_apply armsx2 "$(get_setting turnip_driver "${PLATFORM}" "${GAME}")"
 fi
 
+# Use native Vulkan frame generation, never the external Vulkan layer at the same time.
+if [ -r /usr/bin/armsx2-lsfg.sh ]; then
+  . /usr/bin/armsx2-lsfg.sh
+  if ! armsx2_lsfg_configure /storage/.config/ARMSX2/inis/PCSX2.ini \
+      /storage/roms/bios/Lossless.dll \
+      "$(get_setting lsfg_enable "${PLATFORM}" "${GAME}")" \
+      "$(get_setting lsfg_multiplier "${PLATFORM}" "${GAME}")" \
+      "$(get_setting lsfg_flow_scale "${PLATFORM}" "${GAME}")" \
+      "$(get_setting lsfg_target_rate "${PLATFORM}" "${GAME}")" \
+      "$(get_setting lsfg_performance_mode "${PLATFORM}" "${GAME}")"; then
+    echo "ARMSX2: could not write frame generation settings" >&2
+  fi
+fi
+
 #Set QT enviornment to wayland
   export QT_QPA_PLATFORM=wayland
 

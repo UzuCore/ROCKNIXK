@@ -2,9 +2,7 @@ Skip theGLX swap interval use EGL.
 
 --- a/rpcs3/Emu/RSX/GL/OpenGL.cpp
 +++ b/rpcs3/Emu/RSX/GL/OpenGL.cpp
-@@ -45,7 +45,7 @@
- {
- #ifdef _WIN32
+@@ -47,5 +47,5 @@
  	wglSwapIntervalEXT(interval);
 -#elif defined(HAVE_X11)
 +#elif defined(HAVE_X11) && !defined(GLEW_EGL)
