@@ -2,12 +2,12 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="scummvm-sa"
-PKG_VERSION="2026.1.0"
-PKG_SHA256="fe67167459f68f2335babc86e63fcb1a2e62bce8fac6b435e28240a07e2d7b59"
+PKG_VERSION="2026.4.0"
+PKG_SHA256="e9615bad3794121be740aef7270fe3bec75e9b372fbaadaf8a07bb8fe2aa016a"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/scummvm/scummvm"
 PKG_URL="${PKG_SITE}/archive/refs/tags/v${PKG_VERSION}.tar.gz"
-PKG_DEPENDS_TARGET="toolchain SDL2 SDL2_net freetype fluidsynth soundfont-generaluser pipewire"
+PKG_DEPENDS_TARGET="toolchain SDL2 SDL2_net freetype fluidsynth soundfont-generaluser pipewire libtheora giflib"
 PKG_LONGDESC="Script Creation Utility for Maniac Mansion Virtual Machine"
 PKG_BUILD_FLAGS="-cfg-libs"
 
