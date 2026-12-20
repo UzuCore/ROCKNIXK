@@ -1,8 +1,8 @@
 diff --git a/engines/sci/detection.cpp b/engines/sci/detection.cpp
-index 2936c8424c0..28b629d483c 100644
+index 90db011..977aa92 100644
 --- a/engines/sci/detection.cpp
 +++ b/engines/sci/detection.cpp
-@@ -271,6 +271,7 @@ ADDetectedGame SciMetaEngineDetection::fallbackDetect(const FileMap &allFiles, c
+@@ -296,6 +296,7 @@ ADDetectedGame SciMetaEngineDetection::fallbackDetect(const FileMap &allFiles, c
  		// sometimes we need these to differentiate between localized versions.
  		addFileToDetectedGame("resource.aud", allFiles, md5Prop, game);
  		addFileToDetectedGame("resource.msg", allFiles, md5Prop, game);
@@ -11,10 +11,10 @@ index 2936c8424c0..28b629d483c 100644
  		// add maps and volumes
  		for (int i = 0; i <= 7; i++) {
 diff --git a/engines/sci/detection_tables.h b/engines/sci/detection_tables.h
-index 6b0279e2724..0a8b6f9f351 100644
+index e5671be..0a91691 100644
 --- a/engines/sci/detection_tables.h
 +++ b/engines/sci/detection_tables.h
-@@ -216,7 +216,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+@@ -227,7 +227,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		{"resource.000", 0, "27ec5fa09cd12a7fd16e86d96a2ed245", 347071},
  		{"resource.001", 0, "13e81e1839cd7b216d2bb5615c1ca160", 796776},
  		{"resource.002", 0, "930e416bec196b9703a331d81b3d66f2", 1283812},
@@ -23,7 +23,7 @@ index 6b0279e2724..0a8b6f9f351 100644
  		AD_LISTEND},
  		Common::KO_KOR, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16	},
  
-@@ -765,6 +765,15 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+@@ -846,6 +846,15 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		AD_LISTEND},
  		Common::EN_ANY, Common::kPlatformDOS, ADGF_CD, GUIO_STD16_SPEECH	},
  
@@ -39,7 +39,7 @@ index 6b0279e2724..0a8b6f9f351 100644
  	// Freddy Pharkas - English DOS Floppy (updated information from markcoolio in bug reports #4267 and #4286)
  	// Executable scanning reports "1.cfs.081"
  	// SCI interpreter version 1.001.132 (just a guess)
-@@ -941,7 +950,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+@@ -1030,7 +1039,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		{"resource.000", 0, "69b7516962510f780d38519cc15fcc7c", 12581736},
  		{"resource.msg", 0, "5a35e00e0b8d656ff423b76831a86ab8", 980765},
  		AD_LISTEND},
@@ -48,7 +48,7 @@ index 6b0279e2724..0a8b6f9f351 100644
  
  	{"gk1", "CD", {
  		{"resource.map", 0, "372d059f75856afa6d73dd84cbb8913d", 10996},
-@@ -2010,6 +2010,25 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+@@ -2087,6 +2096,25 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		AD_LISTEND},
  		Common::EN_ANY, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16	},
  
@@ -72,9 +72,9 @@ index 6b0279e2724..0a8b6f9f351 100644
 +		Common::KO_KOR, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16	},
 +
  	// King's Quest 5 - English DOS Floppy (supplied by omer_mor in bug report #5048)
- 	// VERSION file reports "0.000.051"
- 	{"kq5", "", {
-@@ -2187,6 +2215,21 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+ 	// Game version 0.000.051 from VERSION file
+ 	// SCI interpreter version 1.000.060
+@@ -2432,6 +2460,21 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		AD_LISTEND},
  		Common::JA_JPN, Common::kPlatformPC98, ADGF_ADDENGLISH, GUIO_STD16_HIRES	},
  
@@ -96,7 +96,7 @@ index 6b0279e2724..0a8b6f9f351 100644
  	// King's Quest 6 - English DOS Non-Interactive Demo
  	// Executable scanning reports "1.001.055", VERSION file reports "1.000.000"
  	// SCI interpreter version 1.001.055
-@@ -2328,7 +2371,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+@@ -2576,7 +2619,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		{"resource.000", 0, "233394a5f33b475ae5975e7e9a420865", 8376352},
  		{"resource.msg", 0, "51ca9f8afc42ef442f6545b3c82a9165", 596121},
  		AD_LISTEND},
@@ -105,18 +105,18 @@ index 6b0279e2724..0a8b6f9f351 100644
  
  	// King's Quest 6 - Korean fan translation, based on English Windows CD (from the King's Quest Collection)
  	// Executable scanning reports "1.cfs.158", VERSION file reports "1.034 9/11/94 - KQ6 version 1.000.00G"
-@@ -2338,7 +2381,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+@@ -2586,7 +2629,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		{"resource.000", 0, "233394a5f33b475ae5975e7e9a420865", 8376352},
  		{"resource.msg", 0, "51ca9f8afc42ef442f6545b3c82a9165", 596121},
  		AD_LISTEND},
 -		Common::KO_KOR, Common::kPlatformWindows, ADGF_CD, GUIO5(GUIO_NOASPECT, GAMEOPTION_WINDOWS_CURSORS, GAMEOPTION_PREFER_DIGITAL_SFX, GAMEOPTION_ORIGINAL_SAVELOAD, GAMEOPTION_MIDI_MODE)	},
 +		Common::KO_KOR, Common::kPlatformWindows, ADGF_CD, GUIO_KQ6_CD_WINDOWS	},
  
- 	// King's Quest 6 - English Macintosh Floppy
- 	// VERSION file reports "1.0"
-@@ -3753,6 +3796,19 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+ 	// King's Quest 6 - Fanmade Hebrew translation Windows CD (based on the series GOG version)
+ 	// Executable scanning reports "1.cfs.158", VERSION file reports "1.000.00G"
+@@ -4126,6 +4169,19 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		AD_LISTEND},
- 		Common::EN_ANY, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16	},
+ 		Common::EN_ANY, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16_UNDITHER	},
  
 +	// Mixed-Up Fairy Tales v1.000 - English DOS (supplied by markcoolio in bug report #4271)
 +	// Executable scanning reports "1.000.145"
@@ -131,14 +131,13 @@ index 6b0279e2724..0a8b6f9f351 100644
 +		AD_LISTEND},
 +		Common::KO_KOR, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16	},
 +
- 	// Mixed-Up Fairy Tales - English DOS Floppy (from jvprat)
- 	// Executable scanning reports "1.000.145", Floppy label reports "1.0, 11.13.91", VERSION file reports "1.000"
- 	{"fairytales", "", {
-@@ -3802,6 +3858,16 @@ static const struct ADGameDescription SciGameDescriptions[] = {
- 		{"resource.000", 0, "b7ecd8ae9e254e80310b5a668b276e6e", 2948975},
+ 	// Mixed-Up Fairy Tales - English DOS (supplied by markcoolio in bug report #4271)
+ 	// Game version 1.000 from VERSION file
+ 	// SCI interpreter version 1.000.145
+@@ -4194,6 +4250,16 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		AD_LISTEND},
  		Common::EN_ANY, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16	},
-+
+ 
 +	// Mixed-Up Mother Goose v2.000 - English DOS Floppy (supplied by markcoolio in bug report #4272)
 +	// Executable scanning reports "1.001.031"
 +	{"mothergoose256", "", {
@@ -148,10 +147,11 @@ index 6b0279e2724..0a8b6f9f351 100644
 +		{"text.res", 0, "3bb9104f7dc385fbc16605190af375cb", 2948975},
 +		AD_LISTEND},
 +		Common::KO_KOR, Common::kPlatformDOS, ADGF_NO_FLAGS, GUIO_STD16	},
- 
++
  	// Mixed-Up Mother Goose - English DOS CD (from jvprat)
  	// Executable scanning reports "x.yyy.zzz"
-@@ -5818,7 +5884,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
+ 	// SCI interpreter version 0.000.999 (just a guess)
+@@ -6333,7 +6399,7 @@ static const struct ADGameDescription SciGameDescriptions[] = {
  		{"resource.000", 0, "63247e3901ab8963d4eece73747832e0", 5157378},
  		{"resource.msg", 0, "6ca82305ba1f8ac1cebdd20427168106", 561801},
  		AD_LISTEND},
@@ -161,16 +161,16 @@ index 6b0279e2724..0a8b6f9f351 100644
  	// Space Quest 4 - English DOS CD "NRS SQ4 Update 1.2" (unofficial patch)
  	// This patch set was distributed as a mixture the CD and floppy versions (the whole game)
 diff --git a/engines/sci/resource/resource.cpp b/engines/sci/resource/resource.cpp
-index 59ae2119701..c654a1ba8ee 100644
+index c757692..1937515 100644
 --- a/engines/sci/resource/resource.cpp
 +++ b/engines/sci/resource/resource.cpp
-@@ -720,6 +720,9 @@ int ResourceManager::addAppropriateSources() {
- #endif
+@@ -726,6 +726,9 @@ void ResourceManager::addAppropriateSources() {
  
  	addPatchDir(".");
-+
+ 
 +	if (Common::File::exists("text.map"))
 +		addSource(new VolumeResourceSource("text.res", addExternalMap("text.map"), 0));
- 
++
  	if (Common::File::exists("message.map"))
  		addSource(new VolumeResourceSource("resource.msg", addExternalMap("message.map"), 0));
+ 

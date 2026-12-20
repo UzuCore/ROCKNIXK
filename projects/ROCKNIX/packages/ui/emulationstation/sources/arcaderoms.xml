@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <roms>
   <rom id="005" vert="true" name="005" />
+  <rom id="005a" name="005 (earlier version?)" />
   <rom id="10yard" name="10-Yard Fight (World, set 1)" />
   <rom id="10yard85" name="10-Yard Fight '85 (US, Taito license)" />
   <rom id="10yardj" name="10-Yard Fight (Japan)" />
   <rom id="110dance" name="Retro Dance Mat (110 song Super StepMania + 9-in-1 games) (PAL)" />
+  <rom id="119" name="119 (bootleg?)" />
   <rom id="11beat" name="Eleven Beat" />
   <rom id="136094_0072" name="Atari 136094-0072 XGA" />
   <rom id="136095_0072" name="Atari 136095-0072 XGA" />
@@ -128,6 +130,7 @@
   <rom id="4dwarrio" name="4-D Warriors (315-5162)" />
   <rom id="4enraya" name="4 En Raya (set 1)" />
   <rom id="4enrayaa" name="4 En Raya (set 2)" />
+  <rom id="4funin1" name="4 Fun in 1" />
   <rom id="4in1" vert="true" name="4 Fun in 1" />
   <rom id="4in1boot" name="Puzzle King (PacMan 2, Tetris, HyperMan 2, Snow Bros.)" />
   <rom id="4play" name="4 player input test" />
@@ -298,6 +301,7 @@
   <rom id="abscam" vert="true" name="Abscam" />
   <rom id="abunai" name="Abunai Houkago - Mou Matenai (Japan 890325)" />
   <rom id="aburner" name="After Burner" />
+  <rom id="aburner131" name="After Burner (VER 1.31, deluxe/upright)" />
   <rom id="aburner2" name="After Burner II" />
   <rom id="aburner2g" name="After Burner II (German)" />
   <rom id="abyssali" name="Abyssal Infants (HB)" />
@@ -365,9 +369,11 @@
   <rom id="adc12130" name="ADC12130" />
   <rom id="adc12132" name="ADC12132" />
   <rom id="adc12138" name="ADC12138" />
+  <rom id="adcanoe" name="Adventure Canoe" />
   <rom id="address_map_bank" name="Address Map Bank" />
   <rom id="adillor" name="Armadillo Racing (World, AM2 Ver.A)" />
   <rom id="adillorj" name="Armadillo Racing (Japan, AM1 Ver.A)" />
+  <rom id="adkw" name="ADK World (Neo CD conversion)" />
   <rom id="adpoker" name="Amstar Draw Poker" />
   <rom id="adsp2100" name="Analog Devices ADSP-2100" />
   <rom id="adsp2101" name="Analog Devices ADSP-2101" />
@@ -397,6 +403,7 @@
   <rom id="afighterg" vert="true" name="Action Fighter (System 16B, FD1089B 317-unknown)" />
   <rom id="afighterh" vert="true" name="Action Fighter (System 16B, FD1089A 317-0018)" />
   <rom id="afire" vert="true" name="Astro Fire" />
+  <rom id="afterwar" name="After the War" />
   <rom id="agallet" vert="true" name="Air Gallet (Europe)" />
   <rom id="agalleta" vert="true" name="Air Gallet (older, Europe)" />
   <rom id="agalletah" vert="true" name="Air Gallet (older, Hong Kong)" />
@@ -446,6 +453,7 @@
   <rom id="aircombu" name="Air Combat (US)" />
   <rom id="airduel" vert="true" name="Air Duel (World, M82 hardware)" />
   <rom id="airdueljm72" vert="true" name="Air Duel (Japan, M72 hardware)" />
+  <rom id="airduelk" name="Air Duel (Korean Translation, M82 hardware)" />
   <rom id="airduelm72" vert="true" name="Air Duel (World, M72 hardware)" />
   <rom id="airduelu" vert="true" name="Air Duel (US location test, M82 hardware)" />
   <rom id="airlbios" bios="true" />
@@ -553,6 +561,7 @@
   <rom id="altbeastj1" name="Juuouki (set 1, Japan) (FD1094 317-0065)" />
   <rom id="altbeastj3" name="Juuouki (set 3, Japan) (FD1094 317-0068)" />
   <rom id="altbeastj3d" name="Juuouki (set 3, Japan) (bootleg of FD1094 317-0068 set)" />
+  <rom id="altbeastng" name="Altered Beast - Neo Geo Conversion (HB)" />
   <rom id="am186em" name="AMD Am186EM" />
   <rom id="am188em" name="AMD Am188EM" />
   <rom id="am29000" name="AMC Am29000" />
@@ -667,6 +676,7 @@
   <rom id="anteateruk" vert="true" name="The Anteater (UK)" />
   <rom id="antic" name="Atari ANTIC" />
   <rom id="aodk" name="Aggressors of Dark Kombat / Tsuukai GANGAN Koushinkyoku (ADM-008 ~ ADH-008)" />
+  <rom id="aodkr" name="Aggressors of Dark Kombat / Tsuukai GANGAN Koushinkyoku (Korean Translation)" />
   <rom id="aof" name="Art of Fighting / Ryuuko no Ken (NGM-044 ~ NGH-044)" />
   <rom id="aof2" name="Art of Fighting 2 / Ryuuko no Ken 2 (NGM-056)" />
   <rom id="aof2a" name="Art of Fighting 2 / Ryuuko no Ken 2 (NGH-056)" />
@@ -763,6 +773,7 @@
   <rom id="area88ka" name="Area 88 (Korean Translation, Type A)" />
   <rom id="area88kb" name="Area 88 (Korean Translation, Type B)" />
   <rom id="area88r" name="Area 88 (Japan Resale Ver.)" />
+  <rom id="arena2" name="Arena 2 (HB)" />
   <rom id="arescue" name="Air Rescue (World)" />
   <rom id="arescuej" name="Air Rescue (Japan)" />
   <rom id="arescueu" name="Air Rescue (US)" />
@@ -812,6 +823,7 @@
   <rom id="arktayt2" vert="true" name="Arkanoid (Tayto bootleg, harder)" />
   <rom id="arlingtn" name="Arlington Horse Racing (v1.40-D)" />
   <rom id="arlingtna" name="Arlington Horse Racing (v1.21-D)" />
+  <rom id="arlingtni" name="Arlington Horse Racing (v1.21-I)" />
   <rom id="arm_7500fe_soc" name="ARM 7500FE SoC" />
   <rom id="arm_aic" name="ARM Advanced Interrupt Controller" />
   <rom id="arm_cpu" name="ARM" />
@@ -844,10 +856,12 @@
   <rom id="armwara" name="Armored Warriors (Asia 941024)" />
   <rom id="armwarar1" name="Armored Warriors (Asia 940920)" />
   <rom id="armwarb" name="Armored Warriors (Brazil 941024)" />
+  <rom id="armwark" name="Armored Warriors (Korean Translation 941024)" />
   <rom id="armwarr1" name="Armored Warriors (Europe 941011)" />
   <rom id="armwaru" name="Armored Warriors (USA 941024)" />
   <rom id="armwaru1" name="Armored Warriors (USA 940920)" />
   <rom id="armwrest" name="Arm Wrestling" />
+  <rom id="as1" name="AS-1 Controller" />
   <rom id="as2888" name="Bally AS2888 Sound Board" />
   <rom id="as3022" name="Bally AS3022 Sound Board" />
   <rom id="asap" name="Atari ASAP" />
@@ -862,6 +876,7 @@
   <rom id="asndynmto" name="Asian Dynamite / Dynamite Deka EX (older)" />
   <rom id="aso" vert="true" name="ASO - Armored Scrum Object" />
   <rom id="asoccer" name="American Soccer (Japan)" />
+  <rom id="asonson" name="Another Sonson (Zeroco)" />
   <rom id="assault" vert="true" name="Assault (Rev B)" />
   <rom id="assaultj" vert="true" name="Assault (Japan)" />
   <rom id="assaultp" vert="true" name="Assault Plus (Japan)" />
@@ -907,6 +922,7 @@
   <rom id="astrob2" vert="true" name="Astro Blaster (version 2)" />
   <rom id="astrob2a" vert="true" name="Astro Blaster (version 2a)" />
   <rom id="astrob2b" vert="true" name="Astro Blaster (version 2b)" />
+  <rom id="astrob2h" name="Astro Blaster (version 2 Hack)" />
   <rom id="astrobf" name="Astro Blaster (French)" />
   <rom id="astrobg" vert="true" name="Astro Blaster (German)" />
   <rom id="astrocade_io" name="Astrocade Custom I/O" />
@@ -967,6 +983,7 @@
   <rom id="ataxxe" name="Ataxx (Europe)" />
   <rom id="ataxxj" name="Ataxx (Japan)" />
   <rom id="atehate" name="Athena no Hatena?" />
+  <rom id="atehatek" name="Athena no Hatena? (Korean Translation)" />
   <rom id="atetb3482" name="Tetris (bootleg set 6, with UM3482)" />
   <rom id="atetb5205" name="Tetris (bootleg set 7, with OKI M5205)" />
   <rom id="atetckt2" vert="true" name="Tetris (Cocktail set 2)" />
@@ -1058,6 +1075,7 @@
   <rom id="azumanga" name="Azumanga Daioh Puzzle Bobble (GDL-0018)" />
   <rom id="azurian" vert="true" name="Azurian Attack" />
   <rom id="b2b" name="Bang Bang Busters (2010 NCI release)" />
+  <rom id="b2b2" name="Bang Bang Busters 2 (HB, Demo 2)" />
   <rom id="b3rinsya" name="Burning Sanrinsya - Burning Tricycle" />
   <rom id="babydad" name="Baby Dado" />
   <rom id="babypac" vert="true" name="Baby Pac-Man (set 1)" />
@@ -1067,11 +1085,14 @@
   <rom id="backfire" name="Backfire! (Japan, set 1)" />
   <rom id="backfirea" name="Backfire! (Japan, set 2)" />
   <rom id="backfirt" name="Back Fire (Tecmo, bootleg)" />
+  <rom id="backfirtb" name="Back Fire (Tecmo, bootleg)" />
   <rom id="bacta_datalogger" name="BACTA Datalogger" />
   <rom id="badapple" name="Bad Apple (HB, Tech-Demo)" />
   <rom id="baddudes" name="Bad Dudes vs. Dragonninja (US, revision 1)" />
+  <rom id="baddudesk" name="Bad Dudes vs. Dragonninja (Korean Translation, revision 1)" />
   <rom id="badlands" name="Bad Lands" />
   <rom id="bagman" vert="true" name="Bagman" />
+  <rom id="bagmanf" name="Le Bagnard (bootleg on Crazy Kong hardware)" />
   <rom id="bagmanj" vert="true" name="Bagman (Taito)" />
   <rom id="bagmanm2" vert="true" name="Bagman (bootleg on Moon Cresta hardware, set 2)" />
   <rom id="bagmanm3" name="Bagman (bootleg on Moon Cresta hardware, set 3)" />
@@ -1142,6 +1163,7 @@
   <rom id="batcira" name="Battle Circuit (Asia 970319)" />
   <rom id="batcird" name="Battle Circuit (Europe 970319 Phoenix Edition) (bootleg)" />
   <rom id="batcirj" name="Battle Circuit (Japan 970319)" />
+  <rom id="batcirk" name="Battle Circuit (Korean Translation 970319)" />
   <rom id="batlball" name="Battle Balls (Germany, newer)" />
   <rom id="batlballa" name="Battle Balls (Hong Kong)" />
   <rom id="batlballe" name="Battle Balls (Hong Kong, earlier)" />
@@ -1241,10 +1263,12 @@
   <rom id="bcstrya" name="B.C. Story (set 2)" />
   <rom id="bdrdown" name="Border Down (Rev A) (GDL-0023A)" />
   <rom id="bdream97" name="Hudie Meng 97" />
+  <rom id="bdudes" name="Bad Dudes - Burger Edition (Demo Version)" />
   <rom id="beaminv" vert="true" name="Beam Invader" />
   <rom id="beast" name="Shadow of the Beast (Neo Geo demo)" />
   <rom id="beastf" vert="true" name="Beastie Feastie" />
   <rom id="beastfp" vert="true" name="Beastie Feastie (Pac-Man conversion)" />
+  <rom id="beastfpa" name="Beastie Feastie (Pac-Man conversion, set 2)" />
   <rom id="beastrzb" name="Beastorizer (bootleg)" />
   <rom id="beastrzr" name="Beastorizer (USA, Sep 22 1997)" />
   <rom id="beastrzra" name="Beastorizer (USA, Jun 21 1997)" />
@@ -1322,6 +1346,7 @@
   <rom id="bigstrkba" name="Big Striker (bootleg w/Italian teams)" />
   <rom id="bigtwin" name="Big Twin" />
   <rom id="bigtwinb" name="Big Twin (No Girls Conversion)" />
+  <rom id="bigtwinc" name="Big Twin (No Girls Conversion, set 2)" />
   <rom id="bijokkog" name="Bijokko Gakuen (Japan 880116)" />
   <rom id="bijokkoy" name="Bijokko Yume Monogatari (Japan 870925)" />
   <rom id="bikkuri" name="Bikkuri Pro Wrestling (Japan 881221, Ver 1.05)" />
@@ -1458,6 +1483,7 @@
   <rom id="bloodstm104" name="Blood Storm (v1.04)" />
   <rom id="bloodstm110" name="Blood Storm (v1.10)" />
   <rom id="bloodstm210" name="Blood Storm (v2.10)" />
+  <rom id="bloodstm216" name="BloodStorm (v2.16)" />
   <rom id="bloodstm220" name="Blood Storm (v2.20)" />
   <rom id="bloodstm221" name="Blood Storm (v2.21)" />
   <rom id="bloodwar" name="Blood Warrior" />
@@ -1478,9 +1504,11 @@
   <rom id="blstroig" name="Blasteroids (German, rev 2)" />
   <rom id="blswhstl" vert="true" name="Bells &amp; Whistles (World, version L)" />
   <rom id="blswhstla" vert="true" name="Bells &amp; Whistles (Asia, version M)" />
+  <rom id="blueandr" name="Blue And Red - Fight The Robots! (HB, v1.7 NTSC)" />
   <rom id="bluechip" name="Amtech Blue Chip Disk Drive" />
   <rom id="bluehawk" vert="true" name="Blue Hawk" />
   <rom id="bluehawkn" vert="true" name="Blue Hawk (Japan, NTC license)" />
+  <rom id="bluehawkna" name="Blue Hawk (Japan, NTC license, set 2)" />
   <rom id="bluehawn" vert="true" name="Blue Hawk (NTC)" />
   <rom id="blueprnj" vert="true" name="Blue Print (Jaleco)" />
   <rom id="blueprnt" vert="true" name="Blue Print (Midway)" />
@@ -1593,6 +1621,8 @@
   <rom id="bosco1" name="Bosconian - Star Destroyer (version 1, newer)" />
   <rom id="bosco1o" name="Bosconian - Star Destroyer (version 1, older)" />
   <rom id="bosco3" name="Bosconian - Star Destroyer (version 3)" />
+  <rom id="bosco87" name="Bosconian 87 Arcade" />
+  <rom id="bosco87m" name="Bosconian 87 Arcade (Midway version)" />
   <rom id="boscomd" name="Bosconian - Star Destroyer (Midway, new version)" />
   <rom id="boscomdo" name="Bosconian - Star Destroyer (Midway, old version)" />
   <rom id="boscoo" name="Bosconian (old version)" />
@@ -1672,6 +1702,10 @@
   <rom id="brvbladeg" name="Brave Blade (VER 1.40G)" />
   <rom id="brvbladej" vert="true" name="Brave Blade (Japan)" />
   <rom id="brvbladeu" vert="true" name="Brave Blade (USA)" />
+  <rom id="bs_gradius" name="Gradius (Bubble System)" />
+  <rom id="bs_gwarrior" name="Galactic Warriors (Bubble System)" />
+  <rom id="bs_rf2" name="Konami RF2: Red Fighter (Bubble System)" />
+  <rom id="bs_twinbee" name="TwinBee (Bubble System)" />
   <rom id="bs4thmix" name="beatstage 4th MIX (ver KA-A)" />
   <rom id="bs94" name="Buena Suerte '94" />
   <rom id="bscompmx" name="beatstage complete MIX (ver KA-B)" />
@@ -1682,6 +1716,7 @@
   <rom id="bsharkj" name="Battle Shark (Japan)" />
   <rom id="bsharkjjs" name="Battle Shark (Japan, Joystick)" />
   <rom id="bsharku" name="Battle Shark (US)" />
+  <rom id="bsharkuo" name="Battle Shark (US, older)" />
   <rom id="bsktball" name="Atari Basketball" />
   <rom id="bsmt2000" name="BSMT2000" />
   <rom id="bssoccer" name="Back Street Soccer (KRB-0031 PCB)" />
@@ -1748,6 +1783,7 @@
   <rom id="bubblembe" name="Bubble Memories: Black Edition (Hack)" />
   <rom id="bubblemj" name="Bubble Memories: The Story Of Bubble Bobble III (Ver 2.3J 1996/02/07)" />
   <rom id="bubblemu" name="Bubble Memories: The Story Of Bubble Bobble III (Ver 2.5A 1996/02/21)" />
+  <rom id="bubbleopen" name="Bubble Open (HB, Demo 1)" />
   <rom id="bubbles" name="Bubbles" />
   <rom id="bubblesp" name="Bubbles (prototype)" />
   <rom id="bubblesr" name="Bubbles (Solid Red label)" />
@@ -1797,6 +1833,7 @@
   <rom id="buckyaab" name="Bucky O'Hare (ver AAB)" />
   <rom id="buckyea" name="Bucky O'Hare (ver EA)" />
   <rom id="buckyjaa" name="Bucky O'Hare (ver JAA)" />
+  <rom id="buckytp" name="Bucky O'Hare (Hack, Portuguese v1.0)" />
   <rom id="buckyua" name="Bucky O'Hare (US version UA)" />
   <rom id="buckyuab" name="Bucky O'Hare (ver UAB)" />
   <rom id="buffered_spriteram16" name="Buffered 16-bit Sprite RAM" />
@@ -1825,6 +1862,7 @@
   <rom id="bullsdrt" vert="true" name="Bulls Eye Darts" />
   <rom id="bullsdrtg" vert="true" name="Bulls Eye Darts (Galaxian conversion)" />
   <rom id="bumba" name="Bumba (bootleg of Head On)" />
+  <rom id="bupacman" name="Busy Pac-Man (Hack)" />
   <rom id="buraiken" vert="true" name="Hissatsu Buraiken (Japan, rev. A)" />
   <rom id="buraikenb" vert="true" name="Hissatsu Buraiken (Japan, bootleg)" />
   <rom id="burgkids" name="Burger Kids (Japan)" />
@@ -1894,6 +1932,7 @@
   <rom id="cabala" name="Cabal (Korea?, Joystick)" />
   <rom id="cabalbl" name="Cabal (bootleg of Joystick version, set 1, alternate sound hardware)" />
   <rom id="cabalbl2" name="Cabal (bootleg of Joystick version, set 2)" />
+  <rom id="cabalexsv" name="Cabal (Ex Super Version 2009-03-09) (Hack)" />
   <rom id="cabalng" name="Cabal - Neo Geo Conversion (HB)" />
   <rom id="cabaluk" name="Cabal (UK, Trackball)" />
   <rom id="cabalukj" name="Cabal (UK, Joystick)" />
@@ -1911,6 +1950,8 @@
   <rom id="cadashj" name="Cadash (Japan, rev 2)" />
   <rom id="cadashj1" name="Cadash (Japan, rev 1)" />
   <rom id="cadashjo" name="Cadash (Japan)" />
+  <rom id="cadashk1" name="Cadash (Korean Translation, rev 1)" />
+  <rom id="cadashk1a" name="Cadash - Arranged (Korean Translation, rev 1)" />
   <rom id="cadashp" name="Cadash (World, prototype)" />
   <rom id="cadashs" name="Cadash (Spain, rev 1)" />
   <rom id="cadashso" name="Cadash (Spain)" />
@@ -1990,6 +2031,7 @@
   <rom id="captcommb" name="Captain Commando (bootleg)" />
   <rom id="captcommb2" name="Captain Commando (bootleg with 2xMSM5205)" />
   <rom id="captcommb3" name="Captain Commando (bootleg with YM2151 + 2xMSM5205)" />
+  <rom id="captcommc" name="Captain Commando (hack, Chinese Translation)" />
   <rom id="captcommj" name="Captain Commando (Japan 911202)" />
   <rom id="captcommjr1" name="Captain Commando (Japan 910928)" />
   <rom id="captcommk" name="Captain Commando (Korean Translation 911202)" />
@@ -2051,6 +2093,7 @@
   <rom id="cawingb2" name="Carrier Air Wing (bootleg with 2xYM2203 + 2xMSM5205, set 2)" />
   <rom id="cawingbl" name="Carrier Air Wing (bootleg with 2xYM2203 + 2xMSM5205, set 1)" />
   <rom id="cawingj" name="U.S. Navy (Japan 901012)" />
+  <rom id="cawingjr" name="U.S. Navy (Japan Resale Ver. 901130)" />
   <rom id="cawingr1" name="Carrier Air Wing (World 901009)" />
   <rom id="cawingu" name="Carrier Air Wing (USA 901130)" />
   <rom id="cawingur1" name="Carrier Air Wing (USA 901012)" />
@@ -2217,6 +2260,7 @@
   <rom id="chainrec" name="Chain Reaction (World, Version 2.2, 1995.09.25)" />
   <rom id="chaknpop" name="Chack'n Pop" />
   <rom id="chalgirl" name="Challenge Girl (Falcon bootleg)" />
+  <rom id="chalgolf" name="Challenge Golf (J 990326 V1.000)" />
   <rom id="challeng" vert="true" name="Challenger" />
   <rom id="cham24" name="Chameleon 24" />
   <rom id="chamburger" vert="true" name="Hamburger (DECO Cassette) (Japan)" />
@@ -2250,8 +2294,10 @@
   <rom id="cheap_squeak" name="Bally Cheap Squeak Board" />
   <rom id="checkmaj" vert="true" name="Check Man (Japan)" />
   <rom id="checkman" vert="true" name="Check Man" />
+  <rom id="checkmanf" name="Check Man (Hack, Flyer version)" />
   <rom id="checkmanj" vert="true" name="Check Man (Japan)" />
   <rom id="checkmat" name="Checkmate" />
+  <rom id="checkmata" name="Checkmate (set 2)" />
   <rom id="cheekyms" vert="true" name="Cheeky Mouse" />
   <rom id="cheekyms_audio" name="Cheeky Mouse Sound Board" />
   <rom id="cheesech" name="Cheese Chase" />
@@ -2296,6 +2342,7 @@
   <rom id="chopper" vert="true" name="Chopper I (US Ver 2)" />
   <rom id="choppera" vert="true" name="Chopper I (US Ver 1?)" />
   <rom id="chopperb" vert="true" name="Chopper I (US)" />
+  <rom id="choroqhr" name="Choro Q Hyper Racing 5 (J 981230 V1.000)" />
   <rom id="chplft" name="Choplifter" />
   <rom id="chplftb" name="Choplifter (alternate)" />
   <rom id="chplftbl" name="Choplifter (bootleg)" />
@@ -2481,6 +2528,7 @@
   <rom id="cobracomj" name="Cobra-Command (Japan)" />
   <rom id="cobracomja" name="Cobra-Command (Japan?, set 2)" />
   <rom id="cobracomjb" name="Cobra-Command (Japan, bootleg)" />
+  <rom id="cobracomjbl" name="Cobra-Command (Japan, bootleg)" />
   <rom id="cobram3" name="Cobra Command (M.A.C.H. 3 hardware, set 1)" />
   <rom id="cobram3a" name="Cobra Command (M.A.C.H. 3 hardware, set 2)" />
   <rom id="cocean1a" vert="true" name="Ocean to Ocean (Medal) (DECO Cassette MD) (No.10/Ver.1,Japan)" />
@@ -2557,6 +2605,7 @@
   <rom id="confmiss" name="Confidential Mission (GDS-0001)" />
   <rom id="congo" vert="true" name="Congo Bongo (Rev C, 2 board stack)" />
   <rom id="congoa" vert="true" name="Congo Bongo (Rev C, 3 board stack)" />
+  <rom id="conquer" name="Conqueror" />
   <rom id="conquest" vert="true" name="Conquest (prototype)" />
   <rom id="contcirc" name="Continental Circus (World)" />
   <rom id="contcircj" name="Continental Circus (Japan)" />
@@ -2744,6 +2793,8 @@
   <rom id="crshrace2" vert="true" name="Lethal Crash Race / Bakuretsu Crash Race (set 2)" />
   <rom id="crshrace2a" vert="true" name="Lethal Crash Race / Bakuretsu Crash Race (set 2, alternate sound ROM)" />
   <rom id="crswd2bl" name="Crossed Swords 2 (bootleg of CD version)" />
+  <rom id="crswd2blp" name="Crossed Swords 2 (bootleg of CD version, full CD audio v2)" />
+  <rom id="crswd2rcm" name="Crossed Swords 2 (Hack, Reconstructed Cartridge Music)" />
   <rom id="crsword" name="Crossed Swords (ALM-002 ~ ALH-002)" />
   <rom id="crswordk" name="Crossed Swords (Korean Translation)" />
   <rom id="crszone" name="Crisis Zone (World, CSZO4 Ver. B)" />
@@ -2877,7 +2928,11 @@
   <rom id="cupfinal" name="Taito Cup Finals (Ver 1.0O 1993/02/28)" />
   <rom id="cupsoc" name="Seibu Cup Soccer (set 1)" />
   <rom id="cupsoc2" name="Seibu Cup Soccer (set 2)" />
+  <rom id="cupsoca" name="Seibu Cup Soccer (set 2)" />
+  <rom id="cupsocb" name="Seibu Cup Soccer (set 3)" />
   <rom id="cupsocbl" name="Seibu Cup Soccer (bootleg)" />
+  <rom id="cupsocs" name="Seibu Cup Soccer :Selection: (set 1)" />
+  <rom id="cupsocs2" name="Seibu Cup Soccer :Selection: (set 2)" />
   <rom id="cupsocsb" name="Seibu Cup Soccer :Selection: (bootleg, set 1)" />
   <rom id="cupsocsb2" name="Seibu Cup Soccer :Selection: (bootleg, set 2)" />
   <rom id="cupsocsb3" name="Seibu Cup Soccer :Selection: (bootleg, set 3)" />
@@ -2895,6 +2950,8 @@
   <rom id="cworld2j" name="Adventure Quiz Capcom World 2 (Japan 920611)" />
   <rom id="cworld2ja" name="Adventure Quiz Capcom World 2 (Japan 920611, B-Board 90629B-3, no battery)" />
   <rom id="cworld2jb" name="Adventure Quiz Capcom World 2 (Japan 920611, B-Board 91634B-2)" />
+  <rom id="cworld2k" name="Adventure Quiz Capcom World 2 (Korean Translation 920611)" />
+  <rom id="cworldk" name="Capcom World (Korean Translation)" />
   <rom id="cxd1095" name="CXD1095 I/O Expander" />
   <rom id="cxd1180" name="Sony CXD1180" />
   <rom id="cxd1185" name="Sony CXD1185 SCSI 1 Protocol Controller" />
@@ -2936,8 +2993,12 @@
   <rom id="cyborgforce" name="Cyborg Force (HB)" />
   <rom id="cybots" name="Cyberbots: Fullmetal Madness (Europe 950424)" />
   <rom id="cybotsam" name="Cyberbots: Fullmetal Madness (Access Mod, Hack)" />
+  <rom id="cybotsex" name="Cyberbots EX (Hack, USA RC1)" />
+  <rom id="cybotsexj" name="Cyberbots EX (Hack, Japan RC1)" />
   <rom id="cybotsj" name="Cyberbots: Fullmetal Madness (Japan 950420)" />
   <rom id="cybotsjd" name="Cyberbots: Fullmetal Madness (Japan 950424) (decrypted bootleg)" />
+  <rom id="cybotsk" name="Cyberbots: Fullmetal Madness (Korean Translation 950420)" />
+  <rom id="cybotsre" name="Cyberbots: Fullmetal Madness (Hack, English Restoration RC1)" />
   <rom id="cybotsu" name="Cyberbots: Fullmetal Madness (USA 950424)" />
   <rom id="cybotsud" name="Cyberbots: Fullmetal Madness (USA 950424 Phoenix Edition) (bootleg)" />
   <rom id="cybrcomm" name="Cyber Commando (Japan, CY1)" />
@@ -2988,11 +3049,15 @@
   <rom id="dadandrn" name="Kyukyoku Sentai Dadandarn (ver JAA)" />
   <rom id="dai2kaku" name="Dai-Dai-Kakumei (Japan)" />
   <rom id="dai3wksi" vert="true" name="Dai 3 Wakusei (Japan)" />
+  <rom id="daichuka" name="Mahjong Dai Chuuka Ken (Japan, P830 006A-005)" />
+  <rom id="daichukaa" name="Mahjong Dai Chuuka Ken (Japan, P830-004A-004)" />
   <rom id="daifugo" vert="true" name="Daifugo (Japan)" />
   <rom id="daikaiju" vert="true" name="Daikaiju no Gyakushu (rev 1)" />
   <rom id="daimakai" name="Daimakaimura (Japan)" />
   <rom id="daimakaib" name="Daimakaimura (bootleg)" />
   <rom id="daimakaik" name="Dai Makai-Mura (Korean Translation)" />
+  <rom id="daimakaiknight" name="Daimakaimura - Knight Artoria Edition (Japan)" />
+  <rom id="daimakaimaiden" name="Daimakaimura - Maiden Artoria Edition (Japan)" />
   <rom id="daimakair" name="Daimakaimura (Japan Resale Ver.)" />
   <rom id="daimyojn" name="Mahjong Daimyojin (Japan, T017-PB-00)" />
   <rom id="daioh" vert="true" name="Daioh" />
@@ -3006,6 +3071,7 @@
   <rom id="dairesya" name="Dai Ressya Goutou (Japan, version K)" />
   <rom id="daisenpu" vert="true" name="Daisenpu (Japan)" />
   <rom id="daiskiss" name="Daisu-Kiss (ver JAA)" />
+  <rom id="daiskissk" name="Daisu-Kiss (ver JAA, Korean Translation)" />
   <rom id="daisyari" name="Daisyarin (Japan)" />
   <rom id="daitorid" name="Daitoride" />
   <rom id="daitorida" name="Daitoride (YMF278B version)" />
@@ -3056,7 +3122,9 @@
   <rom id="darkseal" name="Dark Seal (World revision 3)" />
   <rom id="darkseal1" name="Dark Seal (World revision 1)" />
   <rom id="darkseal2" name="Dark Seal 2 (Japan v2.1)" />
+  <rom id="darkseal2k" name="Dark Seal 2 (Korean Translation v2.1)" />
   <rom id="darksealj" name="Dark Seal (Japan revision 4)" />
+  <rom id="darksealk" name="Dark Seal (Korean Translation revision 4)" />
   <rom id="darksel2" name="Dark Seal 2 (Japan v2.1)" />
   <rom id="darktowr" name="Dark Tower" />
   <rom id="darkwar" vert="true" name="Dark Warrior" />
@@ -3190,6 +3258,7 @@
   <rom id="ddpdojblkbl" vert="true" name="DoDonPachi Dai-Ou-Jou Black Label (Japan, 2002.10.07 Black Ver., bootleg Knights of Valour Super Heroes conversion)" />
   <rom id="ddpdojp" vert="true" name="DoDonPachi Dai-Ou-Jou (Japan, 2002.04.05 Master Ver, location test)" />
   <rom id="ddpdojt" name="DoDonPachi Dai-Ou-Jou Tamashii (V201, China)" />
+  <rom id="ddpdojtd" name="DoDonPachi Dai-Ou-Jou Tamashii (V201, Decrypted)" />
   <rom id="ddpsdoj" vert="true" name="DoDonPachi SaiDaiOuJou (2012/ 4/20)" />
   <rom id="ddr2m" name="Dance Dance Revolution 2nd Mix (GN895 VER. JAA)" />
   <rom id="ddr2mc" name="Dance Dance Revolution 2nd Mix with beatmaniaIIDX CLUB VERSiON (GE896 VER. JAA)" />
@@ -3250,6 +3319,7 @@
   <rom id="ddsomjr2" name="Dungeons &amp; Dragons: Shadow over Mystara (Japan 960206)" />
   <rom id="ddsomk" name="Dungeons &amp; Dragons: Shadow Over Mystara (Korean Translation 960619)" />
   <rom id="ddsomkd" name="Dungeons &amp; Dragons: Shadow Over Mystara (Korean Translation 960619 Phoenix Edition) (bootleg)" />
+  <rom id="ddsomps3" name="Dungeons &amp; Dragons: Shadow over Mystara (PlayStation 3 Backport 960619)" />
   <rom id="ddsomr1" name="Dungeons &amp; Dragons: Shadow over Mystara (Europe 960223)" />
   <rom id="ddsomr2" name="Dungeons &amp; Dragons: Shadow over Mystara (Europe 960209)" />
   <rom id="ddsomr3" name="Dungeons &amp; Dragons: Shadow over Mystara (Europe 960208)" />
@@ -3269,6 +3339,7 @@
   <rom id="ddtodjr1" name="Dungeons &amp; Dragons: Tower of Doom (Japan 940125)" />
   <rom id="ddtodjr2" name="Dungeons &amp; Dragons: Tower of Doom (Japan 940113)" />
   <rom id="ddtodk" name="Dungeons &amp; Dragons: Tower of Doom (Korean Translation 940412)" />
+  <rom id="ddtodps3" name="Dungeons &amp; Dragons: Tower of Doom (PlayStation 3 Backport 940412)" />
   <rom id="ddtodr1" name="Dungeons &amp; Dragons: Tower of Doom (Europe 940113)" />
   <rom id="ddtodu" name="Dungeons &amp; Dragons: Tower of Doom (USA 940125)" />
   <rom id="ddtodur1" name="Dungeons &amp; Dragons: Tower of Doom (USA 940113)" />
@@ -3284,6 +3355,7 @@
   <rom id="deadconj" name="Dead Connection (Japan)" />
   <rom id="deadconx" name="Dead Connection (World)" />
   <rom id="deadconxj" name="Dead Connection (Japan)" />
+  <rom id="deadconxk" name="Dead Connection (Korean Translation)" />
   <rom id="deadeye" name="Dead Eye" />
   <rom id="dealer" vert="true" name="The Dealer" />
   <rom id="deathbrd" name="Death Brade (Japan ver JM-3)" />
@@ -3401,6 +3473,7 @@
   <rom id="devstorsx" vert="true" name="Devastators (ver. X)" />
   <rom id="devzone" vert="true" name="Devil Zone" />
   <rom id="devzone2" vert="true" name="Devil Zone (easier)" />
+  <rom id="dfeverg" name="Dancing Fever Gold (J 000821 V2.001)" />
   <rom id="dfeveron" vert="true" name="Dangun Feveron (Japan, 98/09/17 VER.)" />
   <rom id="dfjail" name="The Destroyer From Jail (Korea)" />
   <rom id="dfkbl" vert="true" name="DoDonPachi Dai-Fukkatsu Black Label (2010/1/18 BLACK LABEL)" />
@@ -3439,6 +3512,7 @@
   <rom id="dimahoud" vert="true" name="Dimahoo (USA 000121 Phoenix Edition) (bootleg)" />
   <rom id="dindice" name="Dice game" />
   <rom id="dingo" vert="true" name="Dingo" />
+  <rom id="dingoe" name="Dingo (encrypted)" />
   <rom id="dino" name="Cadillacs and Dinosaurs (World 930201)" />
   <rom id="dino1v3" name="Cadillacs and Dinosaurs (1v3, Hack)" />
   <rom id="dino3j" name="Cadillacs: Kyouryuu Shin Seiki (Three Prohibitions, Hack)" />
@@ -3495,6 +3569,7 @@
   <rom id="dio98644" name="HP98644A Asynchronous Serial Interface" />
   <rom id="dirtdash" name="Dirt Dash (World, DT2 Ver.B)" />
   <rom id="dirtdasha" name="Dirt Dash (World, DT2 Ver.A)" />
+  <rom id="dirtdashb" name="Dirt Dash (World, DT2 Ver.B)" />
   <rom id="dirtdashj" name="Dirt Dash (Japan, DT1 Ver.A)" />
   <rom id="dirtfoxj" vert="true" name="Dirt Fox (Japan)" />
   <rom id="dirtypig" name="Dirty Pigskin Football" />
@@ -3512,6 +3587,7 @@
   <rom id="djboyua" name="DJ Boy (US, set 2)" />
   <rom id="djgirl" vert="true" name="DJ Girl (Promat license)" />
   <rom id="dkaccel" vert="true" name="Donkey Kong Accelerate" />
+  <rom id="dkbowser" name="Donkey Kong (Bowser's Takeover v1.00)" />
   <rom id="dkcbarrel" vert="true" name="Donkey Kong Crazy Barrels Edition" />
   <rom id="dkchrmx" vert="true" name="Donkey Kong Christmas Remix (Hack)" />
   <rom id="dkchrte" name="Donkey Kong Christmas Tournament Edition (Hack)" />
@@ -3519,6 +3595,7 @@
   <rom id="dkfreerun" vert="true" name="Donkey Kong Freerun Edition" />
   <rom id="dkgenm72" name="Daiku no Gensan (Japan, M72)" />
   <rom id="dkgensan" name="Daiku no Gensan (Japan, M84 hardware)" />
+  <rom id="dkgensana" name="Daiku no Gensan (Japan, M84 hardware, set 2)" />
   <rom id="dkgensanm72" name="Daiku no Gensan (Japan, M72 hardware)" />
   <rom id="dkgensanm82" name="Daiku no Gensan (Japan, M82 hardware)" />
   <rom id="dkhrthnt" vert="true" name="Donkey Kong Hearthunt" />
@@ -3650,6 +3727,7 @@
   <rom id="dogyuunto" vert="true" name="Dogyuun (8/25/1992 location test)" />
   <rom id="dokaben" name="Dokaben (Japan)" />
   <rom id="dokaben2" name="Dokaben 2 (Japan)" />
+  <rom id="dokabenk" name="Dokaben (Korean Translation)" />
   <rom id="dokidoki" name="Doki Doki Penguin Land" />
   <rom id="dokyusei" name="Mahjong Doukyuusei" />
   <rom id="dokyusp" name="Mahjong Doukyuusei Special" />
@@ -3679,6 +3757,7 @@
   <rom id="donpachikr" vert="true" name="DonPachi (Korea, ver. 1.12, 95/05/2x)" />
   <rom id="donpachj" vert="true" name="DonPachi (Japan)" />
   <rom id="donpachk" vert="true" name="DonPachi (Korea)" />
+  <rom id="doomgeo" name="DoomGeo (HB, 8643a06)" />
   <rom id="dooyong_ram_tilemap" name="Dooyong RAM Tilemap" />
   <rom id="dooyong_rom_tilemap" name="Dooyong ROM Tilemap" />
   <rom id="dorachan" vert="true" name="Dora-chan (Japan)" />
@@ -3701,9 +3780,11 @@
   <rom id="dotronep" name="Discs of Tron (Environmental, prototype, 8/9/83)" />
   <rom id="doubldsp" name="Double Dragon (Special 2017, Hack)" />
   <rom id="doubled1" name="Double Dragon One (Demo)" />
+  <rom id="doubled1ed" name="Double Dragon One (HB, Early Demo)" />
   <rom id="doubledp" name="Double Dragon (Plus, Hack)" />
   <rom id="doubledr" name="Double Dragon (Neo-Geo)" />
   <rom id="doubledrbh" name="Double Dragon (Boss hack)" />
+  <rom id="doubledrk" name="Double Dragon (Korean Translation)" />
   <rom id="doubledt" name="Double Dragon (Optimized, Hack)" />
   <rom id="douni" vert="true" name="Mr. Do! vs. Unicorns (Japan)" />
   <rom id="dowild" name="Mr. Do's Wild Ride" />
@@ -3846,6 +3927,11 @@
   <rom id="dstagea" name="Dancing Stage (GN845 VER. EAA)" />
   <rom id="dstlk" name="Darkstalkers: The Night Warriors (Europe 940705)" />
   <rom id="dstlka" name="Darkstalkers: The Night Warriors (Asia 940705)" />
+  <rom id="dstlkb" name="Darkstalkers: The Night Warriors (Brazil 940818)" />
+  <rom id="dstlkcex" name="Darkstalkers Chronicle EX (Hack, USA RC1)" />
+  <rom id="dstlkcexj" name="Vampire Chronicle EX (Hack, Japan RC1)" />
+  <rom id="dstlkex" name="Darkstalkers: The Night Warriors EX (Hack, USA RC1)" />
+  <rom id="dstlkexj" name="Vampire: The Night Warriors EX (Hack, Japan RC1)" />
   <rom id="dstlkh" name="Darkstalkers: The Night Warriors (Hispanic 940818)" />
   <rom id="dstlku" name="Darkstalkers: The Night Warriors (USA 940818)" />
   <rom id="dstlku1d" name="Darkstalkers: The Night Warriors (USA 940705 Phoenix Edition) (bootleg)" />
@@ -3918,6 +4004,7 @@
   <rom id="dynwara" name="Dynasty Wars (USA, B-Board 88622B-3)" />
   <rom id="dynwarj" name="Tenchi wo Kurau (Japan)" />
   <rom id="dynwarjr" name="Tenchi wo Kurau (Japan Resale Ver.)" />
+  <rom id="dynwark" name="Tenchi wo Kurau (Korean Translation)" />
   <rom id="dzigzag" vert="true" name="Zig Zag (Dig Dug hardware)" />
   <rom id="e05a03" name="Epson E05A03 Gate Array" />
   <rom id="e05a30" name="Epson E05A30 Gate Array" />
@@ -3959,6 +4046,7 @@
   <rom id="edevices_vid" name="Electronic Devices Video (Mighty Warriors)" />
   <rom id="edf" name="E.D.F.: Earth Defense Force (set 1)" />
   <rom id="edfa" name="E.D.F.: Earth Defense Force (set 2)" />
+  <rom id="edfb" name="E.D.F.: Earth Defense Force (set 3)" />
   <rom id="edfbl" name="E.D.F.: Earth Defense Force (bootleg)" />
   <rom id="edfp" name="E.D.F.: Earth Defense Force (Japan, prototype)" />
   <rom id="edfu" name="E.D.F.: Earth Defense Force (North America)" />
@@ -4020,6 +4108,7 @@
   <rom id="elvact2u" name="Elevator Action II (Ver 2.2A 1995/02/20)" />
   <rom id="elvactr" name="Elevator Action Returns (Ver 2.2O 1995/02/20)" />
   <rom id="elvactrj" name="Elevator Action Returns (Ver 2.2J 1995/02/20)" />
+  <rom id="elvactrk" name="Elevator Action Returns (Korean Translation Ver 2.2K 1995/02/20)" />
   <rom id="embargo" name="Embargo" />
   <rom id="emeralda" name="Emeraldia (World)" />
   <rom id="emeraldah" name="Emeraldia (Bankbank New Rotate Hack)" />
@@ -4105,6 +4194,7 @@
   <rom id="eswatj1" name="Cyber Police ESWAT (set 1, Japan) (FD1094 317-0131)" />
   <rom id="eswatj1d" name="Cyber Police ESWAT (set 1, Japan) (bootleg of FD1094 317-0131 set)" />
   <rom id="eswatjd" name="Cyber Police ESWAT (set 2, Japan) (bootleg of FD1094 317-0128 set)" />
+  <rom id="eswatng" name="Cyber Police ESWAT - Neo Geo Conversion (HB)" />
   <rom id="eswatu" name="Cyber Police ESWAT (set 3, US) (FD1094 317-0129)" />
   <rom id="eswatud" name="Cyber Police ESWAT (set 3, US) (bootleg of FD1094 317-0129 set)" />
   <rom id="et4000" name="SVGA Tseng ET4000AX Graphics Card" />
@@ -4119,6 +4209,7 @@
   <rom id="ev346" name="Everex EV-346 disk controller" />
   <rom id="evilngt" name="Evil Night (ver UBA)" />
   <rom id="evilston" vert="true" name="Evil Stone" />
+  <rom id="evolution" name="Evolution (US)" />
   <rom id="evosocc" name="Evolution Soccer" />
   <rom id="ex1280" name="Vectrix EX1280" />
   <rom id="ex800" name="Epson EX-800" />
@@ -4142,6 +4233,7 @@
   <rom id="exctsccrjo" vert="true" name="Exciting Soccer (Japan, older)" />
   <rom id="exctsccru" vert="true" name="Exciting Soccer (US)" />
   <rom id="exedexes" vert="true" name="Exed Exes" />
+  <rom id="exedexesrt" name="Exed Exes (Recreation of location test version, Hack, 2026-09-21)" />
   <rom id="exerion" vert="true" name="Exerion" />
   <rom id="exerionb" vert="true" name="Exerion (bootleg, set 1)" />
   <rom id="exerionb2" vert="true" name="Exerion (bootleg, set 2)" />
@@ -4159,6 +4251,7 @@
   <rom id="explorer" vert="true" name="Explorer (bootleg of Scramble, set 1)" />
   <rom id="explorer2" name="Explorer (bootleg of Scramble, set 2)" />
   <rom id="exprraid" name="Express Raider (World, Rev 4)" />
+  <rom id="exprraidbl" name="Express Raider (bootleg)" />
   <rom id="exprraidi" name="Express Raider (Italy)" />
   <rom id="exprraidu" name="Express Raider (US, rev 5)" />
   <rom id="exsprt48" name="Excite Sports Wireless Interactive TV Game - 48-in-1 (NTSC)" />
@@ -4182,6 +4275,7 @@
   <rom id="f15se21" name="F-15 Strike Eagle (rev. 2.1 02/04/91)" />
   <rom id="f15se22" name="F-15 Strike Eagle (rev. 2.2 02/25/91, 29K ver. 2.2a)" />
   <rom id="f1dream" name="F-1 Dream" />
+  <rom id="f1dreama" name="F-1 Dream (set 2)" />
   <rom id="f1dreamb" name="F-1 Dream (bootleg, set 1)" />
   <rom id="f1dreamba" name="F-1 Dream (bootleg, set 2)" />
   <rom id="f1en" name="F1 Exhaust Note (World, Rev A)" />
@@ -4259,6 +4353,7 @@
   <rom id="fantzonepr" name="Fantasy Zone (prototype)" />
   <rom id="fantzoneta" name="Fantasy Zone (Time Attack, bootleg)" />
   <rom id="fantzono" name="Fantasy Zone (Old Ver.)" />
+  <rom id="fanzonem" name="Fantasy Zone (medal game, REV.A) (J 990202 V1.000)" />
   <rom id="farmer" name="Farmers Rebellion" />
   <rom id="farwest" name="Far West" />
   <rom id="fashion" name="Fashion (Version 2.14)" />
@@ -4387,6 +4482,9 @@
   <rom id="ffantasyb" name="Fighting Fantasy (Japan revision ?)" />
   <rom id="ffantasybl" name="Fighting Fantasy (bootleg with 68705)" />
   <rom id="ffantasyj" name="Fighting Fantasy (Japan, revision 2)" />
+  <rom id="ffex2j" name="Final Fight EX (Hack, CPS2 hardware, Japan RC4)" />
+  <rom id="ffex2r" name="Final Fight EX (Hack, CPS2 hardware, English Restoration RC4)" />
+  <rom id="ffex2u" name="Final Fight EX (Hack, CPS2 hardware, USA RC4)" />
   <rom id="ffigh1v2" name="Final Fight (1v2, Hack)" />
   <rom id="ffight" name="Final Fight (World, set 1)" />
   <rom id="ffight2b" name="Final Fight 2 (SNES bootleg)" />
@@ -4410,6 +4508,7 @@
   <rom id="ffightj3" name="Final Fight (Japan 900405)" />
   <rom id="ffightj4" name="Final Fight (Japan 900613)" />
   <rom id="ffightjh" name="Street Smart / Final Fight (Japan, hack)" />
+  <rom id="ffightjs01" name="Final Fight EX (Japan, Backport RC4)" />
   <rom id="ffightk" name="Final Fight (Korean Translation 900613)" />
   <rom id="ffightk4" name="Final Fight (Korean Translation 900613)" />
   <rom id="ffightu" name="Final Fight (USA, set 1)" />
@@ -4418,6 +4517,7 @@
   <rom id="ffightua" name="Final Fight (USA 900112)" />
   <rom id="ffightub" name="Final Fight (USA 900424)" />
   <rom id="ffightuc" name="Final Fight (USA 900613)" />
+  <rom id="ffightus01" name="Final Fight EX (USA, Backport RC4)" />
   <rom id="ffreveng" name="Final Fight Revenge / Final Revenge (JUET 990930 V1.100)" />
   <rom id="ffrevng10" name="Final Fight Revenge / Final Revenge (JUET 990714 V1.000)" />
   <rom id="ffurspbs" name="Fatal Fury Special / Garou Densetsu Special (Optional Hidden Character Third Edition, Hack)" />
@@ -4434,6 +4534,7 @@
   <rom id="fghthistj" name="Fighter's History (Japan ver 41-07, DE-0395-1 PCB)" />
   <rom id="fghthistja" name="Fighter's History (Japan ver 41-05, DE-0380-2 PCB)" />
   <rom id="fghthistjb" name="Fighter's History (Japan ver 41-04, DE-0380-1 PCB)" />
+  <rom id="fghthistk" name="Fighter's History (Korean Translation 41-07, DE-0395-1 PCB)" />
   <rom id="fghthistu" name="Fighter's History (US ver 42-09, DE-0396-0 PCB)" />
   <rom id="fghthistua" name="Fighter's History (US ver 42-06, DE-0395-1 PCB)" />
   <rom id="fghthistub" name="Fighter's History (US ver 42-05, DE-0395-1 PCB)" />
@@ -4461,6 +4562,7 @@
   <rom id="filter_volume" name="Volume Filter" />
   <rom id="finalap2" name="Final Lap 2" />
   <rom id="finalap2j" name="Final Lap 2 (Japan)" />
+  <rom id="finalap2jb" name="Final Lap 2 (Japan, Rev B)" />
   <rom id="finalap3" name="Final Lap 3 (World, Rev C)" />
   <rom id="finalap3a" name="Final Lap 3 (World, set 2)" />
   <rom id="finalap3bl" name="Final Lap 3 (bootleg)" />
@@ -4545,6 +4647,7 @@
   <rom id="fixeighttwt" vert="true" name="FixEight (Taiwan, Taito license)" />
   <rom id="fixeightu" vert="true" name="FixEight (USA)" />
   <rom id="fixeightut" vert="true" name="FixEight (USA, Taito license)" />
+  <rom id="fixfelix" name="Fix-It Felix Jr. (homebrew, 1942 hardware)" />
   <rom id="fixfreq" name="Fixed-Frequency Monochrome Monitor" />
   <rom id="fjbuster" name="Fujiyama Buster (Japan)" />
   <rom id="fl7_2000" name="Flaming 7 (Custom Hardware, Main, 2000 Bonus)" />
@@ -4623,6 +4726,7 @@
   <rom id="fmaniac2p" name="Fishing Maniac 2+" />
   <rom id="fmaniac3" name="Fishing Maniac 3" />
   <rom id="fncywld" name="Fancy World - Earth of Crisis" />
+  <rom id="fncywlda" name="Fancy World - Earth of Crisis (set 2)" />
   <rom id="fnkyfish" vert="true" name="Funky Fish" />
   <rom id="fnshark" vert="true" name="Flyin' Shark (bootleg of Hishou Zame)" />
   <rom id="fntspcian" name="Fantastic Spacians (hack of 'Super Galaxians')" />
@@ -4630,6 +4734,7 @@
   <rom id="foodf1" name="Food Fight (rev 1)" />
   <rom id="foodf2" name="Food Fight (rev 2)" />
   <rom id="foodfc" name="Food Fight (cocktail)" />
+  <rom id="foodfight" name="Food Fight - Neo Geo Conversion (HB)" />
   <rom id="foolrace" name="Fool Race" />
   <rom id="footbpow" name="Football Power (version 4.6)" />
   <rom id="footbpow11" name="Football Power (version 1.1)" />
@@ -4671,6 +4776,7 @@
   <rom id="fredmemuk" name="Fred Flintstone's Memory Match (UK, 3/17/95)" />
   <rom id="fredmemus" name="Fred Flintstone's Memory Match (US, High Score version, 3/10/95)" />
   <rom id="fredmesp" name="Fred Flintstone's Memory Match (Spanish, 3/17/95)" />
+  <rom id="freedoom" name="Freedoom (HB, v0.13.0 8643a06)" />
   <rom id="freekckb" vert="true" name="Free Kick (bootleg)" />
   <rom id="freekick" vert="true" name="Free Kick (NS6201-A 1987.10)" />
   <rom id="freekicka" vert="true" name="Free Kick (NS6201-A 1987.9)" />
@@ -4700,6 +4806,7 @@
   <rom id="froggers1" vert="true" name="Frogger (Sega, set 1)" />
   <rom id="froggers2" vert="true" name="Frogger (Sega, set 2)" />
   <rom id="froggers3" vert="true" name="Frogger (Sega, set 3)" />
+  <rom id="froggers4" name="Frogger (Sega, set 4)" />
   <rom id="froggert" vert="true" name="Frogger (Turtles hardware)" />
   <rom id="froggerv" vert="true" name="Frogger (Videotron bootleg)" />
   <rom id="froggervd" vert="true" name="Frogger (Hermatic, bootleg on Scramble hardware from Video Dens)" />
@@ -4710,6 +4817,7 @@
   <rom id="frogseg1" vert="true" name="Frogger (Sega set 1)" />
   <rom id="frogseg2" vert="true" name="Frogger (Sega set 2)" />
   <rom id="froman2b" name="Idol Mahjong Final Romance 2 (Neo-Geo, bootleg of CD version)" />
+  <rom id="froman2bp" name="Idol Mahjong Final Romance 2 (Neo-Geo, bootleg of CD version, full CD audio)" />
   <rom id="fromanc2" name="Taisen Idol-Mahjong Final Romance 2 (Japan, newer)" />
   <rom id="fromanc2o" name="Taisen Idol-Mahjong Final Romance 2 (Japan, older)" />
   <rom id="fromanc4" name="Taisen Mahjong Final Romance 4 (Japan)" />
@@ -4795,6 +4903,7 @@
   <rom id="fuukitmap" name="Fuuki Tilemap hardware" />
   <rom id="fuusenpn" name="Fuusen Pentai" />
   <rom id="fvipers" name="Fighting Vipers (Revision D)" />
+  <rom id="fvipersa" name="Fighting Vipers (Revision A)" />
   <rom id="fvipersb" name="Fighting Vipers (Revision B)" />
   <rom id="fx" vert="true" name="F-X (bootleg of S.R.D. Mission)" />
   <rom id="g13jnr" name="Golgo 13: Juusei no Requiem (Japan, GLT1 VER.A)" />
@@ -4818,6 +4927,7 @@
   <rom id="gaialast" name="Gaia - The Last Choice of Earth" />
   <rom id="gaiapols" vert="true" name="Gaiapolis (ver EAF)" />
   <rom id="gaiapolsj" vert="true" name="Gaiapolis (ver JAF)" />
+  <rom id="gaiapolsk" name="Gaiapolis (Korean Translation)" />
   <rom id="gaiapolsu" vert="true" name="Gaiapolis (ver UAF)" />
   <rom id="gaiden" name="Ninja Gaiden (US)" />
   <rom id="gakupara" name="Quiz Gakuen Paradise (Japan, ver. 1.04)" />
@@ -4846,6 +4956,7 @@
   <rom id="galagap" name="Galaga (Patched)" />
   <rom id="galagawm" name="Galaga Wave Mixer (Hack)" />
   <rom id="galaktron" vert="true" name="Galaktron (Petaco S.A.)" />
+  <rom id="galaktrons3" name="Galaktron (Sede 3)" />
   <rom id="galap1" vert="true" name="Space Invaders Galactica (hack of 'Galaxian (Namco set 2)')" />
   <rom id="galap2" vert="true" name="GX Part 2 (hack of Galaxian)" />
   <rom id="galap4" vert="true" name="Galaxian Part 4 (hack)" />
@@ -4872,6 +4983,8 @@
   <rom id="galaxianiii" vert="true" name="Galaxian III (bootleg of Galaxian)" />
   <rom id="galaxianm" vert="true" name="Galaxian (Midway set 1)" />
   <rom id="galaxianmo" vert="true" name="Galaxian (Midway set 2)" />
+  <rom id="galaxianng" name="Galaxian - Neo Geo Conversion (HB, Beta2)" />
+  <rom id="galaxianoly" name="Galaxian (Olympia bootleg)" />
   <rom id="galaxianrp" vert="true" name="Galaxian (Rene Pierre bootleg)" />
   <rom id="galaxiant" vert="true" name="Galaxian (Taito)" />
   <rom id="galaxrcgg" vert="true" name="Galaxian Growing Galaxip / Galaxian Nave Creciente (Recreativos Covadonga Spanish bootleg)" />
@@ -4925,6 +5038,7 @@
   <rom id="galpani3j" vert="true" name="Gals Panic 3 (Japan)" />
   <rom id="galpani3k" vert="true" name="Gals Panic 3 (Korea)" />
   <rom id="galpani4" name="Gals Panic 4 (Europe)" />
+  <rom id="galpani4a" name="Gals Panic 4 (Asia)" />
   <rom id="galpani4j" name="Gals Panic 4 (Japan)" />
   <rom id="galpani4k" name="Gals Panic 4 (Korea)" />
   <rom id="galpanib" vert="true" name="Gals Panic (set 2)" />
@@ -4976,6 +5090,7 @@
   <rom id="gangwarsu" name="Gang Wars (US)" />
   <rom id="ganjaja" name="Ganbare Jajamaru Saisho wa Goo / Ganbare Jajamaru Hop Step &amp; Jump" />
   <rom id="ganryu" name="Ganryu / Musashi Ganryuki" />
+  <rom id="ganryuk" name="Ganryu / Musashi Ganryuki (Korean Translation)" />
   <rom id="gaplus" vert="true" name="Gaplus (GP2 rev. B)" />
   <rom id="gaplusa" vert="true" name="Gaplus (GP2)" />
   <rom id="gaplusd" vert="true" name="Gaplus (GP2 rev D, alternate hardware)" />
@@ -5111,6 +5226,7 @@
   <rom id="gensitou" name="Genshitou 1930's (Japan)" />
   <rom id="geostorm" name="Geo Storm (Japan, 014 custom sound CPU)" />
   <rom id="geostorma" name="Geo Storm (Japan, 026 custom sound CPU)" />
+  <rom id="geostormk" name="Geo Storm (Korean Translation)" />
   <rom id="gepoker" name="Poker (Version 50.02 ICB, set 1)" />
   <rom id="gepoker1" name="Poker (Version 50.02 ICB, set 2)" />
   <rom id="gepoker2" name="Poker (Version 50.02 ICB, set 3)" />
@@ -5151,11 +5267,16 @@
   <rom id="ghostb" name="The Real Ghostbusters (US 2 Players, revision 2)" />
   <rom id="ghostb2a" name="The Real Ghostbusters (US 2 Players)" />
   <rom id="ghostb3" name="The Real Ghostbusters (US 3 Players, revision 3B?)" />
+  <rom id="ghostb3a" name="The Real Ghostbusters (US 3 Players, revision 2)" />
   <rom id="ghostbi" name="Ghost Busters (FMV Demo)" />
   <rom id="ghostlop" name="Ghostlop (prototype)" />
   <rom id="ghostmun" vert="true" name="Ghost Muncher" />
   <rom id="ghouls" name="Ghouls'n Ghosts (World)" />
+  <rom id="ghoulsknight" name="Ghouls'n Ghosts - Knight Artoria Edition (World)" />
+  <rom id="ghoulsmaiden" name="Ghouls'n Ghosts - Maiden Artoria Edition (World)" />
   <rom id="ghoulsu" name="Ghouls'n Ghosts (USA)" />
+  <rom id="ghoulsuknight" name="Ghouls'n Ghosts - Knight Artoria Edition (USA)" />
+  <rom id="ghoulsumaiden" name="Ghouls'n Ghosts - Maiden Artoria Edition (USA)" />
   <rom id="ghox" vert="true" name="Ghox (spinner)" />
   <rom id="ghoxj" vert="true" name="Ghox (joystick)" />
   <rom id="ghoxjo" vert="true" name="Ghox (joystick, older)" />
@@ -5177,8 +5298,10 @@
   <rom id="gigawingjd" name="Giga Wing (Japan 990223 Phoenix Edition) (bootleg)" />
   <rom id="gijoe" name="G.I. Joe (World, EAB, set 1)" />
   <rom id="gijoea" name="G.I. Joe (Asia, AA)" />
+  <rom id="gijoeaa" name="G.I. Joe (Asia, AA)" />
   <rom id="gijoeea" name="G.I. Joe (World, EB8, prototype?)" />
   <rom id="gijoej" name="G.I. Joe (Japan, JAA)" />
+  <rom id="gijoek" name="G.I. Joe (Korean Translation)" />
   <rom id="gijoeu" name="G.I. Joe (US, UAB)" />
   <rom id="gijoeua" name="G.I. Joe (US, UAA)" />
   <rom id="gimeabrk" name="Gimme A Break (7/7/85)" />
@@ -5191,12 +5314,14 @@
   <rom id="gjspace" name="GekiToride-Jong Space (10011 Ver.A)" />
   <rom id="gladiatr" name="Gladiator (US)" />
   <rom id="gladmort" name="GladMort (HB)" />
+  <rom id="gladmortcm" name="GladMort (Caravan Mode) (HB)" />
   <rom id="glass" name="Glass (ver 1.1, Break Edition, checksum 49D5E66B, Version 1994, set 1)" />
   <rom id="glass10" name="Glass (ver 1.0, Break Edition, checksum C5513F3C)" />
   <rom id="glass10a" name="Glass (ver 1.0, Break Edition, checksum D3864FDB)" />
   <rom id="glass10b" name="Glass (ver 1.0, Break Edition, checksum EBCB0BFE, 22 Nov 1993)" />
   <rom id="glass10c" name="Glass (ver 1.0, Break Edition, checksum 6241CD67, 16 Nov 1993)" />
   <rom id="glass10d" name="Glass (ver 1.0, Break Edition, checksum 2B43D337, 10 Nov 1993)" />
+  <rom id="glass10e" name="Glass (ver 1.0, Break Edition, checksum 13BE832C)" />
   <rom id="glassa" name="Glass (ver 1.1, Break Edition, checksum 49D5E66B, Version 1994, set 2)" />
   <rom id="glassat" name="Glass (ver 1.1, Break Edition, checksum D7AF5496, Version 1994, US)" />
   <rom id="glasskr" name="Glass (ver 1.1, Break Edition, checksum D419AB69, Version 1994, unprotected, Korea)" />
@@ -5232,11 +5357,16 @@
   <rom id="gnbarich" vert="true" name="Gunbarich" />
   <rom id="gng" name="Ghosts'n Goblins (World? set 1)" />
   <rom id="gnga" name="Ghosts'n Goblins (World? set 2)" />
+  <rom id="gngb" name="Ghosts'n Goblins (World? set 3)" />
   <rom id="gngbl" name="Ghosts'n Goblins (bootleg with Cross)" />
   <rom id="gngbla" name="Ghosts'n Goblins (bootleg)" />
   <rom id="gngblb" name="Ghosts'n Goblins (bootleg, harder)" />
   <rom id="gngblita" name="Ghosts'n Goblins (Italian bootleg, harder)" />
   <rom id="gngc" name="Ghosts'n Goblins (World? set 3)" />
+  <rom id="gngenh" name="Ghosts'n Goblins (Enhanced)" />
+  <rom id="gngknight" name="Ghosts'n Goblins - Knight Artoria Edition" />
+  <rom id="gngmaiden" name="Ghosts'n Goblins - Maiden Artoria Edition" />
+  <rom id="gngprincess" name="Ghosts'n Goblins - Princess Prin Prin Edition (World? 1)" />
   <rom id="gngprot" name="Ghosts'n Goblins (prototype)" />
   <rom id="gngt" name="Ghosts'n Goblins (US)" />
   <rom id="go2000" name="Go 2000" />
@@ -5375,11 +5505,13 @@
   <rom id="grdiansa" name="Guardians / Denjin Makai II (P0-113A PCB)" />
   <rom id="grdiansbl" name="Guardians / Denjin Makai II (bootleg)" />
   <rom id="grdiansds" name="Guardians / Denjin Makai II (Pro, Hack)" />
+  <rom id="grdiansk" name="Guardians / Denjin Makai II (Korean Translation)" />
   <rom id="grdianske" name="Guardians / Denjin Makai II (Reverie, Hack)" />
   <rom id="grdiansl" name="Guardians / Denjin Makai II (LBS, Hack)" />
   <rom id="grdiansls" name="Guardians / Denjin Makai II (LBS Super, Hack)" />
   <rom id="grdiansp" name="Guardians / Denjin Makai II (Plus, Hack)" />
   <rom id="grdianssy" name="Guardians / Denjin Makai II (Evil, Hack)" />
+  <rom id="grdianszs" name="Guardians / Denjin Makai II (Coolest, Hack)" />
   <rom id="grdius2a" name="Gradius II - GOFER no Yabou (Japan Old Ver.)" />
   <rom id="grdius2b" name="Gradius II - GOFER no Yabou (Japan Older Ver.)" />
   <rom id="grdius3a" name="Gradius III (Asia)" />
@@ -5429,6 +5561,7 @@
   <rom id="gseekeru" vert="true" name="Grid Seeker: Project Storm Hammer (Ver 1.3A)" />
   <rom id="gslgr94j" name="Great Sluggers '94 (Japan)" />
   <rom id="gslgr94u" name="Great Sluggers '94" />
+  <rom id="gslgr94ua" name="Great Sluggers '94 (prototype?)" />
   <rom id="gslugrsj" name="Great Sluggers (Japan)" />
   <rom id="gstream" vert="true" name="G-Stream G2020" />
   <rom id="gstrik2" name="Grand Striker 2 (Europe and Oceania)" />
@@ -5453,6 +5586,7 @@
   <rom id="gt3dl192" name="Golden Tee 3D Golf (v1.92L)" />
   <rom id="gt3ds192" name="Golden Tee 3D Golf (v1.92S)" />
   <rom id="gt3dt211" name="Golden Tee 3D Golf Tournament (v2.11)" />
+  <rom id="gt3dt230" name="Golden Tee 3D Golf Tournament (v2.30)" />
   <rom id="gt3dt231" name="Golden Tee 3D Golf Tournament (v2.31)" />
   <rom id="gt3dv14" name="Golden Tee 3D Golf (v1.4)" />
   <rom id="gt3dv15" name="Golden Tee 3D Golf (v1.5)" />
@@ -5589,6 +5723,9 @@
   <rom id="gunbird" vert="true" name="Gunbird (World)" />
   <rom id="gunbird2" vert="true" name="Gunbird 2 (set 1)" />
   <rom id="gunbird2a" vert="true" name="Gunbird 2 (set 2)" />
+  <rom id="gunbird2k" name="Gunbird 2 (Korean Translation)" />
+  <rom id="gunbird2m" name="Gunbird 2 Makai (Morrigan Backport)" />
+  <rom id="gunbird2mk" name="Gunbird 2 Makai (Morrigan Backport, Korean Translation)" />
   <rom id="gunbirdj" vert="true" name="Gunbird (Japan)" />
   <rom id="gunbirdk" vert="true" name="Gunbird (Korea)" />
   <rom id="gunbirdka" name="Gunbird (Korean Translation)" />
@@ -5744,6 +5881,7 @@
   <rom id="halleyscj" vert="true" name="Halley's Comet (Japan, rev 1)" />
   <rom id="halleyscja" vert="true" name="Halley's Comet (Japan)" />
   <rom id="halleyscjp" vert="true" name="Halley's Comet (Japan, prototype)" />
+  <rom id="halozero" name="Halo Zero (HB, Demo)" />
   <rom id="hamaway" vert="true" name="Hammer Away (Japan, prototype)" />
   <rom id="hamboy" name="Hammer Boy" />
   <rom id="hamhouse" name="Hamburger House" />
@@ -5769,6 +5907,7 @@
   <rom id="hangon1" name="Hang-On" />
   <rom id="hangon2" name="Hang-On (Rev A, ride-on)" />
   <rom id="hangonjr" name="Hang-On Jr. (Rev. B)" />
+  <rom id="hangonng" name="Hang-On - Neo Geo Conversion (HB, v2.1)" />
   <rom id="hangonvf" name="VF (bootleg of Hang-On)" />
   <rom id="hangplt" name="Hang Pilot (ver JAB)" />
   <rom id="hangpltu" name="Hang Pilot (ver UAA)" />
@@ -5834,6 +5973,7 @@
   <rom id="harley" name="Harley-Davidson and L.A. Riders (Export, Revision B)" />
   <rom id="hasamu" name="Hasamu (Japan)" />
   <rom id="hatena" name="Adventure Quiz 2 - Hatena? no Daibouken (Japan 900228)" />
+  <rom id="hatenak" name="Adventure Quiz 2 - Hatena? no Daibouken (Korean Translation 900228)" />
   <rom id="hatris" name="Hatris (US)" />
   <rom id="hatrisj" name="Hatris (Japan)" />
   <rom id="hatrisp" name="Hatris (show version)" />
@@ -5957,7 +6097,9 @@
   <rom id="hexpool" vert="true" name="Hex Pool (Shinkai)" />
   <rom id="hexpoola" vert="true" name="Hex Pool (Senko)" />
   <rom id="hginga" name="Hanafuda Hana Ginga (Japan)" />
+  <rom id="hgingaa" name="Hanafuda Hana Ginga (Japan, ver 1.00)" />
   <rom id="hgkairak" name="Taisen Hot Gimmick Kairakuten (Japan)" />
+  <rom id="hgkairakr" name="Taisen Hot Gimmick Kairakuten (Korean Translation)" />
   <rom id="hgly" name="Huangguan Leyuan (990726 CRG1.1)" />
   <rom id="hgokbang" name="Hanafuda Hana Gokou Bangaihen (Japan)" />
   <rom id="hgokou" name="Hanafuda Hana Gokou (Japan, ver. B)" />
@@ -5976,6 +6118,7 @@
   <rom id="highsplt" vert="true" name="SF-HiSplitter (set 1)" />
   <rom id="highsplta" vert="true" name="SF-HiSplitter (set 2)" />
   <rom id="highspltb" vert="true" name="SF-HiSplitter (alt sound)" />
+  <rom id="higurashi" name="Higurashi no Naku Koro ni Jong (Japan)" />
   <rom id="hiimpact" name="High Impact Football (rev LA5 02/15/91)" />
   <rom id="hiimpact1" name="High Impact Football (rev LA1 12/16/90)" />
   <rom id="hiimpact2" name="High Impact Football (rev LA2 12/26/90)" />
@@ -6088,6 +6231,7 @@
   <rom id="hotd2o" name="The House of the Dead 2" />
   <rom id="hotd2p" name="The House of the Dead 2 (prototype)" />
   <rom id="hotdebut" name="Quiz de Idol! Hot Debut (Japan)" />
+  <rom id="hotdebutk" name="Quiz de Idol! Hot Debut (Korean Translation)" />
   <rom id="hotdo" name="The House of the Dead" />
   <rom id="hotdogst" vert="true" name="Hotdog Storm - The First Supersonics (korea)" />
   <rom id="hotdp" name="The House of the Dead (prototype)" />
@@ -6095,10 +6239,13 @@
   <rom id="hotgmck" name="Taisen Hot Gimmick (Japan)" />
   <rom id="hotgmck3" name="Taisen Hot Gimmick 3 Digital Surfing (Japan)" />
   <rom id="hotgmcki" name="Mahjong Hot Gimmick Integral (Japan)" />
+  <rom id="hotgmckr" name="Taisen Hot Gimmick (Korean Translation)" />
   <rom id="hotmemry" name="Hot Memory (V1.2, Germany, 12/28/94)" />
   <rom id="hotmemry11" name="Hot Memory (V1.1, Germany, 11/30/94)" />
   <rom id="hotmind" name="Hot Mind (Hard Times hardware)" />
   <rom id="hotminda" name="Hot Mind (adjustable prize)" />
+  <rom id="hotmindb" name="Hot Mind (adjustable prize, set 2)" />
+  <rom id="hotmindc" name="Hot Mind (Hard Times hardware, set 2)" />
   <rom id="hotmindff" name="Hot Mind (Fit of Fighting hardware)" />
   <rom id="hotnight" vert="true" name="Hot Night" />
   <rom id="hotpinbl" vert="true" name="Hot Pinball" />
@@ -6113,6 +6260,7 @@
   <rom id="housecard" name="House of Cards (HSC1)" />
   <rom id="housemn2" name="House Mannequin Roppongi Live hen (Japan 870418)" />
   <rom id="housemnq" name="House Mannequin (Japan 870217)" />
+  <rom id="hovvbovv" name="Hovver Bovver" />
   <rom id="hp_46060b" name="HP 46060B Mouse" />
   <rom id="hp_hil_mlc" name="HP-HIL Master Link Controller" />
   <rom id="hp_hil_slot" name="HP-HIL Slot" />
@@ -6130,6 +6278,7 @@
   <rom id="hpc46104" name="HPC46104" />
   <rom id="hpolym84" name="Hyper Olympic '84" />
   <rom id="hpuncher" name="Hard Puncher (Japan)" />
+  <rom id="hpyagu98" name="Hanguk Pro Yagu 98" />
   <rom id="hrclass" name="Home Run Classic (v1.21 12-feb-1997)" />
   <rom id="hrdtimes" name="Hard Times (set 1)" />
   <rom id="hrdtimesa" name="Hard Times (set 2)" />
@@ -6142,11 +6291,15 @@
   <rom id="hsf2da" name="Hyper Street Fighter II: The Anniversary Edition (Asia 040202 alt Phoenix Edition) (bootleg)" />
   <rom id="hsf2df" name="Hyper Street Fighter II: The Anniversary Edition (Difficulty Fix, Hack)" />
   <rom id="hsf2ev2" name="Hyper Street Fighter II: The Anniversary Edition (Easy Move v2, Hack)" />
+  <rom id="hsf2ex" name="Hyper Street Fighter II EX (Hack, USA RC1)" />
+  <rom id="hsf2exj" name="Hyper Street Fighter II EX (Hack, Japan RC1)" />
   <rom id="hsf2j" name="Hyper Street Fighter II: The Anniversary Edition (Japan 040202)" />
   <rom id="hsf2j1" name="Hyper Street Fighter II: The Anniversary Edition (Japan 040123)" />
   <rom id="hsf2j2" name="Hyper Street Fighter II: The Anniversary Edition (Japan 031222)" />
   <rom id="hsf2jpp" name="Hyper Street Fighter II Plus Plus (Japan ver.170625 Hack by yumeji)" />
+  <rom id="hsf2k" name="Hyper Street Fighter II: The Anniversary Edition (Korean Translation 040202)" />
   <rom id="hsf2pp" name="Hyper Street Fighter II Plus Plus (USA ver.170625 Hack by yumeji)" />
+  <rom id="hsf2re" name="Hyper Street Fighter II: The Anniversary Edition (Hack, English Restoration RC3)" />
   <rom id="hstenn10" vert="true" name="Hot Shots Tennis (V1.0)" />
   <rom id="hstennis" vert="true" name="Hot Shots Tennis (V1.1)" />
   <rom id="hstennis10" vert="true" name="Hot Shots Tennis (V1.0)" />
@@ -6162,6 +6315,7 @@
   <rom id="htheroj" name="Hat Trick Hero (Japan)" />
   <rom id="htherou" name="Hat Trick Hero (US)" />
   <rom id="hthro95u" name="Hat Trick Hero '95 (US)" />
+  <rom id="htsubaki" name="Hanafuda Hana Tsubaki (Japan)" />
   <rom id="huc6260" name="Hudson HuC6260 VCE" />
   <rom id="huc6270" name="Hudson HuC6270 VDC" />
   <rom id="human_interface" name="HP human interface card" />
@@ -6202,6 +6356,7 @@
   <rom id="hydra" name="Hydra" />
   <rom id="hydrap" name="Hydra (prototype 5/14/90)" />
   <rom id="hydrap2" name="Hydra (prototype 5/25/90)" />
+  <rom id="hyexevious" name="Hyper Xevious EZ (Hack, 2026-09-28)" />
   <rom id="hyhoo" vert="true" name="Hayaoshi Taisen Quiz Hyhoo (Japan)" />
   <rom id="hyhoo2" vert="true" name="Hayaoshi Taisen Quiz Hyhoo 2 (Japan)" />
   <rom id="hyouban" name="Mahjong Hyouban Musume (Japan)" />
@@ -6231,6 +6386,7 @@
   <rom id="hyprolymb" name="Hyper Olympic (bootleg, set 1)" />
   <rom id="hyprolymba" name="Hyper Olympic (bootleg, set 2)" />
   <rom id="hypsptsp" name="Hyper Sports Special (Japan)" />
+  <rom id="hyxevious" name="Hyper Xevious (Hack, 2026-09-10)" />
   <rom id="i386" name="Intel I386" />
   <rom id="i386sx" name="Intel I386SX" />
   <rom id="i4100" name="Imagetek I4100 052 VDP" />
@@ -6443,6 +6599,7 @@
   <rom id="intel_te28f160" name="Intel TE28F160 Flash" />
   <rom id="intel_te28f320" name="Intel TE28F320 Flash" />
   <rom id="intg5410" name="InterAct Complete Video Game - 111 Games &amp; 42 Songs (G5410)" />
+  <rom id="inthehunt" name="In The Hunt (Demo Version)" />
   <rom id="inthunt" name="In The Hunt (World)" />
   <rom id="inthuntk" name="In The Hunt (Korea?)" />
   <rom id="inthuntu" name="In The Hunt (US)" />
@@ -6456,7 +6613,9 @@
   <rom id="intrgirl" name="Intergirl" />
   <rom id="introdon" name="Karaoke Quiz Intro Don Don! (J 960213 V1.000)" />
   <rom id="intruder" vert="true" name="Intruder" />
+  <rom id="inttoote" name="International Toote (Germany, P523.V01)" />
   <rom id="inttoote2" name="International Toote II (v1.24, P387.V01)" />
+  <rom id="inttootea" name="International Toote II (World?)" />
   <rom id="inufuku" name="Quiz &amp; Variety Sukusuku Inufuku (Japan)" />
   <rom id="invad2ct" vert="true" name="Space Invaders II (Midway, cocktail)" />
   <rom id="invad2ct_audio" name="Midway Space Invaders II Audio" />
@@ -6478,6 +6637,7 @@
   <rom id="invasiona2" vert="true" name="UFO Robot Attack (bootleg of Invasion, older set)" />
   <rom id="invasionb" vert="true" name="Invasion (Italian bootleg)" />
   <rom id="invasionrz" vert="true" name="Invasion (bootleg set 1, R Z SRL Bologna)" />
+  <rom id="invasionrza" name="Invasion (bootleg set 2, R Z SRL Bologna)" />
   <rom id="invasnab" name="Invasion - The Abductors (version 5.0)" />
   <rom id="invasnab3" name="Invasion - The Abductors (version 3.0)" />
   <rom id="invasnab4" name="Invasion - The Abductors (version 4.0)" />
@@ -6607,6 +6767,7 @@
   <rom id="jaleco_vj_qtaro" name="Jaleco VJ Qtaro Subboard" />
   <rom id="jaleco_vj_sound" name="VJSlap ISA Sound Card" />
   <rom id="jambo" name="Jambo! Safari (Rev A)" />
+  <rom id="jammin" name="Jammin' (prototype)" />
   <rom id="janbari" name="Mahjong Janjan Baribari (Japan)" />
   <rom id="jangou" name="Jangou (Japan)" />
   <rom id="jangou_blitter" name="Jangou Blitter Custom Chip" />
@@ -6653,6 +6814,7 @@
   <rom id="jdreddb" name="Judge Dredd (Rev B Nov. 26 1997)" />
   <rom id="jdreddp" name="Judge Dredd (rev TA1 7/12/92, location test)" />
   <rom id="jedi" name="Return of the Jedi" />
+  <rom id="jetpac" name="Jetpac (HB)" />
   <rom id="jetwave" name="Jet Wave (EAB, Euro v1.04)" />
   <rom id="jetwavej" name="Jet Wave (JAB, Japan v1.04)" />
   <rom id="jgakuen" name="Shiritsu Justice Gakuen: Legion of Heroes (Japan 971216)" />
@@ -6700,6 +6862,7 @@
   <rom id="jojobaner2" name="JoJo's Bizarre Adventure (Europe 990913, NO CD)" />
   <rom id="jojobanr1" name="JoJo no Kimyou na Bouken: Mirai e no Isan (Japan 990927, NO CD)" />
   <rom id="jojobanr2" name="JoJo no Kimyou na Bouken: Mirai e no Isan (Japan 990913, NO CD)" />
+  <rom id="jojobanr2k" name="JoJo no Kimyou na Bouken: Mirai e no Isan (Korean Translation 990913, NO CD)" />
   <rom id="jojobanrb" name="JoJo's Bizarre Adventure (Rainbow Edition v1.0.1 2021)" />
   <rom id="jojobar1" name="JoJo's Bizarre Adventure (Europe 990927)" />
   <rom id="jojobar2" name="JoJo's Bizarre Adventure (Europe 990913)" />
@@ -6806,6 +6969,7 @@
   <rom id="junofrstg" vert="true" name="Juno First (Gottlieb)" />
   <rom id="junofstg" vert="true" name="Juno First (Gottlieb)" />
   <rom id="jurassic99" name="Jurassic 99 (Cadillacs and Dinosaurs bootleg with EM78P447AP)" />
+  <rom id="jurl" name="Jurl (HB, v0.3c)" />
   <rom id="jvs_port" name="JVS IO Port" />
   <rom id="jvs13551" name="Sega 837-13551 I/O Board" />
   <rom id="jxzh" name="Jinxiu Zhonghua" />
@@ -6880,6 +7044,7 @@
   <rom id="kaiserknj" name="Kaiser Knuckle (Ver 2.1J 1994/07/29)" />
   <rom id="kaitei" vert="true" name="Kaitei Takara Sagashi" />
   <rom id="kaiteids" name="Kaitei Daisensou (Japan)" />
+  <rom id="kaiteidsk" name="Kaitei Daisensou (Korean Translation)" />
   <rom id="kaitein" vert="true" name="Kaitei Takara Sagashi (Namco license)" />
   <rom id="kaiunqz" name="Kaiun Quiz (Japan, KW1/VER.A)" />
   <rom id="kakumei" name="Mahjong Kakumei (Japan)" />
@@ -6920,11 +7085,14 @@
   <rom id="karatourj" name="Chatan Yara Kuushanku - The Karate Tournament (Japan)" />
   <rom id="karianx" name="Karian Cross (Rev. 1.0)" />
   <rom id="karnov" name="Karnov (US, rev 6)" />
+  <rom id="karnov5e" name="Karnov (World, rev 5)" />
+  <rom id="karnov5u" name="Karnov (US, rev 5)" />
   <rom id="karnova" name="Karnov (US, rev 5)" />
   <rom id="karnovj" name="Karnov (Japan)" />
   <rom id="karnovng" name="Karnov Neo Geo (HB)" />
   <rom id="karnovr" name="Karnov's Revenge / Fighter's History Dynamite" />
   <rom id="karnovre" name="Karnov's Revenge / Fighter's History Dynamite - Revolution (Hack, v0.2)" />
+  <rom id="karnovrk" name="Karnov's Revenge / Fighter's History Dynamite (Korean Translation)" />
   <rom id="karous" name="Karous (Japan) (GDL-0040)" />
   <rom id="kartduel" name="Kart Duel (World, KTD2/VER.A)" />
   <rom id="kartduelja" name="Kart Duel (Japan, KTD1/VER.A)" />
@@ -6969,12 +7137,15 @@
   <rom id="ketarr10" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2012/04/17 ARRANGE VER) (hack)" />
   <rom id="ketarr15" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2012/06/26 ARRANGE 1.5 VER) (hack)" />
   <rom id="ketarr151" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2012/06/26 ARRANGE 1.51 VER) (hack)" />
+  <rom id="ketarrb" name="Ketsui: Kizuna Jigoku Tachi (2012/04/17 BACK. VER) (hack)" />
   <rom id="ketarrf" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2012/04/17 FAST. VER) (hack)" />
   <rom id="ketarrs15" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2012/06/27 MR.STOIC 1.5 VER) (hack)" />
   <rom id="ketarrs151" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2012/06/27 MR.STOIC 1.51 VER) (hack)" />
   <rom id="ketb" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2003/01/01 Master Ver)" />
   <rom id="ketbl" vert="true" name="Ketsui: Kizuna Jigoku Tachi (2003/01/01. Master Ver., bootleg cartridge conversion)" />
+  <rom id="ketikd" name="Ketsui: Kizuna Jigoku Tachi - IKD 2007 Special (2007/09/22 CAVEMATSURI VER.) (encrypted)" />
   <rom id="ketmatsuri" name="Ketsui: Kizuna Jigoku Tachi (2007/09/22 CAVEMATSURI VER.)" />
+  <rom id="ketse" name="Ketsui: Kizuna Jigoku Tachi (2003/01/01 Master Ver - Super Easy) (hack)" />
   <rom id="keyboard" name="La Keyboard (GDS-0017)" />
   <rom id="keycus_c406" name="Namco C406 KEYCUS" />
   <rom id="keycus_c409" name="Namco C409 KEYCUS" />
@@ -7016,6 +7187,7 @@
   <rom id="kf2k3upl" name="The King of Fighters 2004 Ultra Plus (bootleg of The King of Fighters 2003)" />
   <rom id="kf2k4pls" name="The King of Fighters Special Edition 2004 Plus (bootleg)" />
   <rom id="kf2k5uni" name="The King of Fighters 10th Anniversary 2005 Unique (bootleg of The King of Fighters 2002)" />
+  <rom id="kftgoal" name="Kick for the Goal" />
   <rom id="kick" vert="true" name="Kick (upright)" />
   <rom id="kicka" vert="true" name="Kick (cocktail)" />
   <rom id="kickball" name="Kick Ball" />
@@ -7121,6 +7293,7 @@
   <rom id="knockoutb" vert="true" name="Knock Out!! (bootleg, set 2)" />
   <rom id="knockoutc" vert="true" name="Knock Out!! (bootleg, set 3)" />
   <rom id="knpuzzle" name="Kotoba no Puzzle Mojipittan (Japan, KPM1 Ver.A)" />
+  <rom id="knpuzzlek" name="Kotoba no Puzzle Mojipittan (Korean Translation, KPM1 Ver.A)" />
   <rom id="kod" name="The King of Dragons (World 910805)" />
   <rom id="kod1v3" name="The King of Dragons (1v3, Hack)" />
   <rom id="kodb" name="The King of Dragons (bootleg)" />
@@ -7152,11 +7325,14 @@
   <rom id="kof2002b" name="The King of Fighters 2002 (bootleg)" />
   <rom id="kof2002m" name="The King of Fighters 2002 (Mugen, Hack)" />
   <rom id="kof2002t" name="The King of Fighters 2002 Plus (Optimised, Hack)" />
+  <rom id="kof2002um" name="The King of Fighters - Fuchou Zhi Lu (Chinese/English)" />
+  <rom id="kof2002umj" name="The King of Fighters 2002 - Unlimited Match (Japanese/English)" />
   <rom id="kof2003" name="The King of Fighters 2003 (NGM-2710, Export)" />
   <rom id="kof2003d" name="The King of Fighters 2003 (Decrypted)" />
   <rom id="kof2003h" name="The King of Fighters 2003 (NGH-2710)" />
   <rom id="kof2003k" name="The King of Fighters 2003 (Korean Translation)" />
   <rom id="kof2003t" name="The King of Fighters 2003 (Plus, Hack)" />
+  <rom id="kof2003u" name="The King of Fighters 2003 (AES Uncensored Hack)" />
   <rom id="kof2k1bs" name="The King of Fighters 2001 (Boss, Hack)" />
   <rom id="kof2k1fd" name="The King of Fighters 2001 (Fully Decrypted)" />
   <rom id="kof2k1rp" name="The King of Fighters 2001 (Remix Pro v1.02 Final, Hack)" />
@@ -7222,6 +7398,7 @@
   <rom id="kof97" name="The King of Fighters '97 (NGM-2320)" />
   <rom id="kof97a" name="The King of Fighters '97 (set 2)" />
   <rom id="kof97ae" name="The King of Fighters '97 (Anniversary, Hack)" />
+  <rom id="kof97ae230625" name="The King of Fighters '97 (Anniversary 2.3.0625, Hack)" />
   <rom id="kof97bs" name="The King of Fighters '97 (Boss, Hack)" />
   <rom id="kof97bt" name="The King of Fighters '97 (Balanced &amp; Optimized, Hack)" />
   <rom id="kof97cb" name="The King of Fighters '97 (Combo, Hack)" />
@@ -7274,6 +7451,7 @@
   <rom id="kof98uh" name="The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (AES Uncensored Hack)" />
   <rom id="kof98ult" name="The King of Fighters '98 - The Slugfest / King of Fighters '98 - Dream Match Never Ends (Ultimate Match, Hack)" />
   <rom id="kof98umh" name="The King of Fighters '98: Ultimate Match HERO (China, V100, 09-08-23)" />
+  <rom id="kof98umhd" name="The King of Fighters '98: Ultimate Match HERO (V100, Decrypted)" />
   <rom id="kof99" name="The King of Fighters '99 - Millennium Battle (NGM-2510)" />
   <rom id="kof99a" name="The King of Fighters '99 - Millennium Battle (set 2)" />
   <rom id="kof99ae" name="The King of Fighters '99 - Millennium Battle (Anniversary, Hack)" />
@@ -7374,9 +7552,21 @@
   <rom id="kov2nl" name="Knights of Valour 2 New Legend / Sanguo Zhan Ji 2 Guang Sao Yu Jun (V302, Oversea)" />
   <rom id="kov2nl_300" name="Knights of Valour 2 New Legend / Sanguo Zhan Ji 2 Guang Sao Yu Jun (V300, Oversea)" />
   <rom id="kov2nl_300cn" name="Sanguo Zhan Ji 2 Gaishi Yingxiong (V300, China)" />
+  <rom id="kov2nl_300hk" name="Knights of Valour 2 New Legend (V300, Hong Kong)" />
+  <rom id="kov2nl_300jp" name="Knights of Valour 2 New Legend (V300, Japan)" />
+  <rom id="kov2nl_300tw" name="Knights of Valour 2 New Legend (V300, Taiwan)" />
   <rom id="kov2nl_301" name="Knights of Valour 2 New Legend / Sanguo Zhan Ji 2 Guang Sao Yu Jun (V301, Oversea)" />
   <rom id="kov2nl_301cn" name="Sanguo Zhan Ji 2 Gaishi Yingxiong (V301, China)" />
+  <rom id="kov2nl_301hk" name="Knights of Valour 2 New Legend (V301, Hong Kong)" />
+  <rom id="kov2nl_301jp" name="Knights of Valour 2 New Legend (V301, Japan)" />
+  <rom id="kov2nl_301tw" name="Knights of Valour 2 New Legend (V301, Taiwan)" />
   <rom id="kov2nl_302cn" name="Sanguo Zhan Ji 2 Gaishi Yingxiong (V302, China)" />
+  <rom id="kov2nl_302hk" name="Knights of Valour 2 New Legend (V302, Hong Kong)" />
+  <rom id="kov2nl_302jp" name="Knights of Valour 2 New Legend (V302, Japan)" />
+  <rom id="kov2nl_302tw" name="Knights of Valour 2 New Legend (V302, Taiwan)" />
+  <rom id="kov2nld" name="Knights of Valour 2 New Legend / Sanguo Zhan Ji 2 Hengsao Qian Jun (V302, Decrypted)" />
+  <rom id="kov2nld_300" name="Knights of Valour 2 New Legend / Sanguo Zhan Ji 2 Hengsao Qian Jun (V300, Decrypted)" />
+  <rom id="kov2nld_301" name="Knights of Valour 2 New Legend / Sanguo Zhan Ji 2 Hengsao Qian Jun (V301, Decrypted)" />
   <rom id="kov2p" name="Knights of Valour 2 Plus - Nine Dragons / Sanguo Zhan Ji 2 Qunxiong Zhengba / Sanguo Zhan Ji 2 Feilong Zai Tian / Sangoku Senki Busyou Souha (ver. M205XX, 200, 100CN)" />
   <rom id="kov2p200" name="Knights of Valour 2 Plus - Nine Dragons / Sanguo Zhan Ji 2 Qunxiong Zhengba / Sanguo Zhan Ji 2 Feilong Zai Tian / Sangoku Senki Busyou Souha (ver. M200XX, 200, 100CN)" />
   <rom id="kov2p202" name="Knights of Valour 2 Plus - Nine Dragons / Sanguo Zhan Ji 2 Qunxiong Zhengba / Sanguo Zhan Ji 2 Feilong Zai Tian / Sangoku Senki Busyou Souha (ver. M202XX, 200, 100CN)" />
@@ -7391,13 +7581,28 @@
   <rom id="kov3_100" name="Knights of Valour 3 / Sanguo Zhan Ji 3 (V100, China, Hong Kong, Taiwan)" />
   <rom id="kov3_101" name="Knights of Valour 3 / Sanguo Zhan Ji 3 (V101, China, Hong Kong, Taiwan)" />
   <rom id="kov3_102" name="Knights of Valour 3 / Sanguo Zhan Ji 3 (V102, China, Hong Kong, Taiwan)" />
+  <rom id="kov3d" name="Knights of Valour 3 / Sanguo Zhan Ji 3 (V104, China, Hong Kong, Taiwan, Decrypted)" />
+  <rom id="kov3d_100" name="Knights of Valour 3 / Sanguo Zhan Ji 3 (V100, China, Hong Kong, Taiwan, Decrypted)" />
+  <rom id="kov3d_101" name="Knights of Valour 3 / Sanguo Zhan Ji 3 (V101, China, Hong Kong, Taiwan, Decrypted)" />
+  <rom id="kov3d_102" name="Knights of Valour 3 / Sanguo Zhan Ji 3 (V102, China, Hong Kong, Taiwan, Decrypted)" />
   <rom id="kov7sprt" name="Knights of Valour - The Seven Spirits" />
   <rom id="kovassg" name="Ao Shi San Guo (bootleg of Knights of Valour Super Heroes Plus, V202CN)" />
+  <rom id="kovassg203" name="Ao Shi San Guo (bootleg of Knights of Valour Super Heroes Plus, V203CN)" />
   <rom id="kovassge" name="Ao Shi San Guo (bootleg of Knights of Valour Super Heroes Plus, V202CN, encrypted)" />
   <rom id="kovassgn" name="Ao Shi San Guo (bootleg of Knights of Valour Super Heroes Plus, V202CN, encrypted, newer)" />
+  <rom id="kovassgp" name="Ao Shi San Guo Jia Qiang Ban (bootleg of Knights of Valour Super Heroes Plus, V314CN)" />
+  <rom id="kovassgplus" name="Ao Shi San Guo Te Bie Ban (bootleg of Knights of Valour Super Heroes Plus, V315CN)" />
   <rom id="kovbl" name="Knights of Valour / San Guo Zhan Ji / Sangoku Senki (Bootleg, V112CN?)" />
   <rom id="kovfyzq4in1" name="Feng Yun 4 in 1 (multi-game cart, bootleg of Knights of Valour Super Heroes, V100CN, V200CN)" />
+  <rom id="kovgsyx" name="Gai Shi Ying Xiong Jia Qiang Ban (bootleg of Knights of Valour Super Heroes Plus, V302CN, Dec 29 2010 16:31:32)" />
+  <rom id="kovlsjb" name="Luan Shi Jie Ba (bootleg of Knights of Valour Super Heroes Plus, V200CN, set 1)" />
+  <rom id="kovlsjba" name="Luan Shi Jie Ba (bootleg of Knights of Valour Super Heroes Plus, ver. 200CN, set 2)" />
+  <rom id="kovlsqh" name="Luan Shi Quan Huang (bootleg of Knights of Valour Super Heroes Plus, V200CN)" />
+  <rom id="kovlsqh2" name="Luan Shi Quan Huang 2 (bootleg of Knights of Valour Super Heroes Plus, V200CN)" />
+  <rom id="kovlsqh2p" name="Luan Shi Quan Huang 2 Jia Qiang Ban (bootleg of Knights of Valour Super Heroes Plus, V200CN)" />
   <rom id="kovlsqho" name="Luan Shi Quan Huang Te Bie Ban (bootleg of Knights of Valour Super Heroes Plus, V112CN)" />
+  <rom id="kovlsqhp" name="Luan Shi Quan Huang Jia Qiang Ban (bootleg of Knights of Valour Super Heroes Plus, V113CN)" />
+  <rom id="kovlsvsjbs" name="Luan Shi VS Jie Ba Te Bie Ban (bootleg of Knights of Valour Super Heroes Plus, V200CN, set 1)" />
   <rom id="kovlsyx" name="Sanguo Zhan Ji - Luan Shi Ying Xiong" />
   <rom id="kovlsyxqszl" name="Luan Shi Ying Xiong - Qiu Sheng Zhi Lu (hack of Knights of Valour Super Heroes Plus, ver. 500)" />
   <rom id="kovlsyxqxzl" name="Luan Shi Ying Xiong - Qun Xiong Zhu Lu (hack of Knights of Valour Super Heroes Plus, ver. 500)" />
@@ -7414,6 +7619,7 @@
   <rom id="kovpxba" name="Sanguo Zhan Ji - Xiao Bing Zheng Ba (Ver.A, Hack)" />
   <rom id="kovpxbb" name="Sanguo Zhan Ji - Xiao Bing Zheng Ba (Ver.B, Hack)" />
   <rom id="kovqhsgs" name="Quan Huang San Guo Te Bie Ban (bootleg of Knights of Valour Super Heroes, V303CN, set 1)" />
+  <rom id="kovqhsgs305" name="Quan Huang San Guo Te Bie Ban (bootleg of Knights of Valour Super Heroes, V305CN)" />
   <rom id="kovqhsgsa" name="Quan Huang San Guo Te Bie Ban (bootleg of Knights of Valour Super Heroes, V303CN, set 2)" />
   <rom id="kovqhsgsd" name="Quan Huang San Guo Te Bie Ban (bootleg of Knights of Valour Super Heroes, V303CN, unencrypted)" />
   <rom id="kovqxzbws" name="Qunxiong Zhengba - Fengyun Zai Qi (Wushuang, Hack, ver. 20230501)" />
@@ -7444,6 +7650,7 @@
   <rom id="kovytzyce" name="Knights of Valour Super Heroes / Yi Tong Zhong Yuan Qing Ban (2020-A, hack)" />
   <rom id="kovytzyws" name="Knights of Valour Super Heroes / Yi Tong Zhong Yuan Wu Shuang Ban (2019-0, hack)" />
   <rom id="kovytzywscw" name="Yi Tong Zhong Yuan - Warriors" />
+  <rom id="kovzscs" name="Zhan Shen Chuan Shuo 2 Te Bie Ban (bootleg of Knights of Valour Super Heroes Plus, V201CN)" />
   <rom id="kozure" name="Kozure Ookami (Japan)" />
   <rom id="kp63_3channel" name="Kawasaki Steel KP63 Timer/Counter (3 channels)" />
   <rom id="kp63a" name="Kawasaki Steel KP63A Timer/Counter" />
@@ -7568,11 +7775,15 @@
   <rom id="lastbldi" name="The Last Blade / Bakumatsu Roman - Gekka no Kenshi (Infinite Energy, Hack)" />
   <rom id="lastbldp" name="The Last Blade / Bakumatsu Roman - Gekka no Kenshi (Plus, Hack)" />
   <rom id="lastblsp" name="The Last Blade / Bakumatsu Roman - Gekka no Kenshi (Special 2017 v2.5 FINAL, Hack)" />
+  <rom id="lastbrnx" name="Last Bronx (Export, Revision A)" />
+  <rom id="lastbrnxj" name="Last Bronx: Tokyo Bangaichi (Japan, Revision A)" />
+  <rom id="lastbrnxu" name="Last Bronx (USA, Revision A)" />
   <rom id="lastday" vert="true" name="The Last Day (set 1)" />
   <rom id="lastdaya" vert="true" name="The Last Day (set 2)" />
   <rom id="lastduel" vert="true" name="Last Duel (US New Ver.)" />
   <rom id="lastduelb" vert="true" name="Last Duel (bootleg)" />
   <rom id="lastduelj" vert="true" name="Last Duel (Japan)" />
+  <rom id="lastduelk" name="Last Duel (Korean Translation)" />
   <rom id="lastduelo" vert="true" name="Last Duel (US Old Ver.)" />
   <rom id="lastfero" name="Last Fortress - Toride (Erotic)" />
   <rom id="lastfght" name="Last Fighting" />
@@ -7584,6 +7795,7 @@
   <rom id="lastfortk" name="Last Fortress - Toride (Korea)" />
   <rom id="lastfour" name="Last Four (09:12 16/01/2001)" />
   <rom id="lasthope" name="Last Hope (bootleg AES to MVS conversion, no coin support)" />
+  <rom id="lasthopepb" name="Last Hope - Pink Bullets v1.40 (bootleg AES to MVS conversion, no coin support) (Hack)" />
   <rom id="lastkm" name="Last KM (ver 1.0.0275, checksum 13bff751, prototype)" />
   <rom id="lastkma" name="Last KM (ver 1.0.0227, checksum 747a7443, prototype)" />
   <rom id="lastmisn" vert="true" name="Last Mission (World revision 8)" />
@@ -7647,6 +7859,7 @@
   <rom id="legionjb2" vert="true" name="Chouji Meikyuu Legion (Japan ver 1.05, bootleg set 2)" />
   <rom id="legionna" name="Legionnaire (World)" />
   <rom id="legionnaj" name="Legionnaire (Japan)" />
+  <rom id="legionnak" name="Legionnaire (Korean Translation)" />
   <rom id="legionnau" name="Legionnaire (US)" />
   <rom id="legionnu" name="Legionnaire (US)" />
   <rom id="legiono" vert="true" name="Chouji Meikyuu Legion (Japan bootleg ver 1.05)" />
@@ -7710,6 +7923,7 @@
   <rom id="lifefrcj" name="Lifeforce (Japan)" />
   <rom id="lightbr" name="Light Bringer (Ver 2.2O 1994/04/08)" />
   <rom id="lightbrj" name="Light Bringer (Ver 2.1J 1994/02/18)" />
+  <rom id="lightbrk" name="Light Bringer (Korean Translation Ver 2.1K 1994/02/18)" />
   <rom id="link" name="Link (Korean bootleg of Atari Tetris)" />
   <rom id="linkypip" name="Linky Pipe" />
   <rom id="liquidk" name="Liquid Kids (World)" />
@@ -7994,6 +8208,7 @@
   <rom id="madcrash" name="Mad Crasher" />
   <rom id="madcrush" name="Mad Crusher (Japan)" />
   <rom id="maddonna" name="Mad Donna (Tuning, set 1)" />
+  <rom id="maddonnab" name="Mad Donna (Tuning, set 2)" />
   <rom id="maddonnb" name="Mad Donna (set 2)" />
   <rom id="madgear" vert="true" name="Mad Gear (US)" />
   <rom id="madgearj" vert="true" name="Mad Gear (Japan)" />
@@ -8066,6 +8281,8 @@
   <rom id="magixb" name="Magix / Rock (no copyright message)" />
   <rom id="magjoker" name="Magic Joker (v1.25.10.2000)" />
   <rom id="maglord" name="Magician Lord (NGM-005)" />
+  <rom id="maglordacfh" name="Magician Lord - Again Changes from Hell (Hack, English v1.0.0)" />
+  <rom id="maglordfacfh" name="Magician Lord - Again Changes from Hell (Hack, French v1.0.0)" />
   <rom id="maglordh" name="Magician Lord (NGH-005)" />
   <rom id="maglordk" name="Magician Lord (Korean Translation)" />
   <rom id="magmax" name="Mag Max (set 1)" />
@@ -8081,17 +8298,21 @@
   <rom id="magtruck" name="Magical Truck Adventure (Export)" />
   <rom id="maguila" vert="true" name="Up Maguila (bootleg of Donkey Kong Jr.)" />
   <rom id="magworm" vert="true" name="Magic Worm (bootleg of Centipede, set 1)" />
+  <rom id="magzun" name="Magical Zunou Power (J 961031 V1.000)" />
   <rom id="mahjngoh" name="Mahjong Oh (V2.06J 1999/11/23 08:52:22)" />
   <rom id="mahmajn" name="Tokoro San no MahMahjan (Japan, ROM Based)" />
   <rom id="mahmajn2" name="Tokoro San no MahMahjan 2 (Japan, ROM Based)" />
   <rom id="mahoudai" vert="true" name="Mahou Daisakusen (Japan)" />
   <rom id="mahretsu" name="Mahjong Kyo Retsuden (NGM-004 ~ NGH-004)" />
+  <rom id="mahretsuk" name="Mahjong Kyo Retsuden (Korean Translation)" />
+  <rom id="mahretsuuh" name="Mahjong Kyo Retsuden (Uncensored Hack)" />
   <rom id="maiko" name="Maikobana (Japan 900802)" />
   <rom id="mainev2p" name="The Main Event (2 Players ver. X)" />
   <rom id="mainevt" name="The Main Event (4 Players ver. Y)" />
   <rom id="mainevt2p" name="The Main Event (2 Players ver. X)" />
   <rom id="mainevto" name="The Main Event (4 Players ver. F)" />
   <rom id="mainsnk" name="Main Event (1984)" />
+  <rom id="maiya" name="Maiya: Super Nature Girl (HB, v4)" />
   <rom id="majest12" vert="true" name="Majestic Twelve - The Space Invaders Part IV (Japan)" />
   <rom id="majest12j" vert="true" name="Majestic Twelve - The Space Invaders Part IV (Japan)" />
   <rom id="majest12u" vert="true" name="Majestic Twelve - The Space Invaders Part IV (US, revised code, Rev 1)" />
@@ -8120,9 +8341,13 @@
   <rom id="makaimurb" name="Makaimura (Japan revision B)" />
   <rom id="makaimurbbl" name="Makaimura (Japan revision B bootleg)" />
   <rom id="makaimurc" name="Makaimura (Japan revision C)" />
+  <rom id="makaimurenh" name="Makaimura (Enhanced)" />
   <rom id="makaimurg" name="Makaimura (Japan revision G)" />
   <rom id="maketrax" vert="true" name="Make Trax (US set 1)" />
   <rom id="maketrxb" vert="true" name="Make Trax (US set 2)" />
+  <rom id="makknight" name="Makaimura - Knight Artoria Edition" />
+  <rom id="makmaiden" name="Makaimura - Maiden Artoria Edition" />
+  <rom id="makprincess" name="Makaimura - Princess Prin Prin Edition" />
   <rom id="makyosen" vert="true" name="Makyou Senshi (Japan)" />
   <rom id="maletmad" name="Mallet Madness (v2.1)" />
   <rom id="malzak" name="Malzak" />
@@ -8144,6 +8369,7 @@
   <rom id="maniacsqb" name="Maniac Square (protected, version 1.0, checksum CF2D)" />
   <rom id="maniacsqc" name="Maniac Square (unprotected, version 1.0, checksum BEAE)" />
   <rom id="maniacsqs" name="Maniac Square (unprotected, version 1.0, checksum 66B1, 960419/1 PCB)" />
+  <rom id="manpac" name="Man-Pac" />
   <rom id="manxtt" name="Manx TT Superbike - DX/Twin (Revision D)" />
   <rom id="manxttc" name="Manx TT Superbike - DX/Twin (Revision C)" />
   <rom id="manxttdx" name="Manx TT Superbike - DX" />
@@ -8165,7 +8391,9 @@
   <rom id="mariobla" name="Mario Bros. (bootleg on Ambush Hardware, set 2)" />
   <rom id="marioe" name="Mario Bros. (US, Revision E)" />
   <rom id="mariof" name="Mario Bros. (US, Revision F)" />
+  <rom id="mariog" name="Mario Bros. (US, revision G)" />
   <rom id="marioj" name="Mario Bros. (Japan, Revision C)" />
+  <rom id="marioja" name="Mario Bros. (Japan, older)" />
   <rom id="mariorou" name="Mario Roulette" />
   <rom id="marioun" name="Super Mario World - Mario Undoukai" />
   <rom id="markham" name="Markham" />
@@ -8182,6 +8410,7 @@
   <rom id="marukin" name="Super Marukin-Ban (Japan 911128)" />
   <rom id="marukina" name="Super Marukin-Ban (Japan 901017)" />
   <rom id="marukodq" name="Chibi Maruko-chan: Maruko Deluxe Quiz" />
+  <rom id="marukodqk" name="Chibi Maruko-chan: Maruko Deluxe Quiz (Korean Translation)" />
   <rom id="marvins" vert="true" name="Marvin's Maze" />
   <rom id="marvland" name="Marvel Land (Japan)" />
   <rom id="marvlandup" name="Marvel Land (US, prototype)" />
@@ -8229,7 +8458,9 @@
   <rom id="matrim" name="Matrimelee / Shin Gouketsuji Ichizoku Toukon (NGM-2660 ~ NGH-2660)" />
   <rom id="matrimbh" name="Matrimelee ~ Shin Gouketsuji Ichizoku Toukon (Hack, Enable Hidden Characters V2)" />
   <rom id="matrimbl" name="Matrimelee / Shin Gouketsuji Ichizoku Toukon (bootleg)" />
+  <rom id="matrimk" name="Matrimelee / Shin Gouketsuji Ichizoku Toukon (Korean Translation)" />
   <rom id="matrox_vga" name="Matrox MGA2064W VGA i/f" />
+  <rom id="matsuri15" name="Mushihime-Sama Matsuri Ver 1.5 (Japan, 2011/5/23 CAVEMATSURI VER1.5)" />
   <rom id="mausuke" name="Mausuke no Ojama the World (J 960314 V1.000)" />
   <rom id="maverik" name="Maverik" />
   <rom id="mawasunda" name="Mawasunda!! (V2.08J 2000/02/01 11:02:54)" />
@@ -8300,9 +8531,13 @@
   <rom id="mbm29f160te_16bit" name="Fujitsu MBM29F160TE Flash (16-bit)" />
   <rom id="mbm29lv002tc" name="Fujitsu MBM29LV002TC Flash" />
   <rom id="mbm29lv800b" name="Fujitsu MBM29LV800B Flash" />
+  <rom id="mbombdje" name="Muscle Bomber Duo: heat up warriors (Japan E 931206)" />
   <rom id="mbomberj" name="Muscle Bomber: The Body Explosion (Japan 930713)" />
   <rom id="mbombrd" name="Muscle Bomber Duo: Ultimate Team Battle (World 931206)" />
+  <rom id="mbombrda" name="Muscle Bomber Duo: Ultimate Team Battle (Asia 931206)" />
+  <rom id="mbombrdh" name="Muscle Bomber Duo: Ultimate Team Battle (Hispanic 931206)" />
   <rom id="mbombrdj" name="Muscle Bomber Duo: Heat Up Warriors (Japan 931206)" />
+  <rom id="mbombrdu" name="Muscle Bomber Duo: Ultimate Team Battle (USA 931206)" />
   <rom id="mbrush" vert="true" name="Magic Brush (bootleg of Crush Roller)" />
   <rom id="mbutrfly" name="Magical Butterfly (version U350C, protected)" />
   <rom id="mc1408" name="MC1408 DAC" />
@@ -8474,6 +8709,7 @@
   <rom id="metrocrs" name="Metro-Cross (set 1)" />
   <rom id="metrocrsa" name="Metro-Cross (set 2)" />
   <rom id="mexico86" name="Mexico 86 (bootleg of Kick and Run, set 1)" />
+  <rom id="mexico86a" name="Mexico 86 (bootleg of Kick and Run, set 2)" />
   <rom id="mf_achas" name="Astro Chase (Max-A-Flex)" />
   <rom id="mf_bdash" name="Boulder Dash (Max-A-Flex)" />
   <rom id="mf_brist" name="Bristles (Max-A-Flex)" />
@@ -8524,6 +8760,7 @@
   <rom id="midiin_port" name="MIDI In port" />
   <rom id="midiout" name="MIDI Out image device" />
   <rom id="midiout_port" name="MIDI Out port" />
+  <rom id="midnight" name="Midnight Wanderers: Quest for the Chariot (HB, Demo)" />
   <rom id="midnrun" name="Midnight Run: Road Fighter 2 (EAA, Euro v1.11)" />
   <rom id="midnruna" name="Midnight Run: Road Fighter 2 (AAA, Asia v1.10, older sound program)" />
   <rom id="midnruna2" name="Midnight Run: Road Fighter 2 (AAA, Asia v1.10, newer sound program)" />
@@ -8647,6 +8884,7 @@
   <rom id="mjkjidai" name="Mahjong Kyou Jidai (Japan)" />
   <rom id="mjkoiura" name="Mahjong Koi Uranai (Japan set 1)" />
   <rom id="mjkojink" name="Mahjong Kojinkyouju (Private Teacher) (Japan)" />
+  <rom id="mjkokryu" name="Mahjong Kokuryu (Japan, T040-RB-03)" />
   <rom id="mjlaman" name="Mahjong La Man (Japan)" />
   <rom id="mjleague" vert="true" name="Major League" />
   <rom id="mjlstory" name="Mahjong Jikken Love Story (Japan)" />
@@ -8664,6 +8902,7 @@
   <rom id="mjnanpas" name="Mahjong Nanpa Story (Japan 890713)" />
   <rom id="mjnanpau" name="Mahjong Nanpa Story (Ura) (Japan 890805)" />
   <rom id="mjnatsu" name="Mahjong Natsu Monogatari (Japan)" />
+  <rom id="mjnigiri" name="Mahjong Nigiri Itcho!! (Japan, T038-PB-002)" />
   <rom id="mjnquesb" name="Mahjong Quest (No Nudity)" />
   <rom id="mjnquest" name="Mahjong Quest (Japan)" />
   <rom id="mjnquestb" name="Mahjong Quest (Japan, No Nudity)" />
@@ -8684,6 +8923,7 @@
   <rom id="mjsister" name="Mahjong Sisters (Japan)" />
   <rom id="mjsiyoub" name="Mahjong Shiyou (Japan)" />
   <rom id="mjswacad" name="Mahjong Sweet Academy (Japan, TSM010-002)" />
+  <rom id="mjswacads" name="Mahjong Sweet Academy Special (Japan, P010B-Y05)" />
   <rom id="mjtenho" name="Mahjong Tenho (Japan, P016B-000)" />
   <rom id="mjtensin" name="Mahjong Tensinhai (Japan)" />
   <rom id="mjuraden" name="Mahjong Uranai Densetsu (Japan)" />
@@ -8695,10 +8935,12 @@
   <rom id="mjyougo" name="Mahjong-yougo no Kisotairyoku (Japan)" />
   <rom id="mjyuugi" name="Mahjong Yuugi (Japan set 1)" />
   <rom id="mjyuugia" name="Mahjong Yuugi (Japan set 2)" />
+  <rom id="mjzb" name="Majiang Zhengba (V103CN)" />
   <rom id="mjzoomin" name="Mahjong Channel Zoom In (Japan)" />
   <rom id="mk" name="Mortal Kombat (rev 5.0 T-Unit 03/19/93)" />
   <rom id="mk2" name="Mortal Kombat II (rev L3.1)" />
   <rom id="mk2chal" name="Mortal Kombat II Challenger (hack)" />
+  <rom id="mk2k" name="Mortal Kombat II (Korean Translation)" />
   <rom id="mk2p" name="Mortal Kombat II Plus (Beta 2, Hack)" />
   <rom id="mk2r11" name="Mortal Kombat II (rev L1.1)" />
   <rom id="mk2r14" name="Mortal Kombat II (rev L1.4)" />
@@ -8710,13 +8952,16 @@
   <rom id="mk2r32e" name="Mortal Kombat II (rev L3.2, European)" />
   <rom id="mk2r42" name="Mortal Kombat II (rev L4.2, hack)" />
   <rom id="mk2r91" name="Mortal Kombat II (rev L9.1, hack)" />
+  <rom id="mk2rev4" name="Mortal Kombat II (rev 4.0)" />
   <rom id="mk2ute" name="Mortal Kombat II Ultimate Tournament Edition (hack, V5.0.053)" />
   <rom id="mk3" name="Mortal Kombat 3 (rev 2.1)" />
+  <rom id="mk3k" name="Mortal Kombat 3 (Korean Translation, rev 2.1)" />
   <rom id="mk3mdb" name="Mortal Kombat 3 (scrambled bootleg of Mega Drive version)" />
   <rom id="mk3p40" name="Mortal Kombat 3 (rev 1 chip label p4.0)" />
   <rom id="mk3r10" name="Mortal Kombat 3 (rev 1.0)" />
   <rom id="mk3r20" name="Mortal Kombat 3 (rev 2.0)" />
   <rom id="mk3snes" name="Mortal Kombat 3 (SNES bootleg with timer)" />
+  <rom id="mk3trlgy" name="Mortal Kombat Trilogy (Hack, Backport RC1)" />
   <rom id="mk4" name="Mortal Kombat 4 (version 3.0)" />
   <rom id="mk48t08" name="MK48T08 Timekeeper" />
   <rom id="mk48t12" name="MK48T12 Timekeeper" />
@@ -8726,6 +8971,7 @@
   <rom id="mk68564_channel" name="Mostek MK68564 SIO channel" />
   <rom id="mk98pic" name="Elektronika MK-98 PIC" />
   <rom id="mkeibaou" name="Mahjong Keibaou (Japan)" />
+  <rom id="mkk" name="Mortal Kombat (Korean Translation)" />
   <rom id="mkla1" name="Mortal Kombat (rev 1.0 08/09/92)" />
   <rom id="mkla2" name="Mortal Kombat (rev 2.0 08/18/92)" />
   <rom id="mkla3" name="Mortal Kombat (rev 3.0 08/31/92)" />
@@ -8739,6 +8985,7 @@
   <rom id="mkprot8" name="Mortal Kombat (prototype, rev 8.0 07/21/92)" />
   <rom id="mkprot9" name="Mortal Kombat (prototype, rev 9.0 07/28/92)" />
   <rom id="mkr4" name="Mortal Kombat (rev 4.0 T-Unit 02/11/93)" />
+  <rom id="mkrep" name="Mortal Kombat (Reptile Man hack)" />
   <rom id="mktturbo" name="Mortal Kombat (Turbo Ninja T-Unit 03/19/93, hack)" />
   <rom id="mkyawdim" name="Mortal Kombat (Yawdim bootleg, set 1)" />
   <rom id="mkyawdim2" name="Mortal Kombat (Yawdim bootleg, set 2)" />
@@ -8750,6 +8997,7 @@
   <rom id="mkyturboe" name="Mortal Kombat (Turbo 3.0 08/31/92, hack)" />
   <rom id="mladyhtr" name="Mahjong The Lady Hunter (Japan 900509)" />
   <rom id="mlander" vert="true" name="Moon Lander (bootleg of Lunar Rescue)" />
+  <rom id="mlandera" name="Moon Lander (bootleg of Lunar Rescue, set 2)" />
   <rom id="mlanding" name="Midnight Landing (Germany)" />
   <rom id="mlandingj" name="Midnight Landing (Japan, rev 3)" />
   <rom id="mltiwars" vert="true" name="Multi Wars (bootleg of UniWar S)" />
@@ -8766,12 +9014,14 @@
   <rom id="mmatrix" name="Mars Matrix: Hyper Solid Shooting (USA 000412)" />
   <rom id="mmatrixa" name="Mars Matrix: Hyper Solid Shooting (Asia 000412)" />
   <rom id="mmatrixd" name="Mars Matrix: Hyper Solid Shooting (USA 000412 Phoenix Edition) (bootleg)" />
+  <rom id="mmatrixi" name="Mars Matrix: Hyper Solid Shooting (Hack, Improvement v1.0.0)" />
   <rom id="mmatrixj" name="Mars Matrix: Hyper Solid Shooting (Japan 000412)" />
   <rom id="mmaulers" name="Monster Maulers (ver EAA)" />
   <rom id="mmaze" name="Marchen Maze (Japan)" />
   <rom id="mmaze2" name="Marchen Maze (Japan, hack?)" />
   <rom id="mmcamera" name="Mahjong Camera Kozou [BET] (Japan 890509)" />
   <rom id="mmehyou" name="Medal Mahjong Circuit no Mehyou (Japan)" />
+  <rom id="mmmbanc" name="Medal Mahjong Moukari Bancho (Japan, 2007/06/05 MASTER VER.)" />
   <rom id="mmonkey" vert="true" name="Minky Monkey" />
   <rom id="mmonkeyj" vert="true" name="Minky Monkey (Japan)" />
   <rom id="mmpanic" name="Monkey Mole Panic (USA)" />
@@ -8795,6 +9045,7 @@
   <rom id="momoko" name="Momoko 120% (Japanese text)" />
   <rom id="momokob" name="Momoko 120% (bootleg)" />
   <rom id="momokoe" name="Momoko 120% (English text)" />
+  <rom id="momotaro" name="Mahjong Momotarou (Japan, T027-RB-01)" />
   <rom id="moneymac" name="Money Machine (Version 1.7E Dual)" />
   <rom id="moneymacd1" name="Money Machine (Version 1.7R)" />
   <rom id="moneymacd2" name="Money Machine (Version 1.7LT)" />
@@ -8826,12 +9077,14 @@
   <rom id="montecar" vert="true" name="Monte Carlo" />
   <rom id="monymony" vert="true" name="Money Money (set 1)" />
   <rom id="monymony2" vert="true" name="Money Money (set 2)" />
+  <rom id="monymony3" name="Money Money (set 3)" />
   <rom id="monzagp" vert="true" name="Monza GP (set 1)" />
   <rom id="monzagpa" name="Monza GP (set 2)" />
   <rom id="moo" name="Wild West C.O.W.-Boys of Moo Mesa (World version EA)" />
   <rom id="moobl" name="Wild West C.O.W.-Boys of Moo Mesa (bootleg version AA)" />
   <rom id="moomesa" name="Wild West C.O.W.-Boys of Moo Mesa (ver EAB)" />
   <rom id="moomesaaab" name="Wild West C.O.W.-Boys of Moo Mesa (ver AAB)" />
+  <rom id="moomesabl" name="Wild West C.O.W.-Boys of Moo Mesa (bootleg)" />
   <rom id="moomesauab" name="Wild West C.O.W.-Boys of Moo Mesa (ver UAB)" />
   <rom id="moomesauac" name="Wild West C.O.W.-Boys of Moo Mesa (ver UAC)" />
   <rom id="moonal2" vert="true" name="Moon Alien Part 2" />
@@ -8937,6 +9190,7 @@
   <rom id="mpangr1" name="Mighty! Pang (Europe 000925)" />
   <rom id="mpangu" name="Mighty! Pang (USA 001010)" />
   <rom id="mpatrol" name="Moon Patrol" />
+  <rom id="mpatrolut" name="Moon Patrol Unknown Territories" />
   <rom id="mpatrolw" name="Moon Patrol (Williams)" />
   <rom id="mpc8240" name="IBM PowerPC MPC8240" />
   <rom id="mpchoice" name="Player's Choice (M4C1)" />
@@ -8952,6 +9206,7 @@
   <rom id="mpu4chrpal_bwb" name="BWB MPU4 Characteriser PAL" />
   <rom id="mpu4okisnd" name="Barcrest Sampled Sound Program Card" />
   <rom id="mpumpkin" name="Magical Pumpkin: Puroland de Daibouken (Japan 960712)" />
+  <rom id="mraker" name="Moon Raker" />
   <rom id="mranger" name="Moon Ranger (bootleg of Moon Patrol)" />
   <rom id="mrdig" name="Mr. Dig" />
   <rom id="mrdo" vert="true" name="Mr. Do!" />
@@ -9022,9 +9277,14 @@
   <rom id="mshbh" name="Marvel Super Heroes (Boss Hack)" />
   <rom id="mshbr1" name="Marvel Super Heroes (Brazil 951024)" />
   <rom id="msheartb" vert="true" name="Ms. Pac-Man Heart Burn" />
+  <rom id="mshex" name="Marvel Super Heroes EX (Hack, USA RC3)" />
+  <rom id="mshexj" name="Marvel Super Heroes EX (Hack, Japan RC3)" />
   <rom id="mshh" name="Marvel Super Heroes (Hispanic 951117)" />
   <rom id="mshj" name="Marvel Super Heroes (Japan 951117)" />
   <rom id="mshjr1" name="Marvel Super Heroes (Japan 951024)" />
+  <rom id="mshk" name="Marvel Super Heroes (Korean Translation 951117)" />
+  <rom id="mshrest" name="Marvel Super Heroes (Hack, English Restoration RC1)" />
+  <rom id="mshtag" name="Marvel Super Heroes (Hack, Tag v1.2)" />
   <rom id="mshu" name="Marvel Super Heroes (USA 951024)" />
   <rom id="mshud" name="Marvel Super Heroes (USA 951024 Phoenix Edition) (bootleg)" />
   <rom id="mshuttle" name="Moon Shuttle (US? set 1)" />
@@ -9041,10 +9301,15 @@
   <rom id="mshvsfbh" name="Marvel Super Heroes Vs. Street Fighter (Boss Hack)" />
   <rom id="mshvsfcph" name="Marvel Super Heroes Vs. Street Fighter (Coop, Hack)" />
   <rom id="mshvsfem" name="Marvel Super Heroes Vs. Street Fighter (Easy Moves, Hack)" />
+  <rom id="mshvsfex" name="Marvel Super Heroes Vs. Street Fighter EX (Hack, USA RC8)" />
+  <rom id="mshvsfexj" name="Marvel Super Heroes Vs. Street Fighter EX (Hack, Japan RC8)" />
   <rom id="mshvsfh" name="Marvel Super Heroes Vs. Street Fighter (Hispanic 970625)" />
   <rom id="mshvsfj" name="Marvel Super Heroes Vs. Street Fighter (Japan 970707)" />
   <rom id="mshvsfj1" name="Marvel Super Heroes Vs. Street Fighter (Japan 970702)" />
   <rom id="mshvsfj2" name="Marvel Super Heroes Vs. Street Fighter (Japan 970625)" />
+  <rom id="mshvsfk" name="Marvel Super Heroes Vs. Street Fighter (Korean Translation 970707)" />
+  <rom id="mshvsfre" name="Marvel Super Heroes Vs. Street Fighter (USA, Restoration RC1)" />
+  <rom id="mshvsfrej" name="Marvel Super Heroes Vs. Street Fighter (Japan, Restoration RC1)" />
   <rom id="mshvsfu" name="Marvel Super Heroes Vs. Street Fighter (USA 970827)" />
   <rom id="mshvsfu1" name="Marvel Super Heroes Vs. Street Fighter (USA 970625)" />
   <rom id="mshvsfu1d" name="Marvel Super Heroes Vs. Street Fighter (USA 970625 Phoenix Edition) (bootleg)" />
@@ -9175,6 +9440,7 @@
   <rom id="mspacmab2" vert="true" name="Ms. Pac-Man (bootleg, set 2)" />
   <rom id="mspacmab3" vert="true" name="Ms. Pac-Man (bootleg, set 3)" />
   <rom id="mspacmab4" vert="true" name="Ms. Pac-Man (bootleg, set 4)" />
+  <rom id="mspacmab5" name="Ms. Pac-Man (bootleg, set 5)" />
   <rom id="mspacman" vert="true" name="Ms. Pac-Man" />
   <rom id="mspacmanbcc" vert="true" name="Come-Cocos (Ms. Pac-Man) ('Made in Greece' Tecnausa bootleg)" />
   <rom id="mspacmanbco" vert="true" name="Come-Cocos (Ms. Pac-Man) (Cocamatic bootleg)" />
@@ -9187,6 +9453,7 @@
   <rom id="mspacmanbi" vert="true" name="Ms. Pac-Man (Impeuropex bootleg)" />
   <rom id="mspacmanblt" vert="true" name="Come-Cocos (Ms. Pac-Man) ('Made in Greece' Triunvi bootleg, set 1)" />
   <rom id="mspacmanblt2" vert="true" name="Come-Cocos (Ms. Pac-Man) ('Made in Greece' Triunvi bootleg, set 2)" />
+  <rom id="mspacmanblt3" name="Come-Cocos (Ms. Pac-Man) ('Made in Greece' Triunvi bootleg, set 3)" />
   <rom id="mspacmancr" vert="true" name="Ms. Pac-Man (bootleg on Crush Roller Hardware)" />
   <rom id="mspacmane" name="Ms. Pac-Man (Elmac bootleg, earlier)" />
   <rom id="mspacmane2" name="Ms. Pac-Man (Elmac bootleg, later)" />
@@ -9349,11 +9616,14 @@
   <rom id="mvscar1" name="Marvel Vs. Capcom: Clash of Super Heroes (Asia 980112)" />
   <rom id="mvscb" name="Marvel Vs. Capcom: Clash of Super Heroes (Brazil 980123)" />
   <rom id="mvscbh" name="Marvel Vs. Capcom: Clash of Super Heroes (Boss Hack)" />
+  <rom id="mvscdhc" name="Marvel Vs. Capcom: Clash of Super Heroes (Hack, Delayed Hyper Combo v11)" />
   <rom id="mvscem" name="Marvel Vs. Capcom: Clash of Super Heroes (Easy Moves, Hack)" />
   <rom id="mvsch" name="Marvel Vs. Capcom: Clash of Super Heroes (Hispanic 980123)" />
+  <rom id="mvschr" name="Marvel Vs. Capcom: Clash of Super Heroes (Hack, Heroes Reborn V0.3)" />
   <rom id="mvscj" name="Marvel Vs. Capcom: Clash of Super Heroes (Japan 980123)" />
   <rom id="mvscjr1" name="Marvel Vs. Capcom: Clash of Super Heroes (Japan 980112)" />
   <rom id="mvscjsing" name="Marvel Vs. Capcom: Clash of Super Heroes (Japan 980123) (Single PCB)" />
+  <rom id="mvsck" name="Marvel Vs. Capcom: Clash of Super Heroes (Korean Translation 980123)" />
   <rom id="mvscr1" name="Marvel Vs. Capcom: Clash of Super Heroes (Europe 980112)" />
   <rom id="mvscu" name="Marvel Vs. Capcom: Clash of Super Heroes (USA 980123)" />
   <rom id="mvscud" name="Marvel Vs. Capcom: Clash of Super Heroes (USA 980123 Phoenix Edition) (bootleg)" />
@@ -9364,6 +9634,7 @@
   <rom id="mwalkd" name="Michael Jackson's Moonwalker (World) (bootleg of FD1094/8751 317-0159 set)" />
   <rom id="mwalkj" name="Michael Jackson's Moonwalker (Japan) (FD1094/8751 317-0157)" />
   <rom id="mwalkjd" name="Michael Jackson's Moonwalker (Japan) (bootleg of FD1094/8751 317-0157 set)" />
+  <rom id="mwalkk" name="Michael Jackson's Moonwalker (Korean Translation)" />
   <rom id="mwalku" name="Michael Jackson's Moonwalker (US) (FD1094/8751 317-0158)" />
   <rom id="mwalkud" name="Michael Jackson's Moonwalker (US) (bootleg of FD1094/8751 317-0158 set)" />
   <rom id="mwarr" name="Mighty Warriors (24/1)" />
@@ -9373,6 +9644,7 @@
   <rom id="mwskinst" name="Skins Game Tournament Edition" />
   <rom id="mx10exa" name="Philips MX10EXA" />
   <rom id="mx5000" vert="true" name="MX5000" />
+  <rom id="mx5000r" name="MX5000 (version R)" />
   <rom id="mxsqy" name="Mingxing San Que Yi (China, V201CN)" />
   <rom id="myangel" name="Kosodate Quiz My Angel (Japan)" />
   <rom id="myangel2" name="Kosodate Quiz My Angel 2 (Japan)" />
@@ -9520,6 +9792,7 @@
   <rom id="nbajamr4j" name="NBA Rewind 4 Jam (protection hack, v1.2)" />
   <rom id="nbajamre" name="NBA Jam Rewind (Hack, v1.1)" />
   <rom id="nbajamse" name="NBA JAM Special Edition (rev 5.02 4/26/25)" />
+  <rom id="nbajamse502" name="NBA JAM Special Edition (T-Unit, rev 5.02 4/26/25)" />
   <rom id="nbajamt1" name="NBA Jam TE (rev 1.0 01-17-94)" />
   <rom id="nbajamt2" name="NBA Jam TE (rev 2.0 01-28-94)" />
   <rom id="nbajamt3" name="NBA Jam TE (rev 3.0 03-04-94)" />
@@ -9538,6 +9811,7 @@
   <rom id="nbamhtl10" name="NBA Maximum Hangtime (ver L1.0 11/08/96)" />
   <rom id="nbamhtm10" name="NBA Maximum Hangtime (ver M1.0 11/08/96)" />
   <rom id="nbamhtp" name="NBA Maximum Hangtime (ver L0.9 10/30/96)" />
+  <rom id="nbamhtx" name="NBA Super Maximum Hangtime (Custom Rebuild 07/02/26)" />
   <rom id="nbanfl" name="SportStation: NBA Showtime NBA on NBC (ver 2.1, Sep 22 1999) / NFL Blitz 2000 Gold Edition (ver 1.5, Sep 22 1999)" />
   <rom id="nbapbp" name="NBA Play By Play (ver UAB)" />
   <rom id="nbapbpa" name="NBA Play By Play (ver AAB)" />
@@ -9613,6 +9887,7 @@
   <rom id="neo3ddmo" name="NeoGeo 3D! (HB, Demo)" />
   <rom id="neobattl" vert="true" name="SD Gundam Neo Battling (Japan)" />
   <rom id="neobombe" name="Neo Bomberman" />
+  <rom id="neobombek" name="Neo Bomberman (Korean Translation)" />
   <rom id="neocart_bangbead" name="Neo Geo Bangbead CMC42 Cart" />
   <rom id="neocart_boot" name="Neo Geo Bootleg Protected Cart" />
   <rom id="neocart_cmc" name="Neo Geo CMC Cart" />
@@ -9756,6 +10031,7 @@
   <rom id="netlist_core" name="Netlist Core Device" />
   <rom id="netlist_cpu" name="Netlist CPU Device" />
   <rom id="netlist_sound" name="Netlist Sound Device" />
+  <rom id="netmerc" name="Sega NetMerc" />
   <rom id="nettoqc" name="Nettoh Quiz Champion (Japan)" />
   <rom id="netwars" vert="true" name="Net Wars" />
   <rom id="new2001" name="New 2001 (Italy, Ver. 200N)" />
@@ -9798,6 +10074,7 @@
   <rom id="nfb96sec" name="New Fruit Bonus '96 Special Edition (bootleg set 4, v97-3.3c English)" />
   <rom id="nfb96txt" name="New Fruit Bonus '96 Special Edition (v1.22 Texas XT, C2 PCB)" />
   <rom id="nflclsfb" name="NFL Classic Football (US, NCF3 Ver.A.)" />
+  <rom id="nflfoot" name="NFL Football" />
   <rom id="ng_cmc_prot" name="Neo Geo CMC42/CMC40 Protection" />
   <rom id="ng_cthd_prot" name="Neo Geo CTHD Protection (bootleg)" />
   <rom id="ng_fatfury_prot" name="Neo Geo Fatal Fury 2 Protection" />
@@ -9857,6 +10134,7 @@
   <rom id="ninjakun" name="Ninjakun Majou no Bouken" />
   <rom id="ninjamas" name="Ninja Master's - Haoh-ninpo-cho" />
   <rom id="ninjamasha" name="Ninja Master's - Haoh-ninpo-cho (Plus)" />
+  <rom id="ninjamask" name="Ninja Master's - Haoh-ninpo-cho (Korean Translation)" />
   <rom id="ninjaw" name="The Ninja Warriors (World, later version)" />
   <rom id="ninjaw1" name="The Ninja Warriors (World, earlier version)" />
   <rom id="ninjawj" name="The Ninja Warriors (Japan)" />
@@ -9998,7 +10276,10 @@
   <rom id="nwarr" name="Night Warriors: Darkstalkers' Revenge (Europe 950316)" />
   <rom id="nwarra" name="Night Warriors: Darkstalkers' Revenge (Asia 950302)" />
   <rom id="nwarrb" name="Night Warriors: Darkstalkers' Revenge (Brazil 950403)" />
+  <rom id="nwarrex" name="Night Warriors: Darkstalkers' Revenge EX (Hack, USA RC1)" />
+  <rom id="nwarrexj" name="Vampire Hunter: Darkstalkers' Revenge EX (Hack, Japan RC1)" />
   <rom id="nwarrh" name="Night Warriors: Darkstalkers' Revenge (Hispanic 950403)" />
+  <rom id="nwarrre" name="Night Warriors: Darkstalkers' Revenge (Hack, English Restoration RC2)" />
   <rom id="nwarru" name="Night Warriors: Darkstalkers' Revenge (USA 950406)" />
   <rom id="nwarrud" name="Night Warriors: Darkstalkers' Revenge (USA 950406 Phoenix Edition) (bootleg)" />
   <rom id="nxm3301" name="XM-3301TA CD-ROM (New)" />
@@ -10040,6 +10321,7 @@
   <rom id="offtwallc" name="Off the Wall (2-player cocktail)" />
   <rom id="ogonsiro" name="Ougon no Shiro (Japan)" />
   <rom id="ohbakyuun" name="Oh! Bakyuuun (Japan, OB1/VER.A)" />
+  <rom id="ohbakyuunk" name="Oh! Bakyuuun (Korean Translation, OB1/VER.A)" />
   <rom id="ohmygod" name="Oh My God! (Japan)" />
   <rom id="ohpaipee" vert="true" name="Oh! Paipee (Japan 890227)" />
   <rom id="oigas" vert="true" name="Oigas (bootleg)" />
@@ -10072,10 +10354,13 @@
   <rom id="olmandingo" vert="true" name="Olivmandingo (Spanish bootleg of Mandinga on Galaxian hardware, set 1)" />
   <rom id="olym65bj" name="Black Jack (Olympic Games, v5.04, upgrade kit for Wild Card)" />
   <rom id="olysoc92" name="Olympic Soccer '92" />
+  <rom id="olysoc92a" name="Olympic Soccer '92 (set 2)" />
+  <rom id="olysoc92b" name="Olympic Soccer '92 (set 3)" />
   <rom id="omega" vert="true" name="Omega" />
   <rom id="omegaa" vert="true" name="Omega (earlier)" />
   <rom id="omegab" vert="true" name="Omega (bootleg?)" />
   <rom id="omegaf" vert="true" name="Omega Fighter" />
+  <rom id="omegafa" name="Omega Fighter (set 2)" />
   <rom id="omegafs" vert="true" name="Omega Fighter Special" />
   <rom id="omegrace" name="Omega Race (set 1)" />
   <rom id="omegrace2" name="Omega Race (set 2)" />
@@ -10129,12 +10414,21 @@
   <rom id="orleg2" name="Oriental Legend 2 (V104, Oversea)" />
   <rom id="orleg2_101" name="Oriental Legend 2 (V101, Oversea)" />
   <rom id="orleg2_101cn" name="Xiyou Shi E Zhuan 2 (V101, China)" />
+  <rom id="orleg2_101hk" name="Oriental Legend 2 (V101, Hong Kong)" />
   <rom id="orleg2_101jp" name="Saiyuu Shakuyakuden 2 (V101, Japan)" />
+  <rom id="orleg2_101tw" name="Oriental Legend 2 (V101, Taiwan)" />
   <rom id="orleg2_103" name="Oriental Legend 2 (V103, Oversea)" />
   <rom id="orleg2_103cn" name="Xiyou Shi E Zhuan 2 (V103, China)" />
+  <rom id="orleg2_103hk" name="Oriental Legend 2 (V103, Hong Kong)" />
   <rom id="orleg2_103jp" name="Saiyuu Shakuyakuden 2 (V103, Japan)" />
+  <rom id="orleg2_103tw" name="Oriental Legend 2 (V103, Taiwan)" />
   <rom id="orleg2_104cn" name="Xiyou Shi E Zhuan 2 (V104, China)" />
+  <rom id="orleg2_104hk" name="Oriental Legend 2 (V104, Hong Kong)" />
   <rom id="orleg2_104jp" name="Saiyuu Shakuyakuden 2 (V104, Japan)" />
+  <rom id="orleg2_104tw" name="Oriental Legend 2 (V104, Taiwan)" />
+  <rom id="orleg2d" name="Oriental Legend 2 / Xiyou Shi E Zhuan 2 (V104, Decrypted)" />
+  <rom id="orleg2d_101" name="Oriental Legend 2 / Xiyou Shi E Zhuan 2 (V101, Decrypted)" />
+  <rom id="orleg2d_103" name="Oriental Legend 2 / Xiyou Shi E Zhuan 2 (V103, Decrypted)" />
   <rom id="orlegend" name="Oriental Legend / Xiyou Shi E Zhuan (ver. 126)" />
   <rom id="orlegend105k" name="Oriental Legend / Xiyou Shi E Zhuan (ver. 105, Korean Board)" />
   <rom id="orlegend105t" name="Oriental Legend / Xiyou Shi E Zhuan (ver. 105, Taiwanese Board)" />
@@ -10185,6 +10479,7 @@
   <rom id="outfxiesa" name="The Outfoxies (Korea?)" />
   <rom id="outfxiesj" name="The Outfoxies (Japan, OU1)" />
   <rom id="outfxiesja" name="The Outfoxies (Japan, OU1, alternate GFX ROMs)" />
+  <rom id="outfxiesk" name="The Outfoxies (Korean Translation, OU1)" />
   <rom id="outline" vert="true" name="Outline" />
   <rom id="output_latch" name="Output Latch" />
   <rom id="outrun" name="Out Run (sitdown/upright, Rev B)" />
@@ -10198,6 +10493,8 @@
   <rom id="outruneh" name="Out Run (sitdown/upright, Rev B) (Enhanced Edition v2.0.3)" />
   <rom id="outruneha" name="Out Run (sitdown/upright, Rev B) (Enhanced Edition v1.1.0)" />
   <rom id="outrunehb" name="Out Run (sitdown/upright, Rev B) (Enhanced Edition v2.0.2)" />
+  <rom id="outrungb" name="Out Run Gumball Edition (Hack)" />
+  <rom id="outrunm" name="Out Run (sitdown/upright, Rev B) (added music)" />
   <rom id="outrunra" name="Out Run (sitdown/upright, Rev A)" />
   <rom id="outzone" vert="true" name="Out Zone" />
   <rom id="outzonea" vert="true" name="Out Zone (old set)" />
@@ -10215,6 +10512,7 @@
   <rom id="ozmawar2" vert="true" name="Ozma Wars (set 2)" />
   <rom id="ozmawars" vert="true" name="Ozma Wars (set 1)" />
   <rom id="ozmawars2" vert="true" name="Ozma Wars (set 2)" />
+  <rom id="ozmawars3" name="Ozma Wars (set 3)" />
   <rom id="ozmawarsmr" vert="true" name="Ozma Wars (Model Racing bootleg)" />
   <rom id="ozon1" vert="true" name="Ozon I" />
   <rom id="p47" name="P-47: The Phantom Fighter (World)" />
@@ -10292,6 +10590,7 @@
   <rom id="pacplus" vert="true" name="Pac-Man Plus" />
   <rom id="pacslot" name="Pac-Slot" />
   <rom id="pacuman" vert="true" name="Pacu-Man (Spanish bootleg of Puck Man)" />
+  <rom id="pacupacu" name="Pacu Pacu (GlobalHack)" />
   <rom id="paddle2" vert="true" name="Paddle 2 (bootleg on Block hardware)" />
   <rom id="paddlema" vert="true" name="Paddle Mania" />
   <rom id="painter" vert="true" name="Painter (hack of Crush Roller)" />
@@ -10310,6 +10609,8 @@
   <rom id="pana_ju_363" name="Panasonic JU-363 Flexible Disk Drive" />
   <rom id="pana_ju_386" name="Panasonic JU-386 Flexible Disk Drive" />
   <rom id="panasonic_mn63f805mnp" name="Panasonic MN63F805MNP Flash" />
+  <rom id="pandajump" name="Panda Jump (set 1)" />
+  <rom id="pandajump2" name="Panda Jump (set 2)" />
   <rom id="pandoras" vert="true" name="Pandora's Palace" />
   <rom id="pang" name="Pang (World)" />
   <rom id="pang3" name="Pang! 3 (Europe 950601)" />
@@ -10340,6 +10641,7 @@
   <rom id="panic2" vert="true" name="Space Panic (set 2)" />
   <rom id="panic3" vert="true" name="Space Panic (set 3)" />
   <rom id="panic4" vert="true" name="Space Panic (set 4)" />
+  <rom id="panicbl" name="Space Panic (bootleg)" />
   <rom id="panicbom" name="Panic Bomber" />
   <rom id="panicger" vert="true" name="Space Panic (German)" />
   <rom id="panich" vert="true" name="Space Panic (harder)" />
@@ -10353,6 +10655,7 @@
   <rom id="panther_audio" name="Irem M-37B audio (Panther)" />
   <rom id="panzer" name="Panzer (bootleg of Spectar)" />
   <rom id="paperboy" name="Paperboy (rev 3)" />
+  <rom id="paperboyp" name="Paperboy (prototype)" />
   <rom id="paperboyr1" name="Paperboy (rev 1)" />
   <rom id="paperboyr2" name="Paperboy (rev 2)" />
   <rom id="paperbr1" name="Paperboy (rev 1)" />
@@ -10547,6 +10850,7 @@
   <rom id="pdrifta" name="Power Drift (World)" />
   <rom id="pdrifte" name="Power Drift (World, Earlier)" />
   <rom id="pdriftj" name="Power Drift (Japan, Rev C)" />
+  <rom id="pdriftja" name="Power Drift (Japan, Rev A)" />
   <rom id="pdriftjb" name="Power Drift (Japan, Rev B)" />
   <rom id="pdriftl" name="Power Drift - Link Version (Japan, Rev A)" />
   <rom id="peekaboo" name="Peek-a-Boo! (Japan, ver. 1.1)" />
@@ -10555,6 +10859,7 @@
   <rom id="peggle" vert="true" name="Peggle (Joystick, v1.0)" />
   <rom id="pegglet" vert="true" name="Peggle (Trackball, v1.0)" />
   <rom id="penbros" name="Penguin Brothers (Japan)" />
+  <rom id="penbrosk" name="Penguin Brothers (Korean Translation)" />
   <rom id="penfan" name="Penfan Girls - Step1. Mild Mind (set 1)" />
   <rom id="penfana" name="Penfan Girls - Step1. Mild Mind (set 2)" />
   <rom id="pengadvb" name="Penguin Adventure (bootleg of MSX version, encrypted)" />
@@ -10605,6 +10910,7 @@
   <rom id="pgalvip" name="Pocket Gals V.I.P (set 1)" />
   <rom id="pgalvipa" name="Pocket Gals V.I.P (set 2)" />
   <rom id="pgear" name="Powered Gear: Strategic Variant Armor Equipment (Japan 941024)" />
+  <rom id="pgeark" name="Powered Gear: Strategic Variant Armor Equipment (Korean Translation 941024)" />
   <rom id="pgearr1" name="Powered Gear: Strategic Variant Armor Equipment (Japan 940916)" />
   <rom id="pgemeni" name="P-GeMeni (060123)" />
   <rom id="pgm" bios="true" />
@@ -10622,6 +10928,7 @@
   <rom id="phantoma" name="Phantomas (bootleg of Spectar)" />
   <rom id="phelios" vert="true" name="Phelios" />
   <rom id="pheliosj" vert="true" name="Phelios (Japan)" />
+  <rom id="pheliosk" name="Phelios (Korean Translation)" />
   <rom id="phklad" name="Klad / Labyrinth (Photon System)" />
   <rom id="phoenix" vert="true" name="Phoenix (Amstar, set 1)" />
   <rom id="phoenix_sound" name="Phoenix Custom Sound" />
@@ -10840,6 +11147,7 @@
   <rom id="plgirls" vert="true" name="Play Girls" />
   <rom id="plgirls2" vert="true" name="Play Girls 2" />
   <rom id="plgirls2b" vert="true" name="Play Girls 2 (bootleg)" />
+  <rom id="plgirls2j" name="Play Girls 2 (Japan)" />
   <rom id="plotting" name="Plotting (World set 1)" />
   <rom id="plottinga" name="Plotting (World set 2, protected)" />
   <rom id="plottingb" name="Plotting (World set 3, earliest version)" />
@@ -10859,6 +11167,7 @@
   <rom id="pnchmn2" name="Punch Mania 2: Hokuto no Ken (GQA09 JAA)" />
   <rom id="pnchmna" name="Punch Mania: Hokuto no Ken (GQ918 VER. JAB ALT CD)" />
   <rom id="pnickj" name="Pnickies (Japan 940608)" />
+  <rom id="pnicku" name="Pnickies (USA 940608)" />
   <rom id="pnyaa" name="Pochi and Nyaa (Ver 2.02)" />
   <rom id="pnyaaa" name="Pochi and Nyaa (Ver 2.00)" />
   <rom id="pocketrc" name="Pocket Racer (Japan, PKR1/VER.B)" />
@@ -11017,6 +11326,9 @@
   <rom id="powervr2" name="PowerVR 2" />
   <rom id="powj" name="Datsugoku - Prisoners of War (Japan)" />
   <rom id="powrplay" name="Power Play" />
+  <rom id="powsled" name="Power Sled (Slave, Revision A)" />
+  <rom id="powsledm" name="Power Sled (Main, hack of Relay)" />
+  <rom id="powsledr" name="Power Sled (Relay, Revision A)" />
   <rom id="powyak96" name="Jikkyou Powerful Pro Yakyuu '96 (GV017 Japan 1.03)" />
   <rom id="powyakex" name="Jikkyou Pawafuru Puro Yakyu EX (GX802 VER. JAB)" />
   <rom id="ppan" name="Peter Pan (bootleg of Hook)" />
@@ -11088,6 +11400,7 @@
   <rom id="progearj" name="Progear no Arashi (Japan 010117)" />
   <rom id="progearjbl" name="Progear no Arashi (Japan 010117) (decrypted bootleg)" />
   <rom id="progearjd" name="Progear no Arashi (Japan 010117 Phoenix Edition) (bootleg)" />
+  <rom id="progearu" name="Progear (USA 010117)" />
   <rom id="progearud" name="Progear (USA 010117 Phoenix Edition) (bootleg)" />
   <rom id="progolf" vert="true" name="18 Holes Pro Golf (set 1)" />
   <rom id="progolfa" vert="true" name="18 Holes Pro Golf (set 2)" />
@@ -11128,6 +11441,7 @@
   <rom id="pstone" name="Power Stone" />
   <rom id="pstone2" name="Power Stone 2" />
   <rom id="psurge" vert="true" name="Power Surge" />
+  <rom id="psx" name="Sony PlayStation" />
   <rom id="psx_analog_joystick" name="Playstation Analog Joystick" />
   <rom id="psx_controller_port" name="Playstation Controller Port" />
   <rom id="psx_dualshock_pad" name="Playstation Dualshock Pad" />
@@ -11146,6 +11460,7 @@
   <rom id="psychic5j" vert="true" name="Psychic 5 (Japan)" />
   <rom id="psychos" name="Psycho Soldier (US)" />
   <rom id="psychosj" name="Psycho Soldier (Japan)" />
+  <rom id="psychosk" name="Psycho Soldier (Korean Translation)" />
   <rom id="psyforce" name="Psychic Force (Ver 2.4O)" />
   <rom id="psyforcej" name="Psychic Force (Ver 2.4J)" />
   <rom id="psyforcex" name="Psychic Force EX (Ver 2.0J)" />
@@ -11188,10 +11503,12 @@
   <rom id="pulsar" vert="true" name="Pulsar" />
   <rom id="pulstar" name="Pulstar" />
   <rom id="pulstara" name="Pulstar (alternate board)" />
+  <rom id="pulstarae" name="Pulstar Aegis (Hack, v1.0.0)" />
   <rom id="punchita" name="Punch-Out!! (Italian bootleg)" />
   <rom id="punchkid" vert="true" name="Punching Kid (Japan)" />
   <rom id="punchout" name="Punch-Out!! (Rev B)" />
   <rom id="punchouta" name="Punch-Out!! (Rev A)" />
+  <rom id="punchoutah" name="Punch-Out!! (Rev A, harder)" />
   <rom id="punchoutj" name="Punch-Out!! (Japan)" />
   <rom id="punipic" name="The Punisher (bootleg with PIC16C57, set 1)" />
   <rom id="punipic2" name="The Punisher (bootleg with PIC16C57, set 2)" />
@@ -11283,6 +11600,7 @@
   <rom id="pwrinst2" name="Power Instinct 2 (US, Ver. 94.04.08, set 1)" />
   <rom id="pwrinst2a" name="Power Instinct 2 (US, Ver. 94.04.08, set 2)" />
   <rom id="pwrinst2j" name="Gouketsuji Ichizoku 2 (Japan, Ver. 94.04.08)" />
+  <rom id="pwrinst2ja" name="Gouketsuji Ichizoku 2 (Japan, Ver. 94.04.08, set 2)" />
   <rom id="pwrinst2k" name="Power Instinct 2 (Korea, Ver. 94.04.08)" />
   <rom id="pwrkick" name="Power Kick (Japan)" />
   <rom id="px320a" name="PleXCombo PX-320A CD-RW/DVD-ROM Drive" />
@@ -11308,6 +11626,7 @@
   <rom id="qad" name="Quiz &amp; Dragons: Capcom Quiz Game (USA 920701)" />
   <rom id="qadj" name="Quiz and Dragons (Japan 940921)" />
   <rom id="qadjr" name="Quiz &amp; Dragons: Capcom Quiz Game (Japan Resale Ver. 940921)" />
+  <rom id="qadjrk" name="Quiz &amp; Dragons: Capcom Quiz Game (Korean Translation Resale Ver. 940921)" />
   <rom id="qb3" name="QB-3 (prototype)" />
   <rom id="qbeebing" name="Queen Bee Bingo" />
   <rom id="qbert" vert="true" name="Q*bert (US set 1)" />
@@ -11336,12 +11655,14 @@
   <rom id="qmegamis" name="Quiz Aa! Megami-sama ~Tatakau Tsubasa to Tomoni~ (Japan)" />
   <rom id="qmhayaku" name="Quiz-Mahjong Hayaku Yatteyo! (Japan)" />
   <rom id="qndream" name="Quiz Nanairo Dreams: Nijiirochou no Kiseki (Japan 960826)" />
+  <rom id="qndreamk" name="Quiz Nanairo Dreams: Nijiirochou no Kiseki (Korean Translation 960826)" />
   <rom id="qos" name="A Question of Sport (set 1, 39-960-107)" />
   <rom id="qosa" name="A Question of Sport (set 2, 39-960-099)" />
   <rom id="qosb" name="A Question of Sport (set 3, 39-960-089)" />
   <rom id="qrouka" name="Quiz Rouka Ni Tattenasai (Japan, ROM Based)" />
   <rom id="qs1000" name="QS1000" />
   <rom id="qsangoku" name="Quiz Sangokushi (Japan)" />
+  <rom id="qsangokuk" name="Quiz Sangokushi (Korean Translation)" />
   <rom id="qsound" name="QSound" />
   <rom id="qsound_hle" name="QSound (HLE)" />
   <rom id="qsww" name="Quiz Syukudai wo Wasuremashita (Japan, Floppy Based, FD1094 317-0058-08b)" />
@@ -11401,6 +11722,7 @@
   <rom id="quizchqk" name="Quiz Channel Question (Korea, Ver 1.10)" />
   <rom id="quizchql" name="Quiz Channel Question (Taiwan?, Ver 1.23)" />
   <rom id="quizdai2" name="Quiz Meitantei Neo &amp; Geo - Quiz Daisousa Sen part 2 (NGM-042 ~ NGH-042)" />
+  <rom id="quizdai2k" name="Quiz Meitantei Neo &amp; Geo - Quiz Daisousa Sen part 2 (Korean Translation)" />
   <rom id="quizdais" name="Quiz Daisousa Sen - The Last Count Down (NGM-023 ~ NGH-023)" />
   <rom id="quizdaisk" name="Quiz Salibtamjeong - The Last Count Down (Korean localized Quiz Daisousa Sen)" />
   <rom id="quizdna" name="Quiz DNA no Hanran (Japan)" />
@@ -11411,6 +11733,7 @@
   <rom id="quizkofk" name="Quiz King of Fighters (Korea)" />
   <rom id="quizmeku" name="Quiz Mekurumeku Story (Japan, ROM Based)" />
   <rom id="quizmoon" name="Quiz Bishoujo Senshi Sailor Moon - Chiryoku Tairyoku Toki no Un" />
+  <rom id="quizmoonk" name="Quiz Bishoujo Senshi Sailor Moon - Chiryoku Tairyoku Toki no Un (Korean Translation)" />
   <rom id="quizmstr" name="Quizmaster (German)" />
   <rom id="quizo" name="Quiz Olympic (set 1)" />
   <rom id="quizoa" name="Quiz Olympic (set 2)" />
@@ -11626,6 +11949,7 @@
   <rom id="raidersr3" vert="true" name="Raiders (Rev.3)" />
   <rom id="raidrs5t" name="Raiders5 (Japan)" />
   <rom id="raiga" name="Raiga - Strato Fighter (Japan)" />
+  <rom id="raigaa" name="Raiga - Strato Fighter (Japan, set 2)" />
   <rom id="raimais" name="Raimais (World, rev 1)" />
   <rom id="raimaisj" name="Raimais (Japan, rev 1)" />
   <rom id="raimaisjo" name="Raimais (Japan)" />
@@ -11641,6 +11965,7 @@
   <rom id="rallyxeg" vert="true" name="Rally X (Video Game bootleg)" />
   <rom id="rallyxm" name="Rally X (Midway)" />
   <rom id="rallyxmr" name="Rally X (Model Racing bootleg)" />
+  <rom id="rallyxtd" name="Rally-X (Tecnidiver bootleg)" />
   <rom id="ram" name="RAM" />
   <rom id="rambo3" name="Rambo III (Europe)" />
   <rom id="rambo3a" name="Rambo III (US)" />
@@ -11655,12 +11980,15 @@
   <rom id="rampart2pa" name="Rampart (Joystick, smaller ROMs)" />
   <rom id="rampartj" name="Rampart (Japan, Joystick)" />
   <rom id="ramprt2p" name="Rampart (Joystick)" />
+  <rom id="ranggyu" name="Rick Astley - Never Gonna Give You Up (Demo)" />
   <rom id="rangrmsn" name="Ranger Mission" />
   <rom id="raphero" vert="true" name="Rapid Hero (NMK)" />
   <rom id="rapheroa" vert="true" name="Rapid Hero (Media Trading)" />
   <rom id="rapidfir" name="Rapid Fire (v1.1, Build 239)" />
   <rom id="rapidfira" name="Rapid Fire (v1.1, Build 238)" />
   <rom id="rapidfire" name="Rapid Fire (v1.0, Build 236)" />
+  <rom id="rascot" name="Royal Ascot (Japan, terminal?)" />
+  <rom id="rascot2" name="Royal Ascot II" />
   <rom id="rastan" name="Rastan (World Rev 1)" />
   <rom id="rastana" name="Rastan (World)" />
   <rom id="rastanb" name="Rastan (World, earlier code base)" />
@@ -11702,10 +12030,12 @@
   <rom id="rbff2bs" name="Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - The Newcomers (Secret Character, Hack)" />
   <rom id="rbff2h" name="Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - The Newcomers (NGH-2400)" />
   <rom id="rbff2k" name="Real Bout Fatal Fury 2 - The Newcomers (Korean release)" />
+  <rom id="rbff2kr" name="Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - The Newcomers (Korean Translation)" />
   <rom id="rbff2uh" name="Real Bout Fatal Fury 2 - The Newcomers / Real Bout Garou Densetsu 2 - The Newcomers (AES Uncensored Hack)" />
   <rom id="rbffspbs" name="Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special (Boss, Hack)" />
   <rom id="rbffspec" name="Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special" />
   <rom id="rbffspeck" name="Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special (Korean release)" />
+  <rom id="rbffspeckr" name="Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special (Korean Translation)" />
   <rom id="rbffspecuh" name="Real Bout Fatal Fury Special / Real Bout Garou Densetsu Special (AES Uncensored Hack)" />
   <rom id="rbibb" name="Vs. Atari R.B.I. Baseball (set 1)" />
   <rom id="rbibba" name="Vs. Atari R.B.I. Baseball (set 2)" />
@@ -11789,6 +12119,7 @@
   <rom id="redfoxwp2a" vert="true" name="Hong Hu Zhanji II (China, set 2)" />
   <rom id="redhawk" vert="true" name="Red Hawk (USA, Canada &amp; South America)" />
   <rom id="redhawkb" name="Red Hawk (horizontal, bootleg)" />
+  <rom id="redhawkc" name="Red Hawk (China &amp; Hong Kong)" />
   <rom id="redhawke" vert="true" name="Red Hawk (Excellent Co., Ltd)" />
   <rom id="redhawkg" name="Red Hawk (horizontal, Greece)" />
   <rom id="redhawki" name="Red Hawk (horizontal, Italy)" />
@@ -11815,6 +12146,7 @@
   <rom id="relief" name="Relief Pitcher (Rev D, 07 Jun 1992 / 28 May 1992)" />
   <rom id="relief2" name="Relief Pitcher (Rev C, 26 Apr 1992 / 08 Apr 1992)" />
   <rom id="relief3" name="Relief Pitcher (Rev B, 10 Apr 1992 / 08 Apr 1992)" />
+  <rom id="reliefs1" name="Relief Pitcher (System 1, prototype)" />
   <rom id="remote488" name="IEEE-488 Remotizer" />
   <rom id="renaiclb" name="Mahjong Ren-ai Club (Japan)" />
   <rom id="renegade" name="Renegade (US)" />
@@ -11840,6 +12172,7 @@
   <rom id="revlatns" name="Revelations" />
   <rom id="revngr84" vert="true" name="Revenger '84 (newer)" />
   <rom id="revx" name="Revolution X (rev 1.0 6/16/94)" />
+  <rom id="revx1" name="Revolution X (revision 1.0 6/16/94)" />
   <rom id="revxp5" name="Revolution X (prototype, rev 5.0 5/23/94)" />
   <rom id="rezon" name="Rezon" />
   <rom id="rezono" name="Rezon (earlier)" />
@@ -11858,6 +12191,7 @@
   <rom id="rfjetu" vert="true" name="Raiden Fighters Jet (US)" />
   <rom id="ribbit" name="Ribbit!" />
   <rom id="ribbitj" name="Ribbit! (Japan)" />
+  <rom id="rickdangdx" name="Rick Dangerous DX (HB)" />
   <rom id="ridefgtj" name="Riding Fight (Japan)" />
   <rom id="ridefgtu" name="Riding Fight (US)" />
   <rom id="ridger2j" name="Ridge Racer 2 (Rev. RRS1, Japan)" />
@@ -12003,6 +12337,7 @@
   <rom id="robby" name="The Adventures of Robby Roto! - Roto to the Rescue!" />
   <rom id="roboarmy" name="Robo Army" />
   <rom id="roboarmya" name="Robo Army (NGM-032 ~ NGH-032)" />
+  <rom id="roboarmyk" name="Robo Army (Korean Translation)" />
   <rom id="robocop" name="Robocop (World, revision 4)" />
   <rom id="robocop2" name="Robocop 2 (Euro/Asia v0.10)" />
   <rom id="robocop2j" name="Robocop 2 (Japan v0.11)" />
@@ -12012,6 +12347,7 @@
   <rom id="robocopb2" name="Robocop (Red Corporation World bootleg)" />
   <rom id="robocopi" name="Robocop (FMV Demo)" />
   <rom id="robocopj" name="Robocop (Japan)" />
+  <rom id="robocopng" name="Robocop - Neo Geo Conversion (HB, Beta 9)" />
   <rom id="robocopu" name="Robocop (US, revision 1)" />
   <rom id="robocopu0" name="Robocop (US, revision 0)" />
   <rom id="robocopw" name="Robocop (World, revision 3)" />
@@ -12026,6 +12362,7 @@
   <rom id="robotron" name="Robotron: 2084 (Solid Blue label)" />
   <rom id="robotron12" name="Robotron: 2084 (2012 'wave 201 start' hack)" />
   <rom id="robotron87" name="Robotron: 2084 (1987 'shot-in-the-corner' bugfix)" />
+  <rom id="robotronr3" name="Robotron: 2084 (Release 3, prototype)" />
   <rom id="robotrontd" name="Robotron: 2084 (2015 'tie-die V2' hack)" />
   <rom id="robotronun" name="Robotron: 2084 (Unidesa license)" />
   <rom id="robotronyo" name="Robotron: 2084 (Yellow/Orange label)" />
@@ -12095,6 +12432,7 @@
   <rom id="rotdbr" name="Rage of the Dragons (Portuguese edition v2.0, Hack)" />
   <rom id="rotddh" name="Rage of the Dragons (Boss Hack)" />
   <rom id="rotdh" name="Rage of the Dragons (NGH-2640?)" />
+  <rom id="rotdk" name="Rage of the Dragons (Korean Translation)" />
   <rom id="rotr" name="Rise of the Robots (prototype)" />
   <rom id="rotra" name="Rise of the Robots (prototype, older)" />
   <rom id="roughrac" name="Rough Racer (Japan, Floppy Based, FD1094 317-0058-06b)" />
@@ -12152,6 +12490,7 @@
   <rom id="rs232_mouse_hle_wheel" name="Microsoft Serial Mouse with Wheel (HLE)" />
   <rom id="rs232_patch_box" name="RS-232 Patch Box" />
   <rom id="rs232_sync_io" name="RS-232 Synchronous I/O" />
+  <rom id="rselect" name="Royal Selection (Japan, ver. 1.01)" />
   <rom id="rsgun" name="Radiant Silvergun (JUET 980523 V1.000)" />
   <rom id="rshark" vert="true" name="R-Shark (set 1)" />
   <rom id="rshark_rom_tilemap" name="R-Shark ROM Tilemap" />
@@ -12228,6 +12567,7 @@
   <rom id="rygar2" name="Rygar (US set 2)" />
   <rom id="rygar3" name="Rygar (US set 3 Old Version)" />
   <rom id="rygarb" name="Rygar (US, bootleg)" />
+  <rom id="rygarc" name="Argus no Senshi (Hack, Chinese)" />
   <rom id="rygarj" name="Argus no Senshi (Japan set 1)" />
   <rom id="rygarj2" name="Argus no Senshi (Japan set 2)" />
   <rom id="rygark" name="Argus no Senshi (Korean Translation)" />
@@ -12238,6 +12578,7 @@
   <rom id="ryujina" vert="true" name="Ryu Jin (Japan, ET910000A PCB)" />
   <rom id="ryukendn" name="Ninja Ryukenden (Japan, set 1)" />
   <rom id="ryukendna" name="Ninja Ryukenden (Japan, set 2)" />
+  <rom id="ryukendnb" name="Ninja Ryukenden (Japan, set 3)" />
   <rom id="ryukobou" name="Mahjong Ryukobou (Japan, V030J)" />
   <rom id="ryukyu" name="RyuKyu (Rev A, Japan) (FD1094 317-5023A)" />
   <rom id="ryukyua" name="RyuKyu (Japan) (FD1094 317-5023)" />
@@ -12294,6 +12635,7 @@
   <rom id="sabotenb" name="Saboten Bombers (set 1)" />
   <rom id="sabotenba" name="Saboten Bombers (set 2)" />
   <rom id="sabotnba" name="Saboten Bombers (set 2)" />
+  <rom id="sackids" name="Soreyuke Anpanman Crayon Kids (J 001026 V1.000)" />
   <rom id="sad8852" name="SAD8852 IBM mainframe terminal adapter" />
   <rom id="sadari" name="Sadari (Japan, NTC license)" />
   <rom id="safari" name="Safari (set 1)" />
@@ -12301,26 +12643,35 @@
   <rom id="safarir" vert="true" name="Safari Rally (World)" />
   <rom id="safarirj" vert="true" name="Safari Rally (Japan)" />
   <rom id="sagaia" name="Sagaia (dual screen) (World)" />
+  <rom id="sailmndf" name="Pretty Soldier Sailor Moon (Apex Infinity, Hack)" />
   <rom id="sailmnee" name="Bishoujo Senshi Sailor Moon (Enhanced Edition v5 Final, Hack)" />
+  <rom id="sailmnhx" name="Bishoujo Senshi Sailor Moon (Crescent Fantasy, Hack)" />
   <rom id="sailmnhy" name="Bishoujo Senshi Sailor Moon (Black Moon, Hack)" />
   <rom id="sailmnkf" name="Bishoujo Senshi Sailor Moon (Korea-France, Hack)" />
+  <rom id="sailmnopt" name="Bishoujo Senshi Sailor Moon (Optimised, Hack)" />
   <rom id="sailmnsl" name="Bishoujo Senshi Sailor Moon (10-Lo, Hack)" />
+  <rom id="sailmnwx" name="Pretty Soldier Sailor Moon (Infinite, Hack)" />
   <rom id="sailmnxy" name="Bishoujo Senshi Sailor Moon (New Moon, Hack)" />
+  <rom id="sailmnxys" name="Bishoujo Senshi Sailor Moon (New Moon Super, Hack)" />
   <rom id="sailmnyg" name="Pretty Soldier Sailor Moon (Moonlight, Hack)" />
   <rom id="sailmnyh" name="Bishoujo Senshi Sailor Moon (Optimised, Hack)" />
   <rom id="sailmnyy" name="Bishoujo Senshi Sailor Moon (Serena Tsukino, Hack)" />
+  <rom id="sailmnzy" name="Bishoujo Senshi Sailor Moon (Eternal End, Hack)" />
   <rom id="sailormn" name="Pretty Soldier Sailor Moon (Version 95/03/22B, Europe)" />
+  <rom id="sailormne" name="Pretty Soldier Sailor Moon (Version 95/03/22B, Europe)" />
   <rom id="sailormnffj" name="Pretty Soldier Sailor Moon (Fighting For Justice, Hack)" />
   <rom id="sailormnh" name="Bishoujo Senshi Sailor Moon (Version 95/03/22B, Hong Kong)" />
   <rom id="sailormnj" name="Bishoujo Senshi Sailor Moon (Version 95/03/22B, Japan)" />
   <rom id="sailormnk" name="Pretty Soldier Sailor Moon (Version 95/03/22B, Korea)" />
   <rom id="sailormnn" name="Pretty Soldier Sailor Moon (Version 95/03/22, Europe)" />
+  <rom id="sailormnne" name="Pretty Soldier Sailor Moon (Version 95/03/22, Europe)" />
   <rom id="sailormnnh" name="Bishoujo Senshi Sailor Moon (Version 95/03/22, Hong Kong)" />
   <rom id="sailormnnj" name="Bishoujo Senshi Sailor Moon (Version 95/03/22, Japan)" />
   <rom id="sailormnnk" name="Pretty Soldier Sailor Moon (Version 95/03/22, Korea)" />
   <rom id="sailormnnt" name="Bishoujo Senshi Sailor Moon (Version 95/03/22, Taiwan)" />
   <rom id="sailormnnu" name="Pretty Soldier Sailor Moon (Version 95/03/22, USA)" />
   <rom id="sailormno" name="Pretty Soldier Sailor Moon (Version 95/03/21, Europe)" />
+  <rom id="sailormnoe" name="Pretty Soldier Sailor Moon (Version 95/03/21, Europe)" />
   <rom id="sailormnoh" name="Bishoujo Senshi Sailor Moon (Version 95/03/21, Hong Kong)" />
   <rom id="sailormnoj" name="Bishoujo Senshi Sailor Moon (Version 95/03/21, Japan)" />
   <rom id="sailormnok" name="Pretty Soldier Sailor Moon (Version 95/03/21, Korea)" />
@@ -12338,6 +12689,7 @@
   <rom id="saiyugou" name="Sai Yu Gou Ma Roku (Japan)" />
   <rom id="saiyugoub1" name="Sai Yu Gou Ma Roku (Japan bootleg 1)" />
   <rom id="saiyugoub2" name="Sai Yu Gou Ma Roku (Japan bootleg 2)" />
+  <rom id="saiyugouk" name="Sai Yu Gou Ma Roku (Korean Translation)" />
   <rom id="saiyukip" name="Slot Poker Saiyuki (Japan)" />
   <rom id="saklove" name="Ying Hua Lian 2.0 (China, Ver. 1.02)" />
   <rom id="saladue" name="Sala Due (Version 3.04)" />
@@ -12371,9 +12723,11 @@
   <rom id="samsh5fd" name="Samurai Shodown V / Samurai Spirits Zero (Fully Decrypted)" />
   <rom id="samsh5fe" name="Samurai Shodown V Special / Samurai Spirits Zero Special (NGM-272) (NGH-272) (Final Edition, location test version)" />
   <rom id="samsh5pf" name="Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (bootleg, hack)" />
+  <rom id="samsh5pfk" name="Samurai Shodown V Perfect / Samurai Spirits Zero Perfect (Korean Translation)" />
   <rom id="samsh5sp" name="Samurai Shodown V Special / Samurai Spirits Zero Special (NGM-2720)" />
   <rom id="samsh5sph" name="Samurai Shodown V Special / Samurai Spirits Zero Special (NGH-2720, 2nd release, less censored)" />
   <rom id="samsh5spho" name="Samurai Shodown V Special / Samurai Spirits Zero Special (NGH-2720, 1st release, censored)" />
+  <rom id="samsh5spk" name="Samurai Shodown V Special / Samurai Spirits Zero Special (Korean Translation)" />
   <rom id="samsh5spuh" name="Samurai Shodown V Special / Samurai Spirits Zero Special (AES Uncensored Hack)" />
   <rom id="samsho" name="Samurai Shodown / Samurai Spirits (NGM-045)" />
   <rom id="samsho2" name="Samurai Shodown II / Shin Samurai Spirits - Haohmaru Jigokuhen (NGM-063 ~ NGH-063)" />
@@ -12450,6 +12804,7 @@
   <rom id="saturn_segatap" name="saturn_segatap_device" />
   <rom id="saturn_track" name="Sega Saturn Pointing Controller / Trackball" />
   <rom id="saturnzi" vert="true" name="Saturn" />
+  <rom id="saurnfrnt" name="Saurian Front (proto v5.0 8/07/90)" />
   <rom id="sauro" name="Sauro (set 1)" />
   <rom id="sauroa" name="Sauro (set 2)" />
   <rom id="saurob" name="Sauro (set 3)" />
@@ -12502,6 +12857,7 @@
   <rom id="sbomber" vert="true" name="Space Bomber (ver. B)" />
   <rom id="sbombera" vert="true" name="Space Bomber" />
   <rom id="sbomberb" vert="true" name="Space Bomber (ver. B)" />
+  <rom id="sbosco" name="Super Bosconian (Hack)" />
   <rom id="sbowling" vert="true" name="Strike Bowling" />
   <rom id="sbp" name="Super Bubble Pop" />
   <rom id="sbrkout" vert="true" name="Super Breakout (rev 04)" />
@@ -12793,10 +13149,13 @@
   <rom id="sengokmj" name="Sengoku Mahjong (Japan)" />
   <rom id="sengoku" name="Sengoku / Sengoku Denshou (NGM-017 ~ NGH-017)" />
   <rom id="sengoku2" name="Sengoku 2 / Sengoku Denshou 2" />
+  <rom id="sengoku2rb" name="Sengoku 2 / Sengoku Denshou 2 (Hack, Red Blood v1.18)" />
   <rom id="sengoku3" name="Sengoku 3 / Sengoku Densho 2001 (set 1)" />
   <rom id="sengoku3a" name="Sengoku 3 / Sengoku Densho 2001 (set 2)" />
+  <rom id="sengoku3k" name="Sengoku 3 / Sengoku Densho 2001 (Korean Translation)" />
   <rom id="sengoku3s" name="Sengoku 3 / Sengoku Densho 2001 (Evolution 1.0, FCHT hack)" />
   <rom id="sengokuh" name="Sengoku / Sengoku Denshou (NGH-017, US)" />
+  <rom id="sengokuk" name="Sengoku / Sengoku Denshou (Korean Translation)" />
   <rom id="senjyo" vert="true" name="Senjyo" />
   <rom id="senknow" name="Sen-Know (Japan)" />
   <rom id="senko" name="Senko no Ronde (Japan, Rev A) (GDL-0030A)" />
@@ -12822,6 +13181,7 @@
   <rom id="sexygal" name="Sexy Gal (Japan 850501 SXG 1-00)" />
   <rom id="sexyparo" name="Sexy Parodius (ver JAA)" />
   <rom id="sexyparoa" name="Sexy Parodius (ver AAA)" />
+  <rom id="sexyparoebl" name="Sexy Parodius (ver EAA, bootleg)" />
   <rom id="sf" name="Street Fighter (US, set 1)" />
   <rom id="sf1" name="Street Fighter (World)" />
   <rom id="sf1jp" name="Street Fighter (Japan)" />
@@ -12855,6 +13215,7 @@
   <rom id="sf2b4" name="Street Fighter II: The World Warrior (bootleg, set 4)" />
   <rom id="sf2b5" name="Street Fighter II: The World Warrior (bootleg, earliest, set 5)" />
   <rom id="sf2bhh" name="Street Fighter II': Champion Edition (Hung Hsi, bootleg)" />
+  <rom id="sf2bs" name="Street Fighter II': BONUS STAGE (Hack)" />
   <rom id="sf2ce" name="Street Fighter II': Champion Edition (World 920513)" />
   <rom id="sf2ceb" name="Street Fighter II': Champion Edition (Playmark bootleg, set 1)" />
   <rom id="sf2ceb2" name="Street Fighter II': Champion Edition (bootleg, set 1)" />
@@ -12871,12 +13232,14 @@
   <rom id="sf2ceeab3" name="Street Fighter II': Champion Edition (bootleg, World 920313, set 3)" />
   <rom id="sf2ceeabl" name="Street Fighter II': Champion Edition (bootleg, World 920313, set 1)" />
   <rom id="sf2ceec" name="Street Fighter II': Champion Edition (World 920803)" />
+  <rom id="sf2ceh" name="Street Fighter II': Champion Edition (Hispanic 990804, hack)" />
   <rom id="sf2cej" name="Street Fighter II': Champion Edition (Japan 920513)" />
   <rom id="sf2ceja" name="Street Fighter II': Champion Edition (Japan 920322)" />
   <rom id="sf2cejab2" name="Street Fighter II': Champion Edition (bootleg, Japan 920322, set 2)" />
   <rom id="sf2cejabl" name="Street Fighter II': Champion Edition (bootleg, Japan 920322, set 1)" />
   <rom id="sf2cejb" name="Street Fighter II': Champion Edition (Japan 920513)" />
   <rom id="sf2cejc" name="Street Fighter II': Champion Edition (Japan 920803)" />
+  <rom id="sf2cek" name="Street Fighter II': Champion Edition (Korean Translation 920513)" />
   <rom id="sf2cems6a" name="Street Fighter II': Champion Edition (Mstreet-6, bootleg, set 1)" />
   <rom id="sf2cems6b" name="Street Fighter II': Champion Edition (Mstreet-6, bootleg, set 2)" />
   <rom id="sf2cems6c" name="Street Fighter II': Champion Edition (Mstreet-6, bootleg, set 3)" />
@@ -12895,6 +13258,7 @@
   <rom id="sf2ceuc" name="Street Fighter II': Champion Edition (USA 920803)" />
   <rom id="sf2ceucbl" name="Street Fighter II': Champion Edition (bootleg, USA 920803)" />
   <rom id="sf2ceupl" name="Street Fighter II': Champion Edition (Japan 920322, UPL bootleg?)" />
+  <rom id="sf2cre" name="Street Fighter II': Champion Re-Edit (Hack, v0.32)" />
   <rom id="sf2dkot2" name="Street Fighter II': Champion Edition (Double K.O. Turbo II, bootleg)" />
   <rom id="sf2dongb" name="Street Fighter II': Champion Edition (Dongfang Bubai protection, bootleg)" />
   <rom id="sf2ea" name="Street Fighter II: The World Warrior (World 910204)" />
@@ -12913,8 +13277,10 @@
   <rom id="sf2hfj" name="Street Fighter II' Turbo: Hyper Fighting (Japan 921209)" />
   <rom id="sf2hfjb" name="Street Fighter II' Turbo: Hyper Fighting (bootleg, set 1)" />
   <rom id="sf2hfjb2" name="Street Fighter II' Turbo: Hyper Fighting (bootleg, set 2)" />
+  <rom id="sf2hfk" name="Street Fighter II': Hyper Fighting (Korean Translation 921209)" />
   <rom id="sf2hfsce" name="Street Fighter II': Hyper Fighting (Sr. SF Champion Edition v1.4, Hack)" />
   <rom id="sf2hfu" name="Street Fighter II': Hyper Fighting (USA 921209)" />
+  <rom id="sf2hfub" name="Street Fighter II': Hyper Fighting (bootleg, set 3)" />
   <rom id="sf2j" name="Street Fighter II: The World Warrior (Japan 911210, CPS-B-13)" />
   <rom id="sf2j17" name="Street Fighter II: The World Warrior (Japan 911210, CPS-B-17)" />
   <rom id="sf2ja" name="Street Fighter II: The World Warrior (Japan 910214)" />
@@ -12923,9 +13289,11 @@
   <rom id="sf2jh" name="Street Fighter II: The World Warrior (Japan 910522)" />
   <rom id="sf2jl" name="Street Fighter II: The World Warrior (Japan 920312)" />
   <rom id="sf2jla" name="Street Fighter II: The World Warrior (Japan 911210, Rev. L)" />
+  <rom id="sf2k" name="Street Fighter II: The World Warrior (Korean Translation 910522)" />
   <rom id="sf2koryu" name="Street Fighter II': Champion Edition (Xiang Long, Chinese bootleg, set 1)" />
   <rom id="sf2koryu2" name="Street Fighter II': Champion Edition (Xiang Long, Chinese bootleg, set 2)" />
   <rom id="sf2koryu3" name="Street Fighter II': Champion Edition (Xiang Long, Chinese bootleg, set 3)" />
+  <rom id="sf2koryua" name="Street Fighter II': Champion Edition (Xiang Long, Chinese bootleg, set 1, alternate dump)" />
   <rom id="sf2level" name="Street Fighter II': Champion Edition (bootleg with level selection)" />
   <rom id="sf2ly" name="Street Fighter II: The World Warrior (with bosses like Champion Edition, Japan 910522, CPS-B-11)" />
   <rom id="sf2m1" name="Street Fighter II': Champion Edition (M1, bootleg)" />
@@ -12943,6 +13311,7 @@
   <rom id="sf2mdta" name="Street Fighter II': Magic Delta Turbo (bootleg, set 2)" />
   <rom id="sf2mdtb" name="Street Fighter II': Magic Delta Turbo (bootleg, set 3)" />
   <rom id="sf2mdtc" name="Street Fighter II': Magic Delta Turbo (bootleg, set 4)" />
+  <rom id="sf2me" name="Street Fighter II Mix (v1.8, Easy Mode hack)" />
   <rom id="sf2mega" name="Street Fighter II': Champion Edition (Mega Co, bootleg, set 1)" />
   <rom id="sf2mega2" name="Street Fighter II': Champion Edition (Mega Co, bootleg, set 2)" />
   <rom id="sf2mix" name="Street Fighter II Mix (v1.4)" />
@@ -12973,8 +13342,11 @@
   <rom id="sf2thndr2" name="Street Fighter II: The World Warrior (Thunder Edition, bootleg, set 2)" />
   <rom id="sf2tj" name="Street Fighter II' Turbo: Hyper Fighting (Japan 921209)" />
   <rom id="sf2tlona" name="Street Fighter II': Champion Edition (Tu Long, Chinese bootleg, set 1)" />
+  <rom id="sf2tlona2" name="Street Fighter II': Champion Edition (Tu Long, Chinese bootleg, set 1, alternate dump)" />
   <rom id="sf2tlonb" name="Street Fighter II': Champion Edition (Tu Long, Chinese bootleg, set 2)" />
+  <rom id="sf2tlonb2" name="Street Fighter II': Champion Edition (Tu Long, Chinese bootleg, set 2, alternate dump)" />
   <rom id="sf2tlonc" name="Street Fighter II': Champion Edition (Tu Long, Chinese bootleg, set 3)" />
+  <rom id="sf2tlonc2" name="Street Fighter II': Champion Edition (Tu Long, Chinese bootleg, set 3, alternate dump)" />
   <rom id="sf2ua" name="Street Fighter II: The World Warrior (USA 910206)" />
   <rom id="sf2ub" name="Street Fighter II: The World Warrior (USA 910214)" />
   <rom id="sf2uc" name="Street Fighter II: The World Warrior (USA 910306)" />
@@ -12993,6 +13365,10 @@
   <rom id="sf2yyc2" name="Street Fighter II': Champion Edition (YYC, bootleg, set 2)" />
   <rom id="sfa" name="Street Fighter Alpha: Warriors' Dreams (Europe 950727)" />
   <rom id="sfa2" name="Street Fighter Alpha 2 (Europe 960229)" />
+  <rom id="sfa2ds" name="Street Fighter Alpha 2 Dash (Europe, PS2 Backport RC10)" />
+  <rom id="sfa2ex" name="Street Fighter Alpha 2 EX (Hack, USA RC6)" />
+  <rom id="sfa2gl" name="Street Fighter Alpha 2 Gold (USA, PS2 Backport RC10)" />
+  <rom id="sfa2re" name="Street Fighter Alpha 2 Restoration (Hack, USA RC2)" />
   <rom id="sfa2u" name="Street Fighter Alpha 2 (USA 960430)" />
   <rom id="sfa2uhc" name="Street Fighter Alpha 2 - Unlock Hidden Characters (Hack By Yumeji)" />
   <rom id="sfa2ultra" name="Street Fighter Alpha 2 Ultra (Beta)" />
@@ -13003,18 +13379,23 @@
   <rom id="sfa3ce" name="Street Fighter Alpha 3: Challenger's Edition" />
   <rom id="sfa3h" name="Street Fighter Alpha 3 (Hispanic 980904)" />
   <rom id="sfa3hr1" name="Street Fighter Alpha 3 (Hispanic 980629)" />
+  <rom id="sfa3max" name="Street Fighter Alpha 3 MAX (Hack, USA RC3)" />
+  <rom id="sfa3re" name="Street Fighter Alpha 3 Restoration (Hack, USA RC8)" />
   <rom id="sfa3sp2" name="Street Fighter Alpha 3 (Hidden Character Full Version Fix ver. 2009-09-27, Hack)" />
   <rom id="sfa3u" name="Street Fighter Alpha 3 (USA 980904)" />
   <rom id="sfa3ud" name="Street Fighter Alpha 3 (USA 980904 Phoenix Edition) (bootleg)" />
+  <rom id="sfa3up" name="Street Fighter Alpha 3 Upper (Hack, USA RC6)" />
   <rom id="sfa3ur1" name="Street Fighter Alpha 3 (USA 980629)" />
   <rom id="sfa3us" name="Street Fighter Alpha 3 (USA 980616, SAMPLE Version)" />
   <rom id="sfa3xl" name="Street Fighter Alpha 3: Xiang Long Edition (Hack by pipi899, Ver.2009-05-10)" />
   <rom id="sfach" name="Street Fighter Alpha: Warriors' Dreams (CPS Changer, Publicity USA 950727)" />
   <rom id="sfad" name="Street Fighter Alpha: Warriors' Dreams (Europe 950727 Phoenix Edition) (bootleg)" />
+  <rom id="sfaex" name="Street Fighter Alpha EX: Warriors' Dreams (Hack, USA RC5)" />
   <rom id="sfan" name="Street Fighter (World, pneumatic buttons)" />
   <rom id="sfar1" name="Street Fighter Alpha: Warriors' Dreams (Europe 950718)" />
   <rom id="sfar2" name="Street Fighter Alpha: Warriors' Dreams (Europe 950627)" />
   <rom id="sfar3" name="Street Fighter Alpha: Warriors' Dreams (Europe 950605)" />
+  <rom id="sfare" name="Street Fighter Alpha: Warriors' Dreams Restoration (Hack, USA RC2)" />
   <rom id="sfau" name="Street Fighter Alpha: Warriors' Dreams (USA 950627)" />
   <rom id="sfaud" name="Street Fighter Alpha: Warriors' Dreams (USA 950727 Phoenix Edition) (bootleg)" />
   <rom id="sfbonus" name="Skill Fruit Bonus (Version 1.9R, set 1)" />
@@ -13049,19 +13430,25 @@
   <rom id="sfight" name="Sonic the Fighters (Japan)" />
   <rom id="sfiii" name="Street Fighter III: New Generation (Europe 970204)" />
   <rom id="sfiii2" name="Street Fighter III 2nd Impact: Giant Attack (USA 970930)" />
+  <rom id="sfiii2a" name="Street Fighter III 2nd Impact: Giant Attack (Asia 970930)" />
   <rom id="sfiii2bh" name="Street Fighter III 2nd Impact: Giant Attack (Boss Hack)" />
   <rom id="sfiii2h" name="Street Fighter III 2nd Impact: Giant Attack (Hispanic 970930)" />
   <rom id="sfiii2j" name="Street Fighter III 2nd Impact: Giant Attack (Japan 970930)" />
+  <rom id="sfiii2k" name="Street Fighter III 2nd Impact: Giant Attack (Korean Translation 970930)" />
   <rom id="sfiii2n" name="Street Fighter III 2nd Impact: Giant Attack (Asia 970930, NO CD)" />
   <rom id="sfiii3" name="Street Fighter III 3rd Strike: Fight for the Future (Europe 990608)" />
   <rom id="sfiii3bh" name="Street Fighter III 3rd Strike: Fight for the Future (Boss Hack)" />
   <rom id="sfiii3j" name="Street Fighter III 3rd Strike: Fight for the Future (Japan 990608)" />
   <rom id="sfiii3jr1" name="Street Fighter III 3rd Strike: Fight for the Future (Japan 990512)" />
+  <rom id="sfiii3k" name="Street Fighter III 3rd Strike: Fight for the Future (Korean Translation 990608)" />
   <rom id="sfiii3n" name="Street Fighter III 3rd Strike: Fight for the Future (Japan 990608, NO CD)" />
   <rom id="sfiii3na" name="Street Fighter III 3rd Strike: Fight for the Future (Asia 990608, NO CD)" />
   <rom id="sfiii3nar1" name="Street Fighter III 3rd Strike: Fight for the Future (Asia 990512, NO CD)" />
   <rom id="sfiii3nr1" name="Street Fighter III 3rd Strike: Fight for the Future (Japan 990512, NO CD)" />
+  <rom id="sfiii3p" name="Street Fighter III 3rd Strike Plus: Fight for the Future (Hack, v0.34.53)" />
   <rom id="sfiii3r1" name="Street Fighter III 3rd Strike: Fight for the Future (Europe 990512)" />
+  <rom id="sfiii3tag" name="Street Fighter III 3rd Strike: Fight for the Future (Hack, Tag v4.3)" />
+  <rom id="sfiii3tag6p" name="Street Fighter III 3rd Strike: Fight for the Future (Hack, Tag 6 Players, v4.3)" />
   <rom id="sfiii3th" name="Street Fighter III 3rd Strike: Fight for the Future | re:THIRD update" />
   <rom id="sfiii3u" name="Street Fighter III 3rd Strike: Fight for the Future (USA 990608)" />
   <rom id="sfiii3ur1" name="Street Fighter III 3rd Strike: Fight for the Future (USA 990512)" />
@@ -13072,6 +13459,7 @@
   <rom id="sfiiibh" name="Street Fighter III: New Generation (Boss Hack)" />
   <rom id="sfiiih" name="Street Fighter III: New Generation (Hispanic 970204)" />
   <rom id="sfiiij" name="Street Fighter III: New Generation (Japan 970204)" />
+  <rom id="sfiiik" name="Street Fighter III: New Generation (Korean Translation 970204)" />
   <rom id="sfiiin" name="Street Fighter III: New Generation (Asia 970204, NO CD, BIOS set 1)" />
   <rom id="sfiiina" name="Street Fighter III: New Generation (Asia 970204, NO CD, BIOS set 2)" />
   <rom id="sfiiiu" name="Street Fighter III: New Generation (USA 970204)" />
@@ -13080,6 +13468,7 @@
   <rom id="sfj" name="Street Fighter (Japan) (protected)" />
   <rom id="sfjan" name="Street Fighter (Japan, pneumatic buttons)" />
   <rom id="sfjbl" name="Street Fighter (Japan, bootleg)" />
+  <rom id="sfk" name="Street Fighter (Korean Translation, set 1)" />
   <rom id="sfkick" vert="true" name="Super Free Kick (set 1)" />
   <rom id="sfkicka" vert="true" name="Super Free Kick (set 2)" />
   <rom id="sflush" vert="true" name="Straight Flush" />
@@ -13121,29 +13510,41 @@
   <rom id="sfz2al" name="Street Fighter Zero 2 Alpha (Asia 960826)" />
   <rom id="sfz2alb" name="Street Fighter Zero 2 Alpha (Brazil 960813)" />
   <rom id="sfz2ald" name="Street Fighter Zero 2 Alpha (Asia 960826 Phoenix Edition) (bootleg)" />
+  <rom id="sfz2aldash" name="Street Fighter Zero 2 Alpha Dash / Gold (Hack, v1.2.2)" />
   <rom id="sfz2alh" name="Street Fighter Zero 2 Alpha (Hispanic 960813)" />
   <rom id="sfz2alj" name="Street Fighter Zero 2 Alpha (Japan 960805)" />
   <rom id="sfz2alk" name="Street Fighter Zero 2 Alpha (Korean Translation 960805)" />
   <rom id="sfz2alr1" name="Street Fighter Zero 2 Alpha (Asia 960805)" />
+  <rom id="sfz2alre" name="Street Fighter Zero 2 Alpha (Hack, English Restoration RC2)" />
   <rom id="sfz2b" name="Street Fighter Zero 2 (Brazil 960531)" />
   <rom id="sfz2br1" name="Street Fighter Zero 2 (Brazil 960304)" />
+  <rom id="sfz2dsa" name="Street Fighter Zero 2 Dash (Asia, PS2 Backport RC10)" />
+  <rom id="sfz2dsj" name="Street Fighter Zero 2 Dash (Japan, PS2 Backport RC10)" />
+  <rom id="sfz2exj" name="Street Fighter Zero 2 EX (Hack, Japan RC6)" />
   <rom id="sfz2h" name="Street Fighter Zero 2 (Hispanic 960304)" />
   <rom id="sfz2j" name="Street Fighter Zero 2 (Japan 960430)" />
   <rom id="sfz2jd" name="Street Fighter Zero 2 (Japan 960227 Phoenix Edition) (bootleg)" />
   <rom id="sfz2jr1" name="Street Fighter Zero 2 (Japan 960227)" />
   <rom id="sfz2k" name="Street Fighter Zero 2 (Korean Translation 960430)" />
   <rom id="sfz2n" name="Street Fighter Zero 2 (Oceania 960229)" />
+  <rom id="sfz2rea" name="Street Fighter Zero 2 Restoration (Hack, Asia RC2)" />
+  <rom id="sfz2rej" name="Street Fighter Zero 2 Restoration (Hack, Japan RC1)" />
   <rom id="sfz3a" name="Street Fighter Zero 3 (Asia 980904)" />
   <rom id="sfz3ar1" name="Street Fighter Zero 3 (Asia 980701)" />
+  <rom id="sfz3dup" name="Street Fighter Zero 3 Double Upper (Hack, Japan RC3)" />
   <rom id="sfz3j" name="Street Fighter Zero 3 (Japan 980904)" />
   <rom id="sfz3jr1" name="Street Fighter Zero 3 (Japan 980727)" />
   <rom id="sfz3jr2" name="Street Fighter Zero 3 (Japan 980629)" />
   <rom id="sfz3jr2d" name="Street Fighter Zero 3 (Japan 980629 Phoenix Edition) (bootleg)" />
+  <rom id="sfz3k" name="Street Fighter Zero 3 (Korean Translation 980904)" />
   <rom id="sfz3mix" name="Street Fighter Zero 3 Mix v0.31" />
   <rom id="sfz3mix13" name="Street Fighter Zero 3 Mix v0.13" />
+  <rom id="sfz3rej" name="Street Fighter Zero 3 Restoration (Hack, Japan RC8)" />
   <rom id="sfz3te" name="Street Fighter Zero 3: Training Edition v1.2 (Japan 980629)" />
   <rom id="sfz3ugd" name="Street Fighter Zero 3 Upper (Japan) (GDL-0002)" />
+  <rom id="sfz3up" name="Street Fighter Zero 3 Upper (Hack, Japan RC6)" />
   <rom id="sfza" name="Street Fighter Zero (Asia 950627)" />
+  <rom id="sfzach" name="Street Fighter Zero (CPS Changer, Asia 950925)" />
   <rom id="sfzar1" name="Street Fighter Zero (Asia 950605)" />
   <rom id="sfzb" name="Street Fighter Zero (Brazil 951109)" />
   <rom id="sfzbch" name="Street Fighter Zero (CPS Changer, Brazil 950727)" />
@@ -13151,12 +13552,18 @@
   <rom id="sfzch" name="Street Fighter Zero (CPS Changer, Japan 951020)" />
   <rom id="sfzcha" name="Street Fighter Zero (CPS Changer, Japan 040820)" />
   <rom id="sfzchk" name="Street Fighter Zero (CPS Changer, Korean Translation 951020)" />
+  <rom id="sfzech" name="Street Fighter Zero (CPS Changer, Europe 950727)" />
+  <rom id="sfzexa" name="Street Fighter Zero EX (Hack, Asia RC5)" />
+  <rom id="sfzexj" name="Street Fighter Zero EX (Hack, Japan RC5)" />
   <rom id="sfzh" name="Street Fighter Zero (Hispanic 950718)" />
+  <rom id="sfzhch" name="Street Fighter Zero (CPS Changer, Hispanic 950727)" />
   <rom id="sfzhr1" name="Street Fighter Zero (Hispanic 950627)" />
   <rom id="sfzj" name="Street Fighter Zero (Japan 950727)" />
   <rom id="sfzjr1" name="Street Fighter Zero (Japan 950627)" />
   <rom id="sfzjr2" name="Street Fighter Zero (Japan 950605)" />
   <rom id="sfzk" name="Street Fighter Zero (Korean Translation 950727)" />
+  <rom id="sfzrea" name="Street Fighter Zero Restoration (Hack, Asia RC2)" />
+  <rom id="sfzrej" name="Street Fighter Zero Restoration (Hack, Japan RC2)" />
   <rom id="sg2j" name="Star Gladiator 2 (JAPAN 980316)" />
   <rom id="sgalwars" name="Super Galactic Wars (bootleg of Galaxian)" />
   <rom id="sgemf" name="Super Gem Fighter: Mini Mix (USA 970904)" />
@@ -13207,6 +13614,7 @@
   <rom id="shadfrcej" name="Shadow Force - Henshin Ninja (Japan, Version 2)" />
   <rom id="shadfrceu" name="Shadow Force (US, Version 2)" />
   <rom id="shadowld" name="Shadowland (YD3)" />
+  <rom id="shadowlf" name="Shadow League Fighting (HB, v3)" />
   <rom id="shadoww" name="Shadow Warriors (World, set 1)" />
   <rom id="shadowwa" name="Shadow Warriors (World, set 2)" />
   <rom id="shaktam" name="Shakatto Tambourine (Rev B) (GDS-0002B)" />
@@ -13270,6 +13678,7 @@
   <rom id="shikigama" name="Shikigami no Shiro - internal build (V1.02J 2001/09/27 18:45)" />
   <rom id="shimpacp" name="Super High Impact (prototype, rev 5.0 09-15-91)" />
   <rom id="shimpact" name="Super High Impact (rev LA1 09/30/91)" />
+  <rom id="shimpactl1" name="Super High Impact (rev LA1 09/30/91)" />
   <rom id="shimpactp4" name="Super High Impact (prototype, proto 4.0 09/10/91)" />
   <rom id="shimpactp5" name="Super High Impact (prototype, proto 5.0 09/15/91)" />
   <rom id="shimpactp6" name="Super High Impact (prototype, proto 6.0 09/23/91)" />
@@ -13306,6 +13715,7 @@
   <rom id="shockingk" name="Shocking (Korea, set 1)" />
   <rom id="shockingko" name="Shocking (Korea, set 2)" />
   <rom id="shocktr2" name="Shock Troopers - 2nd Squad" />
+  <rom id="shocktr2k" name="Shock Troopers - 2nd Squad (Korean Translation)" />
   <rom id="shocktra" name="Shock Troopers (set 2)" />
   <rom id="shocktro" name="Shock Troopers (set 1)" />
   <rom id="shocktroa" name="Shock Troopers (set 2)" />
@@ -13419,6 +13829,7 @@
   <rom id="sinistarcsm" name="Sinistar (Cockpit, SynaMax difficulty/titlescreen hack)" />
   <rom id="sinistarp" vert="true" name="Sinistar (AMOA-82 prototype)" />
   <rom id="sinistarsm" name="Sinistar (SynaMax difficulty/titlescreen hack)" />
+  <rom id="sinistarsm25" name="Sinistar (SynaMax 2025 difficulty/titlescreen hack)" />
   <rom id="sinvasn" vert="true" name="Space Invasion (Europe)" />
   <rom id="sinvasnb" vert="true" name="Space Invasion (bootleg)" />
   <rom id="sinvemag" vert="true" name="Super Invaders (Emag bootleg set 1)" />
@@ -13484,6 +13895,7 @@
   <rom id="skykiddxo" name="Sky Kid Deluxe (set 2)" />
   <rom id="skykido" name="Sky Kid (old version)" />
   <rom id="skykids" name="Sky Kid (Sipem)" />
+  <rom id="skylance" name="Sky Lance (HB, v2)" />
   <rom id="skylancr" vert="true" name="Sky Lancer" />
   <rom id="skylancre" vert="true" name="Sky Lancer (Esco Trading Co license)" />
   <rom id="skylncr" name="Sky Lancer (Bordun, version U450C)" />
@@ -13503,6 +13915,8 @@
   <rom id="skywolf2" name="Sky Wolf (set 2)" />
   <rom id="skywolf3" name="Sky Wolf (set 3)" />
   <rom id="slamdnk2" name="Slam Dunk 2 (ver JAA)" />
+  <rom id="slammasa" name="Saturday Night Slam Masters (Asia 930301)" />
+  <rom id="slammash" name="Saturday Night Slam Masters (Hispanic 930713)" />
   <rom id="slammast" name="Saturday Night Slam Masters (World 930713)" />
   <rom id="slammastu" name="Saturday Night Slam Masters (USA 930713)" />
   <rom id="slammasu" name="Saturday Night Slam Masters (US 930713)" />
@@ -13557,6 +13971,7 @@
   <rom id="smashtv4" name="Smash T.V. (rev 4.00)" />
   <rom id="smashtv5" name="Smash T.V. (rev 5.00)" />
   <rom id="smashtv6" name="Smash T.V. (rev 6.00)" />
+  <rom id="smbneo" name="Super Mario Bros. Neo (HB)" />
   <rom id="smbomb" name="Super Muscle Bomber: The International Blowout (Japan 940831)" />
   <rom id="smbombr1" name="Super Muscle Bomber: The International Blowout (Japan 940808)" />
   <rom id="smc37c78" name="SMC FDC37C78 FDC" />
@@ -13583,6 +13998,7 @@
   <rom id="smiconk" vert="true" name="Space Micon Kit" />
   <rom id="sminiboy" name="Super Mini-Boy" />
   <rom id="smissw" name="Super Miss World" />
+  <rom id="smleague" name="Super Major League (U 960108 V1.000)" />
   <rom id="smoc501" name="Sony SMO-C501 MO Disk Controller" />
   <rom id="smooncrs" vert="true" name="Super Moon Cresta (Gremlin, bootleg)" />
   <rom id="smoto13" name="Super Rider (v1.3)" />
@@ -13683,6 +14099,7 @@
   <rom id="soniccar" name="Waku Waku Sonic Patrol Car" />
   <rom id="sonicfgt" name="SegaSonic Cosmo Fighter (World)" />
   <rom id="sonicfgtj" name="SegaSonic Cosmo Fighter (Japan)" />
+  <rom id="sonick" name="SegaSonic The Hedgehog (Korean Translation, rev. C)" />
   <rom id="sonicp" name="SegaSonic The Hedgehog (Japan, prototype)" />
   <rom id="sonicpop" name="SegaSonic Popcorn Shop (Rev B)" />
   <rom id="sonicvibes" name="S3 Sonic Vibes 86C617" />
@@ -13818,6 +14235,7 @@
   <rom id="spcinv95u" vert="true" name="Space Invaders '95: The Attack Of Lunar Loonies (Ver 2.5A 1995/06/14)" />
   <rom id="spcinvdj" name="Space Invaders DX (Ver 2.6J 1994/09/14) (F3 Version)" />
   <rom id="spcking2" vert="true" name="Space King 2" />
+  <rom id="spcking2ir" name="Space King Part II (Space Invaders II bootleg)" />
   <rom id="spclaser" vert="true" name="Space Laser" />
   <rom id="spclforc" vert="true" name="Special Forces - Kung Fu Commando" />
   <rom id="spclorda" name="Space Lords (alternate)" />
@@ -13853,6 +14271,7 @@
   <rom id="speedatk" name="Speed Attack! (Japan)" />
   <rom id="speedbal" vert="true" name="Speed Ball (set 1)" />
   <rom id="speedbala" vert="true" name="Speed Ball (set 2)" />
+  <rom id="speedbalb" name="Speed Ball (set 3)" />
   <rom id="speeddrp" name="Speed Drop (Ver. 1.06, Sep 3 2003)" />
   <rom id="speedfrk" name="Speed Freak" />
   <rom id="speedfrk_audio" name="Speed Freak Sound Board" />
@@ -14089,8 +14508,10 @@
   <rom id="ssf2j" name="Super Street Fighter II: The New Challengers (Japan 931005)" />
   <rom id="ssf2jr1" name="Super Street Fighter II: The New Challengers (Japan 930911)" />
   <rom id="ssf2jr2" name="Super Street Fighter II: The New Challengers (Japan 930910)" />
+  <rom id="ssf2k" name="Super Street Fighter II: The New Challengers (Korean Translation 931005)" />
   <rom id="ssf2mdb" name="Super Street Fighter II - The New Challengers (scrambled bootleg of Mega Drive version)" />
   <rom id="ssf2r1" name="Super Street Fighter II: The New Challengers (World 930911)" />
+  <rom id="ssf2re" name="Super Street Fighter II: The New Challengers (Hack, English Restoration RC2)" />
   <rom id="ssf2t" name="Super Street Fighter II Turbo (World 940223)" />
   <rom id="ssf2ta" name="Super Street Fighter II Turbo (Asia 940223)" />
   <rom id="ssf2tad" name="Super Street Fighter II Turbo (Asia 940223 Phoenix Edition) (bootleg)" />
@@ -14101,21 +14522,29 @@
   <rom id="ssf2tbj" name="Super Street Fighter II: The Tournament Battle (Japan 931005)" />
   <rom id="ssf2tbj1" name="Super Street Fighter II: The Tournament Battle (Japan 930911)" />
   <rom id="ssf2tbr1" name="Super Street Fighter II: The Tournament Battle (World 930911)" />
+  <rom id="ssf2tbre" name="Super Street Fighter II: The Tournament Battle (Hack, English Restoration RC2)" />
   <rom id="ssf2tbu" name="Super Street Fighter II: The Tournament Battle (USA 930911)" />
   <rom id="ssf2td" name="Super Street Fighter II Turbo (World 940223 Phoenix Edition) (bootleg)" />
   <rom id="ssf2tdf" name="Super Street Fighter II Turbo (Difficulty Fix, Hack)" />
+  <rom id="ssf2tgmc" name="Super Street Fighter II Turbo: Grand Master Challenge (Hack, English Restoration RC5)" />
   <rom id="ssf2th" name="Super Street Fighter II Turbo (Hispanic 940223)" />
+  <rom id="ssf2tk" name="Super Street Fighter II Turbo (Korean Translation 940223)" />
   <rom id="ssf2tnl" name="Super Street Fighter II Turbo New Legacy v0.9 (Beta) (Hack by Born2SPD)" />
+  <rom id="ssf2ttag" name="Super Street Fighter II Turbo Tag (Hack, V3)" />
   <rom id="ssf2tu" name="Super Street Fighter II Turbo (USA 940323)" />
+  <rom id="ssf2tuc" name="Super Street Fighter II EX: The Ultimate Championship (Hack, USA RC16)" />
   <rom id="ssf2tur1" name="Super Street Fighter II Turbo (USA 940223)" />
   <rom id="ssf2u" name="Super Street Fighter II: The New Challengers (USA 930911)" />
   <rom id="ssf2ud" name="Super Street Fighter II: The New Challengers (USA 930911 Phoenix Edition) (bootleg)" />
   <rom id="ssf2us2" name="Super Street Fighter II: The New Challengers Super 2 (USA 930911)" />
+  <rom id="ssf2xdced" name="Super Street Fighter II X: Grand Master Challenge (Hack, Dreamcast Gouki RC2)" />
   <rom id="ssf2xj" name="Super Street Fighter II X: Grand Master Challenge (Japan 940311)" />
+  <rom id="ssf2xjjs" name="Super Street Fighter II X: Grand Master Challenge (Original Color HB / FGCH hack)" />
   <rom id="ssf2xjr1" name="Super Street Fighter II X: Grand Master Challenge (Japan 940223)" />
   <rom id="ssf2xjr1d" name="Super Street Fighter II X: Grand Master Challenge (Japan 940223 Phoenix Edition) (bootleg)" />
   <rom id="ssf2xjr1r" name="Super Street Fighter II X: Grand Master Challenge (Japan 940223 rent version)" />
   <rom id="ssf2xjr1trn" name="Super Street Fighter II X: GMC Trainer (Japan 940223)" />
+  <rom id="ssf2xucj" name="Super Street Fighter II EX: The Ultimate Championship (Hack, Japan RC16)" />
   <rom id="ssfindo" name="See See Find Out" />
   <rom id="ssh2000" name="Super Shanghai 2000 (set 1, green board)" />
   <rom id="ssh2000a" name="Super Shanghai 2000 (set 2, green board)" />
@@ -14183,6 +14612,7 @@
   <rom id="ssriders" name="Sunset Riders (4 Players ver EAC)" />
   <rom id="ssridersabd" name="Sunset Riders (2 Players ver ABD)" />
   <rom id="ssridersadd" name="Sunset Riders (4 Players ver ADD)" />
+  <rom id="ssridersb" name="Sunset Riders (bootleg 4 Players ver ADD)" />
   <rom id="ssriderseaa" name="Sunset Riders (4 Players ver EAA)" />
   <rom id="ssridersebc" name="Sunset Riders (2 Players ver EBC)" />
   <rom id="ssridersebd" name="Sunset Riders (2 Players ver EBD)" />
@@ -14230,7 +14660,10 @@
   <rom id="stakwin" name="Stakes Winner / Stakes Winner - GI Kinzen Seiha e no Michi" />
   <rom id="stakwin2" name="Stakes Winner 2" />
   <rom id="stankatk" name="Super Tank Attack (prototype rev. 1.12)" />
+  <rom id="stapper" name="Tapper (Simpsons Hack)" />
+  <rom id="stapper1" name="Tapper (Simpsons Hack ver.81)" />
   <rom id="star100" name="Ming Xing 100 (Star 100)" />
+  <rom id="staratk" name="Star Attack" />
   <rom id="starblad" name="Starblade (ST2, World)" />
   <rom id="starbladj" name="Starblade (ST1, Japan)" />
   <rom id="starcas" name="Star Castle (version 3)" />
@@ -14362,6 +14795,7 @@
   <rom id="streetsmw" name="Street Smart (World version 1)" />
   <rom id="streetsmwbl" name="Street Smart (bootleg of World version 1)" />
   <rom id="streetsw" name="Street Smart (World version 1)" />
+  <rom id="stress" name="Stress Busters (J 981020 V1.000)" />
   <rom id="strfbomb" vert="true" name="Strafe Bomb (bootleg of Scramble)" />
   <rom id="strfight" vert="true" name="Star Fighter (bootleg of Astro Fighter)" />
   <rom id="strgchmp" name="Steering Champ (GQ710 97/12/18 VER. UAA)" />
@@ -14374,9 +14808,11 @@
   <rom id="striderfix" name="Strider (USA, B-Board 89624B-2)(Graphic and music fixes, Hack)" />
   <rom id="striderj" name="Strider Hiryu (Japan)" />
   <rom id="striderjr" name="Strider Hiryu (Japan Resale Ver.)" />
+  <rom id="striderjs01" name="Strider Hiryu EX (Japan, Backport RC1)" />
   <rom id="striderk" name="Strider Hiryu (Korean Translation)" />
   <rom id="striderua" name="Strider (USA, B-Board 89624B-3)" />
   <rom id="strideruc" name="Strider (USA, B-Board 90629B-3, buggy Street Fighter II conversion)" />
+  <rom id="striderus01" name="Strider EX (USA, Backport RC1)" />
   <rom id="stridr2a" name="Strider 2 (ASIA 991213)" />
   <rom id="stridrja" name="Strider Hiryu (Japan set 2)" />
   <rom id="stridrua" name="Strider (US set 2)" />
@@ -14459,6 +14895,7 @@
   <rom id="superg" vert="true" name="Super Galaxians (hack of 'Galaxian (Namco set 2)')" />
   <rom id="supergm3" name="Super Game III" />
   <rom id="supergs" vert="true" name="Super Galaxians (Silver Systems)" />
+  <rom id="supergx" name="Super GX" />
   <rom id="superinv" vert="true" name="Super Invaders (bootleg set 1)" />
   <rom id="superkds" name="Super Kids / Jiu Nan Xiao Yingxiong (S019CN)" />
   <rom id="superman" name="Superman (World)" />
@@ -14466,10 +14903,14 @@
   <rom id="supermanu" name="Superman (US)" />
   <rom id="superpac" vert="true" name="Super Pac-Man" />
   <rom id="superpacm" vert="true" name="Super Pac-Man (Midway)" />
+  <rom id="superpc1" name="Super Pac-Man (Super Locksmith sound and gfx hack)" />
   <rom id="superpcm" vert="true" name="Super Pac-Man (Midway)" />
+  <rom id="superpcp" name="Super Pac-Man Plus" />
+  <rom id="superpcs" name="Super Pac-Man (always small)" />
   <rom id="superqix" vert="true" name="Super Qix (set 1)" />
   <rom id="supershp" vert="true" name="Super Ship" />
   <rom id="superspy" name="The Super Spy (NGM-011 ~ NGH-011)" />
+  <rom id="superspyk" name="The Super Spy (Korean Translation)" />
   <rom id="superten" name="Super Ten V8.3" />
   <rom id="supertnk" vert="true" name="Super Tank" />
   <rom id="supertr2" name="Super Triv II" />
@@ -14538,6 +14979,7 @@
   <rom id="svc" name="SNK vs. Capcom - SVC Chaos (NGM-2690 ~ NGH-2690)" />
   <rom id="svcboot" name="SNK vs. Capcom - SVC Chaos (bootleg)" />
   <rom id="svcfd" name="SNK vs. Capcom - SVC Chaos (Fully Decrypted)" />
+  <rom id="svck" name="SNK vs. Capcom - SVC Chaos (Korean Translation)" />
   <rom id="svcpcb" name="SNK vs. Capcom - SVC Chaos (JAMMA PCB, NEO-MVH MVO PCB)" />
   <rom id="svcpcba" name="SNK vs. Capcom - SVC Chaos (JAMMA PCB, NEO-MVH MVOB PCB)" />
   <rom id="svcplus" name="SNK vs. Capcom - SVC Chaos Plus (bootleg set 1)" />
@@ -14582,6 +15024,7 @@
   <rom id="sws97" name="Super World Stadium '97 (Japan)" />
   <rom id="sws98" name="Super World Stadium '98 (Japan, SS81/VER.A)" />
   <rom id="sws99" name="Super World Stadium '99 (Japan, SS91/VER.A3)" />
+  <rom id="swsodan" name="Sword of Sodan (HB, Beta v0.5)" />
   <rom id="swtpc8212_device" name="SWTPC8212" />
   <rom id="swtpc8212_terminal" name="SWTPC8212 Terminal" />
   <rom id="swtrilgy" name="Star Wars Trilogy Arcade (Export, Revision A)" />
@@ -14596,6 +15039,8 @@
   <rom id="sys573" bios="true" />
   <rom id="sys573_jvs_host" name="JVS Host (System 573)" />
   <rom id="syscheck" name="Neo System Check (ver 1.0b)" />
+  <rom id="system22" name="Namco System 22 / Super System 22 (Bios)" />
+  <rom id="systemy2" name="System Board Y2 (BIOS)" />
   <rom id="syutnori" name="Super Yutnori (bootleg of Major Poker)" />
   <rom id="syvalion" name="Syvalion (Japan)" />
   <rom id="syvalionp" name="Syvalion (World, prototype)" />
@@ -14637,6 +15082,7 @@
   <rom id="talbot" vert="true" name="Talbot" />
   <rom id="tangramq" name="Tangram Q" />
   <rom id="tangtang" name="Tang Tang (ver. 0526, 26/05/2000)" />
+  <rom id="tangtanga" name="Tang Tang (ver. 0526, 26/05/2000, set 2)" />
   <rom id="tank8" name="Tank 8 (set 1)" />
   <rom id="tank8c" name="Tank 8 (set 4)" />
   <rom id="tankbatl" name="Tank Battle (prototype rev. 4/21/92)" />
@@ -14682,6 +15128,7 @@
   <rom id="tazmaniet" vert="true" name="Tazz-Mania - El Trompa (U.R.V. BBCPE bootleg)" />
   <rom id="tazzmang" vert="true" name="Tazz-Mania (bootleg on Galaxian hardware)" />
   <rom id="tazzmang2" vert="true" name="Tazz-Mania (bootleg on Galaxian hardware with Starfield)" />
+  <rom id="tbasebal" name="Taikyoku Base Ball (Japan)" />
   <rom id="tbeastw2" name="Transformers Beast Wars II" />
   <rom id="tblkkuzu" name="The Block Kuzushi (Japan)" />
   <rom id="tblkkuzug" name="The Block Kuzushi (VER 1.10G)" />
@@ -14727,6 +15174,7 @@
   <rom id="tdfeverj" vert="true" name="TouchDown Fever (Japan)" />
   <rom id="tdoboon" name="Taihou de Doboon" />
   <rom id="tdpgal" vert="true" name="Triple Draw Poker" />
+  <rom id="tdpgala" name="Triple Draw Poker (Video Village)" />
   <rom id="tdragon" vert="true" name="Thunder Dragon (8th Jan. 1992, unprotected)" />
   <rom id="tdragon1" vert="true" name="Thunder Dragon (4th Jun. 1991, protected)" />
   <rom id="tdragon2" vert="true" name="Thunder Dragon 2 (9th Nov. 1993)" />
@@ -14745,6 +15193,7 @@
   <rom id="teac_fd_55g" name="TEAC FD-55G FDD" />
   <rom id="teamht" name="Team Hat Trick (11/16/84)" />
   <rom id="teamqb" vert="true" name="John Elway's Team Quarterback (rev 3)" />
+  <rom id="teamqb1" name="John Elway's Team Quarterback (rev 1)" />
   <rom id="teamqb2" vert="true" name="John Elway's Team Quarterback (rev 2)" />
   <rom id="techbowl" name="Technical Bowling (J 971212 V1.000)" />
   <rom id="technica" name="Westfalia Technica Disk Drive" />
@@ -14797,6 +15246,7 @@
   <rom id="tektagt" name="Tekken Tag Tournament (World, TEG2/VER.C1, set 1)" />
   <rom id="tektagtc1a" name="Tekken Tag Tournament (World, TEG2/VER.C1, set 2)" />
   <rom id="tektagtjc1" name="Tekken Tag Tournament (Japan, TEG1/VER.C1)" />
+  <rom id="tektagtk" name="Tekken Tag Tournament (Korean Translation, TEG2/VER.C1, set 1)" />
   <rom id="tektagtub" name="Tekken Tag Tournament (US, TEG3/VER.B)" />
   <rom id="tektagtuc1" name="Tekken Tag Tournament (US, TEG3/VER.C1)" />
   <rom id="teljan" name="Tel Jan" />
@@ -15014,11 +15464,13 @@
   <rom id="tigerhb1" vert="true" name="Tiger-Heli (bootleg set 1)" />
   <rom id="tigerhb2" vert="true" name="Tiger-Heli (bootleg set 2)" />
   <rom id="tigerhb3" vert="true" name="Tiger-Heli (bootleg set 3)" />
+  <rom id="tigerhbt" name="Tiger-Heli (Tecfri bootleg)" />
   <rom id="tigerhj" vert="true" name="Tiger-Heli (Japan)" />
   <rom id="tigeroad" name="Tiger Road (US)" />
   <rom id="tigeroad_spr" name="Simple Capcom (Tiger Road) Sprite" />
   <rom id="tigeroadb" name="Tiger Road (US bootleg, set 1)" />
   <rom id="tigeroadb2" name="Tiger Road (US bootleg, set 2)" />
+  <rom id="tigeroadba" name="Tiger Road (US bootleg, set 2)" />
   <rom id="tigeroadu" name="Tiger Road (US, Romstar license)" />
   <rom id="tighook" name="Tiger Hook (Version 2.1E Dual)" />
   <rom id="tighookc1" name="Tiger Hook (Version 2.1R, set 1)" />
@@ -15033,6 +15485,7 @@
   <rom id="timber" name="Timber" />
   <rom id="timecris" name="Time Crisis (World, TS2 Ver.B)" />
   <rom id="timecrisa" name="Time Crisis (World, TS2 Ver.A)" />
+  <rom id="timecrisj" name="Time Crisis (Japan, TS1 Ver.B)" />
   <rom id="timecrs2" name="Time Crisis II (US, TSS3 Ver. B)" />
   <rom id="timecrs2v1b" name="Time Crisis II (Japan, TSS1 Ver. B)" />
   <rom id="timecrs2v2b" name="Time Crisis II (World, TSS2 Ver. B)" />
@@ -15305,10 +15758,15 @@
   <rom id="topsecrt" name="Top Secret (Japan, old revision)" />
   <rom id="topsecrt2" name="Top Secret (Japan, revision B)" />
   <rom id="topshoot" name="Top Shooter" />
+  <rom id="topskatr" name="Top Skater (Export, Revision A)" />
+  <rom id="topskatrj" name="Top Skater (Japan)" />
+  <rom id="topskatru" name="Top Skater (USA, Revision A)" />
+  <rom id="topskatruo" name="Top Skater (USA)" />
   <rom id="topspedu" name="Top Speed (US)" />
   <rom id="topspeed" name="Top Speed (World, rev 1)" />
   <rom id="topspeedu" name="Top Speed (US)" />
   <rom id="toramich" name="Tora e no Michi (Japan)" />
+  <rom id="toramichk" name="Tora e no Michi (Korean Translation)" />
   <rom id="toratora" vert="true" name="Tora Tora (prototype?)" />
   <rom id="toratorab" vert="true" name="Tora Tora (set 2)" />
   <rom id="toride2g" name="Toride II Adauchi Gaiden" />
@@ -15317,10 +15775,12 @@
   <rom id="toride2j" name="Toride II (Japan, revision K)" />
   <rom id="toride2ji" name="Toride II (Japan, revision I)" />
   <rom id="tornado1" name="Tornado (bootleg of Defender, set 1)" />
+  <rom id="tornado2" name="Tornado (bootleg of Defender, set 2)" />
   <rom id="tornbase" name="Tornado Baseball / Ball Park" />
   <rom id="torus" vert="true" name="Torus" />
   <rom id="toryumon" name="Toryumon" />
   <rom id="toryumondx" name="Toryumon DX" />
+  <rom id="toryumonk" name="Toryumon (Korean Translation)" />
   <rom id="toshiba_tc58256aft" name="Toshiba TC58256AFT" />
   <rom id="toshiba_xm6402b_cdrom" name="Toshiba XM-6402B CD-ROM" />
   <rom id="totc" name="Treasure of the Caribbean" />
@@ -15521,6 +15981,7 @@
   <rom id="tstrikea" name="Thunder Strike (set 2, older)" />
   <rom id="tsukande" name="Tsukande Toru Chicchi" />
   <rom id="tsupenta" name="Tsurikko Penta" />
+  <rom id="tsuribor" name="Tsuribori Taikai (JAE 980605 V1.000)" />
   <rom id="tsurugi" name="Tsurugi (ver EAB)" />
   <rom id="tsurugij" name="Tsurugi (ver JAC)" />
   <rom id="tswxp" name="Taishan Wuxian Jiaqiang Ban (V101CN)" />
@@ -15572,6 +16033,9 @@
   <rom id="turbosubc8" name="Turbo Sub (prototype rev. TSC8)" />
   <rom id="turbotag" vert="true" name="Turbo Tag (prototype)" />
   <rom id="turfmast" name="Neo Turf Masters / Big Tournament Golf" />
+  <rom id="turfmastk" name="Neo Turf Masters / Big Tournament Golf (Korean Translation)" />
+  <rom id="turfmastplus" name="Neo Turf Masters Plus / Big Tournament Golf Plus (Hack, v3.0)" />
+  <rom id="turfmastsc" name="Neo Turf Masters / Big Tournament Golf: Scotland Course (Hack, v1.10)" />
   <rom id="turkhunt" name="Turkey Hunting USA V1.00" />
   <rom id="turpin" vert="true" name="Turpin" />
   <rom id="turpinnv" name="Turpin (Novatronic bootleg)" />
@@ -15585,6 +16049,7 @@
   <rom id="turtshipkn" name="Turtle Ship (Korea, 88/9)" />
   <rom id="turtshipko" name="Turtle Ship (Korea, older)" />
   <rom id="tutankhm" vert="true" name="Tutankham" />
+  <rom id="tutankhmb" name="Tutankham (bootleg)" />
   <rom id="tutankhms" vert="true" name="Tutankham (Stern Electronics)" />
   <rom id="tutankst" vert="true" name="Tutankham (Stern)" />
   <rom id="tutstomb" name="Tut's Tomb" />
@@ -15605,6 +16070,7 @@
   <rom id="twcup94a" name="Tecmo World Cup '94 (set 2)" />
   <rom id="twcup94b" name="Tecmo World Cup '94 (set 3)" />
   <rom id="twcup98" name="Tecmo World Cup '98 (JUET 980410 V1.000)" />
+  <rom id="twcup98k" name="Tecmo World Cup '98 (JUET 980410 V1.000, Korean Translation)" />
   <rom id="twcupmil" name="Tecmo World Cup Millennium (Japan)" />
   <rom id="twinactn" name="Twin Action" />
   <rom id="twinadv" name="Twin Adventure (World)" />
@@ -15633,6 +16099,7 @@
   <rom id="twinsed1" name="Twins (Electronic Devices license, older)" />
   <rom id="twinsed2" name="Twins (Electronic Devices license, newer)" />
   <rom id="twinspri" name="Twinkle Star Sprites" />
+  <rom id="twinsprik" name="Twinkle Star Sprites (Korean Translation)" />
   <rom id="twinsqua" name="Twin Squash" />
   <rom id="twocrude" name="Two Crude (US FT revision 1)" />
   <rom id="twocrudea" name="Two Crude (US FT version)" />
@@ -15668,6 +16135,7 @@
   <rom id="ucytokyu" name="Uchuu Tokkyuu Medalian" />
   <rom id="uda1341ts" name="UDA1341TS DAC" />
   <rom id="uecology" name="Ultimate Ecology (Japan 931203)" />
+  <rom id="uecologyk" name="Ultimate Ecology (Korean Translation 931203)" />
   <rom id="ufosensb" name="Ufo Senshi Yohko Chan (not encrypted)" />
   <rom id="ufosensi" name="Ufo Senshi Yohko Chan (MC-8123, 317-0064)" />
   <rom id="ufosensib" name="Ufo Senshi Yohko Chan (bootleg, not encrypted)" />
@@ -15692,11 +16160,14 @@
   <rom id="umipoker" name="Umi de Poker / Marine Paradise (Japan, newer)" />
   <rom id="umipokera" name="Umi de Poker / Marine Paradise (Japan, older)" />
   <rom id="umk3" name="Ultimate Mortal Kombat 3 (rev 1.2)" />
+  <rom id="umk3k" name="Ultimate Mortal Kombat 3 (Korean Translation, rev 1.2)" />
   <rom id="umk3p" name="Ultimate Mortal Kombat 3 Plus (Hack, Beta 2)" />
   <rom id="umk3r10" name="Ultimate Mortal Kombat 3 (rev 1.0)" />
   <rom id="umk3r11" name="Ultimate Mortal Kombat 3 (rev 1.1)" />
   <rom id="umk3te" name="Ultimate Mortal Kombat 3 Tournament Edition (hack, V2.0.042/August 2018)" />
   <rom id="umk3uk" name="Ultimate Mortal Kombat 3 Uk (FBNeo, Ver. 2021-07-20)" />
+  <rom id="umk3w" name="Ultimate Mortal Kombat 3 WaveNet Edition (rev 2.03 04/01/97)" />
+  <rom id="umk3wp" name="Ultimate Mortal Kombat 3 WaveNet Edition + (Kano Transformations) (rev 2.03 04/01/97)" />
   <rom id="unclepoo" vert="true" name="Uncle Poo" />
   <rom id="undefeat" name="Under Defeat (Japan) (GDL-0035)" />
   <rom id="undoukai" name="The Undoukai (Japan)" />
@@ -15766,6 +16237,8 @@
   <rom id="usagi" name="Usagi (V2.02J 2001/10/02 12:41:19)" />
   <rom id="usagiym" name="Usagi - Yamashiro Mahjong Hen (Japan) (GDL-0022)" />
   <rom id="usclssic" vert="true" name="U.S. Classic" />
+  <rom id="usf2j" name="Ultra Street Fighter II: The Final Challengers (Japan, Backport RC9)" />
+  <rom id="usf2u" name="Ultra Street Fighter II: The Final Challengers (USA, Backport RC9)" />
   <rom id="usg182" name="Games V18.2" />
   <rom id="usg185" name="Games V18.5" />
   <rom id="usg187c" name="Games V18.7C" />
@@ -15800,6 +16273,7 @@
   <rom id="v9938" name="Yamaha V9938 VDP" />
   <rom id="v9958" name="Yamaha V9958 VDP" />
   <rom id="valkyrie" vert="true" name="Valkyrie no Densetsu (Japan)" />
+  <rom id="valkyrienmv5" name="Valkyrie no Densetsu (Hack, English Translation from Namco Museum Vol. 5)" />
   <rom id="valtric" vert="true" name="Valtric" />
   <rom id="vamphalf" name="Vamf x1/2 (Europe, version 1.1.0908)" />
   <rom id="vamphalfk" name="Vamp x1/2 (Korea, version 1.1.0908)" />
@@ -15809,6 +16283,8 @@
   <rom id="vampja" name="Vampire: The Night Warriors (Japan 940705 alt)" />
   <rom id="vampjbh" name="Vampire: The Night Warriors (Enable hidden characters ver. 2006-05-31, Hack)" />
   <rom id="vampjr1" name="Vampire: The Night Warriors (Japan 940630)" />
+  <rom id="vampk" name="Vampire: The Night Warriors (Korean Translation 940705)" />
+  <rom id="vamprest" name="Darkstalkers: The Night Warriors (Hack, English Restoration RC2)" />
   <rom id="vandyjal" vert="true" name="Vandyke (Jaleco, Set 1)" />
   <rom id="vandyke" vert="true" name="Vandyke (Japan)" />
   <rom id="vandykeb" vert="true" name="Vandyke (bootleg with PIC16c57)" />
@@ -15835,6 +16311,7 @@
   <rom id="varth" vert="true" name="Varth: Operation Thunderstorm (World 920714)" />
   <rom id="varthb" vert="true" name="Varth: Operation Thunderstorm (bootleg, set 1)" />
   <rom id="varthb2" vert="true" name="Varth: Operation Thunderstorm (bootleg, set 2)" />
+  <rom id="varthb3" name="Varth: Operation Thunderstorm (bootleg, set 3)" />
   <rom id="varthj" vert="true" name="Varth: Operation Thunderstorm (Japan 920714)" />
   <rom id="varthjr" vert="true" name="Varth: Operation Thunderstorm (Japan Resale Ver. 920714)" />
   <rom id="varthr1" vert="true" name="Varth: Operation Thunderstorm (World 920612)" />
@@ -15881,6 +16358,7 @@
   <rom id="vectrex_rom" name="Vectrex Standard Carts" />
   <rom id="vectrex_sram" name="Vectrex Carts w/SRAM" />
   <rom id="vectrgal" name="Galaxian (Vector Sim, Hack)" />
+  <rom id="vectrsup" name="Super Pac-Man (Vector sim)" />
   <rom id="vendet2p" name="Vendetta (World 2 Players ver. W)" />
   <rom id="vendetao" name="Vendetta (World 4 Players ver. R)" />
   <rom id="vendetas" name="Vendetta (Asia 2 Players ver. U)" />
@@ -15892,6 +16370,7 @@
   <rom id="vendetta2pun" name="Vendetta (World, 2 Players, ver. ?)" />
   <rom id="vendetta2pw" name="Vendetta (World, 2 Players, ver. W)" />
   <rom id="vendettan" name="Crime Fighters 2 (Japan, 4 Players, ver. N)" />
+  <rom id="vendettank" name="Crime Fighters 2 (Korean Translation, 4 Players, ver. N)" />
   <rom id="vendettar" name="Vendetta (US, 4 Players, ver. R)" />
   <rom id="vendettaun" name="Vendetta (World, 4 Players, ver. ?)" />
   <rom id="vendettaz" name="Vendetta (Asia, 4 Players, ver. Z)" />
@@ -15921,12 +16400,17 @@
   <rom id="vgoalsoc" name="V Goal Soccer (Europe)" />
   <rom id="vgoalsoca" name="V Goal Soccer (US/Japan/Korea)" />
   <rom id="vhunt2" name="Vampire Hunter 2: Darkstalkers Revenge (Japan 970929)" />
+  <rom id="vhunt2arj" name="Vampire Hunter 2 Arrange (Hack, Japan RC6)" />
+  <rom id="vhunt2aru" name="Night Warriors 2 Arrange (Hack, English RC6)" />
   <rom id="vhunt2d" name="Vampire Hunter 2: Darkstalkers Revenge (Japan 970913 Phoenix Edition) (bootleg)" />
+  <rom id="vhunt2k" name="Vampire Hunter 2: Darkstalkers Revenge (Korean Translation 970929)" />
   <rom id="vhunt2r1" name="Vampire Hunter 2: Darkstalkers Revenge (Japan 970913)" />
+  <rom id="vhunt2te" name="Night Warriors 2: Darkstalkers Revenge (Hack, English RC4)" />
   <rom id="vhuntj" name="Vampire Hunter: Darkstalkers' Revenge (Japan 950316)" />
   <rom id="vhuntjr1" name="Vampire Hunter: Darkstalkers' Revenge (Japan 950307)" />
   <rom id="vhuntjr1s" name="Vampire Hunter: Darkstalkers' Revenge (Japan 950307 stop version)" />
   <rom id="vhuntjr2" name="Vampire Hunter: Darkstalkers' Revenge (Japan 950302)" />
+  <rom id="vhuntk" name="Vampire Hunter: Darkstalkers' Revenge (Korean Translation 950316)" />
   <rom id="vic1515" name="VIC-1515 Graphic Printer" />
   <rom id="vic1520" name="VIC-1520 Color Printer Plotter" />
   <rom id="victlap" name="Ace Driver: Victory Lap (World, ADV2 Ver.B)" />
@@ -15996,6 +16480,7 @@
   <rom id="viofight" name="Violence Fight (World)" />
   <rom id="viofightj" name="Violence Fight (Japan)" />
   <rom id="viofightu" name="Violence Fight (US)" />
+  <rom id="violentv" name="Violent Vengeance: The Universe Hero (Beta 3.28, FEB 1 2026)" />
   <rom id="viostorm" name="Violent Storm (ver EAC)" />
   <rom id="viostorma" name="Violent Storm (ver AAC)" />
   <rom id="viostormab" name="Violent Storm (ver AAB)" />
@@ -16058,6 +16543,7 @@
   <rom id="von2o" name="Virtual On 2: Oratorio Tangram (Japan)" />
   <rom id="vonj" name="Cyber Troopers Virtual-On - Twin (Japan, Revision B)" />
   <rom id="vonot" name="Virtual On Oratorio Tangram M.S.B.S. ver5.66 2000 Edition" />
+  <rom id="vonr" name="Cyber Troopers Virtual-On - Relay (Japan)" />
   <rom id="vonu" name="Cyber Troopers Virtual-On - Twin (USA, Revision B)" />
   <rom id="voodoo_1" name="3dfx Voodoo Graphics" />
   <rom id="voodoo_1_pci" name="Voodoo 1 PCI" />
@@ -16087,6 +16573,8 @@
   <rom id="vrc4373" name="NEC VRC4373 System Controller" />
   <rom id="vrc5074" name="NEC VRC5074 System Controller" />
   <rom id="vrender0" name="MagicEyes VRender0 SoC" />
+  <rom id="vrext" name="Virtua Racing Extended (Hack, Saturn, v0.5)" />
+  <rom id="vrextps2" name="Virtua Racing Extended (Hack, PS2, v0.5)" />
   <rom id="vroulet" vert="true" name="Vegas Roulette" />
   <rom id="vs10yard" name="Vs 10-Yard Fight (World, 11/05/84)" />
   <rom id="vs10yardj" name="Vs 10-Yard Fight (Japan)" />
@@ -16100,12 +16588,20 @@
   <rom id="vs920a" name="VS920A Text Tilemap" />
   <rom id="vsav" name="Vampire Savior: The Lord of Vampire (Europe 970519)" />
   <rom id="vsav2" name="Vampire Savior 2: The Lord of Vampire (Japan 970913)" />
+  <rom id="vsav2arj" name="Vampire Savior 2 Arrange (Hack, Japan RC6)" />
+  <rom id="vsav2aru" name="Vampire Savior 2 Arrange (Hack, English RC6)" />
   <rom id="vsav2d" name="Vampire Savior 2: The Lord of Vampire (Japan 970913 Phoenix Edition) (bootleg)" />
+  <rom id="vsav2k" name="Vampire Savior 2: The Lord of Vampire (Korean Translation 970913)" />
+  <rom id="vsav2te" name="Vampire Savior 2: The Lord of Vampire (Hack, English RC4)" />
   <rom id="vsava" name="Vampire Savior: The Lord of Vampire (Asia 970519)" />
+  <rom id="vsavarj" name="Vampire Savior Arrange (Hack, Japan RC7)" />
+  <rom id="vsavaru" name="Vampire Savior Arrange (Hack, English RC7)" />
   <rom id="vsavb" name="Vampire Savior: The Lord of Vampire (Brazil 970519)" />
   <rom id="vsavd" name="Vampire Savior: The Lord of Vampire (Europe 970519 Phoenix Edition) (bootleg)" />
   <rom id="vsavh" name="Vampire Savior: The Lord of Vampire (Hispanic 970519)" />
   <rom id="vsavj" name="Vampire Savior: The Lord of Vampire (Japan 970519)" />
+  <rom id="vsavk" name="Vampire Savior: The Lord of Vampire (Korean Translation 970519)" />
+  <rom id="vsavre" name="Vampire Savior: The Lord of Vampire (Hack, English Restoration RC3)" />
   <rom id="vsavu" name="Vampire Savior: The Lord of Vampire (USA 970519)" />
   <rom id="vsbattlecity" name="VS. Battle City" />
   <rom id="vsbbalja" name="Vs. BaseBall (Japan set 2)" />
@@ -16153,6 +16649,7 @@
   <rom id="vsskykid" name="Vs. Super SkyKid" />
   <rom id="vsslalom" name="VS. Slalom" />
   <rom id="vssmb" name="VS. Super Mario Bros" />
+  <rom id="vssmbneo" name="Vs. Super Mario Bros. Neo (HB)" />
   <rom id="vssmgolf" name="VS. Stroke &amp; Match Golf" />
   <rom id="vssmgolfla" name="VS. Stroke &amp; Match Golf Ladies" />
   <rom id="vssoccer" name="VS. Soccer" />
@@ -16221,6 +16718,7 @@
   <rom id="wargodsb" name="War Gods (HD 12/11/1995)" />
   <rom id="warlords" name="Warlords" />
   <rom id="warofbug" vert="true" name="War of the Bugs or Monsterous Manouvers in a Mushroom Maze" />
+  <rom id="warofbugg" name="War of the Bugs or Monsterous Manouvers in a Mushroom Maze (German)" />
   <rom id="warofbugu" vert="true" name="War of the Bugs or Monsterous Manouvers in a Mushroom Maze (US)" />
   <rom id="warp1" vert="true" name="Warp-1 (Japan)" />
   <rom id="warp1bl" vert="true" name="Warp-1 (Japan, bootleg)" />
@@ -16235,6 +16733,7 @@
   <rom id="warrior" name="Warrior" />
   <rom id="warrior_audio" name="Warrior Sound Board" />
   <rom id="warriorb" name="Warrior Blade - Rastan Saga Episode III (Japan)" />
+  <rom id="warriorman" name="Warrior Man (HB)" />
   <rom id="warzard" name="Warzard (Japan 961121)" />
   <rom id="warzardr1" name="Warzard (Japan 961023)" />
   <rom id="wasafari" name="Wanpaku Safari (J 981109 V1.000)" />
@@ -16271,6 +16770,7 @@
   <rom id="wbmlbge" name="Wonder Boy: Monster Land (English bootleg set 3)" />
   <rom id="wbmld" name="Wonder Boy: Monster Land (decrypted bootleg of Japan New Ver., MC-8123, 317-0043)" />
   <rom id="wbmldk" name="Wonder Boy: Monster Land (Korean Translation decrypted bootleg of Japan New Ver., MC-8123, 317-0043)" />
+  <rom id="wbmldka" name="Wonder Boy: Monster Land (Korean Translation bootleg of New Ver. 0.21)" />
   <rom id="wbmlh" name="Wonder Boy: Monster Land (English, difficulty hack)" />
   <rom id="wbmljb" name="Wonder Boy: Monster Land (Japan bootleg)" />
   <rom id="wbmljo" name="Wonder Boy: Monster Land (Japan Old Ver., MC-8123, 317-0043)" />
@@ -16313,6 +16813,7 @@
   <rom id="wcbowl161" name="World Class Bowling (v1.61)" />
   <rom id="wcbowl165" name="World Class Bowling (v1.65)" />
   <rom id="wcbowldx" name="World Class Bowling Deluxe (v2.00)" />
+  <rom id="wcbowldx200" name="World Class Bowling Deluxe (v2.00)" />
   <rom id="wcbwl12" name="World Class Bowling (v1.2)" />
   <rom id="wcbwl161" name="World Class Bowling (v1.61)" />
   <rom id="wcbwl165" name="World Class Bowling (v1.65)" />
@@ -16429,6 +16930,8 @@
   <rom id="wingwaru" name="Wing War (US)" />
   <rom id="wink" name="Wink (set 1)" />
   <rom id="winka" name="Wink (set 2)" />
+  <rom id="winko" name="Wink (older)" />
+  <rom id="winkob" name="Wink (older, bugfixed)" />
   <rom id="winner81" name="Winners Circle (81, 28*28 PCB)" />
   <rom id="winner81b" name="Winners Circle (81, 18*22 PCB)" />
   <rom id="winner82" name="Winners Circle (82)" />
@@ -16471,6 +16974,7 @@
   <rom id="wizwarz" name="Wiz Warz (prototype)" />
   <rom id="wizzquiz" name="Wizz Quiz (Konami version)" />
   <rom id="wizzquiza" name="Wizz Quiz (version 4)" />
+  <rom id="wjammeb" name="Windjammers / Flying Power Disc - Endless Breeze (Hack, v1.2.0)" />
   <rom id="wjammers" name="Windjammers / Flying Power Disc" />
   <rom id="wjammersk" name="Windjammers / Flying Power Disc (Korean Translation)" />
   <rom id="wlcc" name="Wanli Changcheng (China, V638C)" />
@@ -16527,6 +17031,7 @@
   <rom id="wofchp" name="Tenchi wo Kurau II: Sekiheki no Tatakai (PS/SS Version, Hack)" />
   <rom id="wofdr" name="Tenchi wo Kurau II: Sekiheki no Tatakai (Master, Hack)" />
   <rom id="wofdr20" name="Tenchi wo Kurau II: Sekiheki no Tatakai (Master 2020, Hack)" />
+  <rom id="woffr" name="Warriors of Fate (hack, French Translation)" />
   <rom id="wofhfh" name="Huo Feng Huang (Chinese bootleg of Sangokushi II)" />
   <rom id="wofj" name="Tenchi wo Kurau II: Sekiheki no Tatakai (Japan 921031)" />
   <rom id="wofjh" name="Tenchi wo Kurau II: Sekiheki no Tatakai (hack, Japan 921031)" />
@@ -16554,6 +17059,7 @@
   <rom id="wofwp" name="Tenchi wo Kurau II: Sekiheki no Tatakai (Warriors Plus, Hack)" />
   <rom id="wofzl" name="Tenchi wo Kurau II: Sekiheki no Tatakai (Wolf Warriors, Hack)" />
   <rom id="wolffang" name="Wolf Fang: Kuuga 2001 (Japan)" />
+  <rom id="wolfn3d" name="Wolfenstein 3-D (HB, v1.2.0)" />
   <rom id="wolfpack" name="Wolf Pack (prototype)" />
   <rom id="wonder3" name="Wonder 3 (Japan 910520)" />
   <rom id="wonder3k" name="Wonder 3 (Korean Translation 910520)" />
@@ -16589,12 +17095,14 @@
   <rom id="wrallyc" name="World Rally Championship (version 1.0, checksum 3873, 06 Apr 1993)" />
   <rom id="wrallyd" name="World Rally Championship (version 1.0, checksum 0E56, 06 Apr 1993)" />
   <rom id="wrallye" name="World Rally Championship (version 1.0, checksum 3D84, 02 Apr 1993)" />
+  <rom id="wrallyng" name="World Rally Championship - Neo Geo Conversion (HB)" />
   <rom id="wrecking" name="Vs. Wrecking Crew" />
   <rom id="wrestwar" vert="true" name="Wrestle War (set 3, World) (8751 317-0103)" />
   <rom id="wrestwar1" vert="true" name="Wrestle War (set 1, Japan) (FD1094 317-0090)" />
   <rom id="wrestwar1d" vert="true" name="Wrestle War (set 1, Japan) (bootleg of FD1094 317-0090 set)" />
   <rom id="wrestwar2" vert="true" name="Wrestle War (set 2, World) (FD1094 317-0102)" />
   <rom id="wrestwar2d" vert="true" name="Wrestle War (set 2, World) (bootleg of FD1094 317-0102 set)" />
+  <rom id="wrldrc32" name="World Racer 32Kb (HB, 251226)" />
   <rom id="wrofaero" vert="true" name="War of Aero - Project MEIOU" />
   <rom id="wrungp" name="Wave Runner GP" />
   <rom id="wrungpo" name="Wave Runner GP (USA, Rev A)" />
@@ -16637,6 +17145,7 @@
   <rom id="wwallyja3p" name="Wally wo Sagase! (rev A, Japan, 3 players) (FD1094 317-0198A)" />
   <rom id="wwallyjad" name="Wally wo Sagase! (rev A, Japan) (bootleg of FD1094 317-0197A set)" />
   <rom id="wwallyjd" name="Wally wo Sagase! (rev B, Japan) (bootleg of FD1094 317-0197B set)" />
+  <rom id="wwallyk" name="Wally wo Sagase! (rev B, Korean Translation, 2 players) (FD1094 317-0197B)" />
   <rom id="wwanpanm" name="Waku Waku Anpanman (Rev A)" />
   <rom id="wwanpanmo" name="Waku Waku Anpanman" />
   <rom id="wwester1" vert="true" name="Wild Western (set 2)" />
@@ -16699,6 +17208,7 @@
   <rom id="xeviousa" vert="true" name="Xevious (Atari, harder)" />
   <rom id="xeviousb" vert="true" name="Xevious (Atari)" />
   <rom id="xeviousc" vert="true" name="Xevious (Atari, Namco PCB)" />
+  <rom id="xeviousd" name="Xevious (Atari, set 4)" />
   <rom id="xeviousng" vert="true" name="Xevious - Neo Geo Conversion (HB)" />
   <rom id="xexex" name="Xexex (ver EAA)" />
   <rom id="xexexa" name="Xexex (ver AAA)" />
@@ -16723,8 +17233,12 @@
   <rom id="xmcotaj2" name="X-Men: Children of the Atom (Japan 941219)" />
   <rom id="xmcotaj3" name="X-Men: Children of the Atom (Japan 941217)" />
   <rom id="xmcotajr" name="X-Men: Children of the Atom (Japan 941208 rent version)" />
+  <rom id="xmcotak" name="X-Men: Children of the Atom (Korean Translation 950331)" />
   <rom id="xmcotar1" name="X-Men: Children of the Atom (Europe 950105)" />
   <rom id="xmcotar1d" name="X-Men: Children of the Atom (Europe 950105 Phoenix Edition) (bootleg)" />
+  <rom id="xmcotare" name="X-Men: Children of the Atom Restoration (Hack, USA RC1)" />
+  <rom id="xmcotarej" name="X-Men: Children of the Atom Restoration (Hack, Japan RC1)" />
+  <rom id="xmcotatag" name="X-Men: Children of the Atom (Hack, Tag v5.6)" />
   <rom id="xmcotau" name="X-Men: Children of the Atom (USA 950105)" />
   <rom id="xmen" name="X-Men (4 Players ver EBA)" />
   <rom id="xmen2p" name="X-Men (World 2 Players)" />
@@ -16744,6 +17258,10 @@
   <rom id="xmultipl" name="X Multiply (World, M81 hardware)" />
   <rom id="xmultiplm72" name="X Multiply (Japan, M72 hardware)" />
   <rom id="xmvsf" name="X-Men Vs. Street Fighter (Europe 961004)" />
+  <rom id="xmvsf3v3" name="X-Men Vs. Street Fighter 3v3 + DHC (Hack, v1.1.0)" />
+  <rom id="xmvsf3v3w" name="X-Men Vs. Street Fighter 3v3 + DHC (Hack, v1.1.0, wide)" />
+  <rom id="xmvsf6p" name="X-Men Vs. Street Fighter 3v3 + DHC (Hack, v1.1.0, 6 players)" />
+  <rom id="xmvsf6pw" name="X-Men Vs. Street Fighter 3v3 + DHC (Hack, v1.1.0, 6 players, wide)" />
   <rom id="xmvsfa" name="X-Men Vs. Street Fighter (Asia 961023)" />
   <rom id="xmvsfar1" name="X-Men Vs. Street Fighter (Asia 961004)" />
   <rom id="xmvsfar2" name="X-Men Vs. Street Fighter (Asia 960919)" />
@@ -16751,19 +17269,26 @@
   <rom id="xmvsfb" name="X-Men Vs. Street Fighter (Brazil 961023)" />
   <rom id="xmvsfcph" name="X-Men Vs. Street Fighter (Coop, Hack)" />
   <rom id="xmvsfem" name="X-Men Vs. Street Fighter (Easy Moves, Hack)" />
+  <rom id="xmvsfex" name="X-Men Vs. Street Fighter EX (Hack, USA RC3)" />
+  <rom id="xmvsfexj" name="X-Men Vs. Street Fighter EX (Hack, Japan RC3)" />
   <rom id="xmvsfh" name="X-Men Vs. Street Fighter (Hispanic 961004)" />
   <rom id="xmvsfj" name="X-Men Vs. Street Fighter (Japan 970113)" />
   <rom id="xmvsfjr1" name="X-Men Vs. Street Fighter (Japan 961023)" />
   <rom id="xmvsfjr2" name="X-Men Vs. Street Fighter (Japan 961004)" />
   <rom id="xmvsfjr3" name="X-Men Vs. Street Fighter (Japan 960910)" />
   <rom id="xmvsfjr4" name="X-Men Vs. Street Fighter (Japan 960909)" />
+  <rom id="xmvsfk" name="X-Men Vs. Street Fighter (Korean Translation 970113)" />
+  <rom id="xmvsfplus" name="X-Men vs Street Fighter PLUS (Europe 961004, v1.0, Hack)" />
   <rom id="xmvsfr1" name="X-Men Vs. Street Fighter (Europe 960910)" />
+  <rom id="xmvsfre" name="X-Men Vs. Street Fighter (Hack, English Restoration RC1)" />
   <rom id="xmvsfu" name="X-Men Vs. Street Fighter (USA 961023)" />
   <rom id="xmvsfu1d" name="X-Men Vs. Street Fighter (USA 961004 Phoenix Edition) (bootleg)" />
   <rom id="xmvsfur1" name="X-Men Vs. Street Fighter (USA 961004)" />
   <rom id="xmvsfur2" name="X-Men Vs. Street Fighter (USA 960910)" />
   <rom id="xorwflat" name="Xor World (different hardware, ver 1.1, checksum 3333BA, prototype)" />
   <rom id="xorwflata" name="Xor World (different hardware, ver 1.1, checksum 333462, prototype)" />
+  <rom id="xorwldms" name="Xor World (Modular System, prototype, set 1)" />
+  <rom id="xorwldmsa" name="Xor World (Modular System, prototype, set 2)" />
   <rom id="xorworld" name="Xor World (ver 1.2, checksum DB5D0F, prototype)" />
   <rom id="xorworlda" name="Xor World (ver 1.2, checksum DB5D10, prototype)" />
   <rom id="xr68c681" name="XR68C681 DUART" />
@@ -16809,12 +17334,15 @@
   <rom id="yankeedo" vert="true" name="Yankee DO!" />
   <rom id="yard" name="10 Yard Fight (Japan)" />
   <rom id="yarunara" name="Mahjong Yarunara (Japan)" />
+  <rom id="yattrmnp" name="Yatterman Plus (J 981006 V1.000)" />
   <rom id="yellowcbb" vert="true" name="Yellow Cab (bootleg)" />
   <rom id="yellowcbj" vert="true" name="Yellow Cab (Japan)" />
   <rom id="yesnoj" name="Yes/No Sinri Tokimeki Chart" />
   <rom id="ygv608" name="YGV608 VDP" />
   <rom id="yiear" name="Yie Ar Kung-Fu (version I)" />
   <rom id="yiear2" name="Yie Ar Kung-Fu (version G)" />
+  <rom id="yiearg" name="Yie Ar Kung-Fu (version G)" />
+  <rom id="yieari" name="Yie Ar Kung-Fu (version I)" />
   <rom id="yieartf" name="Yie Ar Kung-Fu (bootleg GX361 conversion)" />
   <rom id="ym2149" name="YM2149 SSG" />
   <rom id="ym2151" name="YM2151 OPM" />
@@ -16847,6 +17375,7 @@
   <rom id="yosakdoa" vert="true" name="Yosaku To Donbei (set 2)" />
   <rom id="yosakdon" vert="true" name="Yosaku to Donbei (set 1)" />
   <rom id="yosakdona" vert="true" name="Yosaku to Donbei (set 2)" />
+  <rom id="yosaku" name="Yosaku (HB)" />
   <rom id="yosimotm" name="Mahjong Yoshimoto Gekijou (Japan, medal)" />
   <rom id="yosimoto" name="Mahjong Yoshimoto Gekijou (Japan)" />
   <rom id="youjyudn" vert="true" name="Youjyuden (Japan)" />
@@ -16944,6 +17473,7 @@
   <rom id="zerowing1" name="Zero Wing (1P set)" />
   <rom id="zerowingw" name="Zero Wing (2P set, Williams license)" />
   <rom id="zerozone" name="Zero Zone" />
+  <rom id="zetsuxeving" name="Zetsu Xevious - Neo Geo Conversion (HB)" />
   <rom id="zeus2" name="Midway Zeus2" />
   <rom id="zhongguo" name="Zhongguo Chu Da D (V102C)" />
   <rom id="zigzag" vert="true" name="Zig Zag (Galaxian hardware, set 1)" />
@@ -16952,6 +17482,7 @@
   <rom id="zigzagb2" vert="true" name="Zig Zag (bootleg Dig Dug conversion on Galaxian hardware, set 2)" />
   <rom id="zingzip" vert="true" name="Zing Zing Zip (World) / Zhen Zhen Ji Pao (China?)" />
   <rom id="zintrckb" name="Zintrick / Oshidashi Zentrix (bootleg of CD version)" />
+  <rom id="zintrckbp" name="Zintrick / Oshidashi Zentrix (bootleg of CD version, multi-V)" />
   <rom id="zintrkcd" name="Zintrick / Oshidashi Zentrix (Neo CD conversion)" />
   <rom id="zip100_ide" name="Iomega Zip 100MB IDE Drive" />
   <rom id="zipzap" vert="true" name="Zip &amp; Zap (Explicit)" />

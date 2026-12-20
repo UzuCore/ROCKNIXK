@@ -21,3 +21,12 @@ makeinstall_host() {
   make install-include PREFIX="${TOOLCHAIN}"
   make install-lib PREFIX="${TOOLCHAIN}"
 }
+
+make_target() {
+  make libgif.so CC="$CC" CFLAGS="$CFLAGS -std=gnu99 -fPIC" LDFLAGS="$LDFLAGS"
+}
+
+makeinstall_target() {
+  make install-include install-shared-lib PREFIX=/usr DESTDIR="$SYSROOT_PREFIX"
+  make install-shared-lib PREFIX=/usr DESTDIR="$INSTALL"
+}

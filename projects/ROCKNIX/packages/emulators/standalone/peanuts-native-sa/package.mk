@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 PKG_NAME="peanuts-native-sa"
-PKG_VERSION="663e598b3c9381410eae6ba66be1afe7dbf587ce"
+PKG_VERSION="b208b0cc8ca47ddb38acfe956aa6e7a6a07847d2"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/igawa6/peanuts-native"
 PKG_URL="${PKG_SITE}.git"
@@ -89,5 +89,5 @@ makeinstall_target() {
   cp -a "${build_dir}/profiles/." "${INSTALL}/usr/share/peanuts-native/profiles/"
   install -Dm644 "${PKG_BUILD}/dm/third_party/fonts/NotoSans-Regular-subset.ttf" "${INSTALL}/usr/share/peanuts-native/fonts/standard.ttf" || return 1
   install -Dm644 "${PKG_BUILD}/dm/third_party/fonts/OFL.txt" "${INSTALL}/usr/share/peanuts-native/fonts/OFL.txt" || return 1
-  printf 'commit %s\nversion 0.1.11-1\n' "${PKG_VERSION}" > "${INSTALL}/usr/share/peanuts-native/source"
+  printf 'commit %s\nversion 0.2.2.1\n' "${PKG_VERSION}" > "${INSTALL}/usr/share/peanuts-native/source"
 }

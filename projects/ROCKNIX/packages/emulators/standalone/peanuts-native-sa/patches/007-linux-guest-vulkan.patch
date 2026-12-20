@@ -1,7 +1,8 @@
 diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
+index 643369a..fd9d195 100644
 --- a/dm/gfx/vk_android/vka_guest.c
 +++ b/dm/gfx/vk_android/vka_guest.c
-@@ -13,6 +13,12 @@
+@@ -13,6 +13,12 @@ static PFN_vkGetInstanceProcAddr gipa;
  static PFN_vkGetDeviceProcAddr real_gdpa;
  static PFN_vkCreateInstance create_instance;
  static PFN_vkEnumerateInstanceExtensionProperties enumerate_extensions;
@@ -14,7 +15,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
  static PFN_vkCreateGraphicsPipelines compile_pipelines __attribute__((used));  // read by the entry below
  
  // KH2 draws on a 72 KiB nn::os fiber. A cold Android pipeline compile may use
-@@ -87,8 +93,15 @@
+@@ -87,8 +93,15 @@ static void load_noalloc(void);
  static void load_proxy(void);
  static void open_loader(void) {
      loader = vka_driver_open();
@@ -31,7 +32,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
      gipa = (PFN_vkGetInstanceProcAddr)dlsym(loader, "vkGetInstanceProcAddr");
      create_instance = (PFN_vkCreateInstance)dlsym(loader, "vkCreateInstance");
      enumerate_extensions = (PFN_vkEnumerateInstanceExtensionProperties)dlsym(loader, "vkEnumerateInstanceExtensionProperties");
-@@ -107,23 +120,56 @@
+@@ -107,23 +120,56 @@ static void open_loader(void) {
      if (!gipa || !create_instance || !enumerate_extensions) die("[RED] guest Vulkan: selected loader lacks Vulkan instance dispatch");
      load_noalloc();
      load_proxy();
@@ -71,7 +72,8 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
 +        names = malloc(capacity * sizeof *names);
          if (!names) return VK_ERROR_OUT_OF_HOST_MEMORY;
      }
-+    VkInstanceCreateInfo ci = *in;
+-    for (uint32_t i = 0; i < in->enabledExtensionCount; ++i) names[i] = android_extension_name(in->ppEnabledExtensionNames[i]);
+     VkInstanceCreateInfo ci = *in;
 +#ifdef NX_LINUX
 +    uint32_t n = 0;
 +    int vi = 0;
@@ -87,13 +89,12 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
 +    }
 +    ci.enabledExtensionCount = n;
 +#else
-     for (uint32_t i = 0; i < in->enabledExtensionCount; ++i) names[i] = android_extension_name(in->ppEnabledExtensionNames[i]);
--    VkInstanceCreateInfo ci = *in;
++    for (uint32_t i = 0; i < in->enabledExtensionCount; ++i) names[i] = android_extension_name(in->ppEnabledExtensionNames[i]);
 +#endif
      ci.ppEnabledExtensionNames = names;
      FP_IN; VkResult r = create_instance(&ci, NULL, instance); FP_OUT;
      if (names != local) free(names);
-@@ -147,11 +193,19 @@
+@@ -148,12 +194,21 @@ typedef struct GSwap {
      VkSwapchainKHR real; uint64_t epoch; uint32_t nreal; VkImage img[GMAX]; VkSemaphore copied[GMAX], acq[GMAX]; uint32_t acq_at;
      uint32_t n; VkImage proxy[GMAX]; VkDeviceMemory mem[GMAX]; VkFence done[GMAX]; int busy[GMAX];
      uint32_t family; VkQueue cq; VkCommandPool pool; VkCommandBuffer cb[GMAX];
@@ -102,6 +103,8 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
 +    uint64_t serial, acquired_serial[GMAX];
 +    uint32_t next_proxy, acquired_real[GMAX];
 +    int acquired[GMAX];
++#else
+     uint32_t turn, real_of[GMAX];   // the guest's next image; the real image each guest image was acquired from
 +#endif
  } GSwap;
  static GSurf *surfaces; static GSwap *swaps;
@@ -113,7 +116,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
  static struct { VkQueue q; uint32_t family; pthread_mutex_t mu; } queues[16] = {[0 ... 15] = {.mu = PTHREAD_MUTEX_INITIALIZER}}; static _Atomic unsigned nqueues;
  static pthread_mutex_t other_queue_mu = PTHREAD_MUTEX_INITIALIZER;   // a queue not from vkGetDeviceQueue
  static pthread_mutex_t *queue_lock(VkQueue q) {
-@@ -164,12 +218,20 @@
+@@ -166,12 +221,20 @@ static pthread_mutex_t *queue_lock(VkQueue q) {
      X(vkCmdPipelineBarrier) X(vkCmdCopyImage) X(vkCreateSemaphore) X(vkDestroySemaphore) X(vkCreateFence) X(vkDestroyFence) X(vkResetFences) \
      X(vkGetPhysicalDeviceMemoryProperties) \
      X(vkGetPhysicalDeviceQueueFamilyProperties)
@@ -134,7 +137,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
  #undef PX_LOAD
  }
  static GSurf *surf_of(VkSurfaceKHR h) { for (GSurf *s = surfaces; s; s = s->next) if ((uint64_t)(uintptr_t)s == (uint64_t)h) return s; return NULL; }
-@@ -205,31 +267,71 @@
+@@ -207,34 +270,74 @@ static int surf_window(GSurf *g) {
      for (GSwap *s = swaps; s; s = s->next) if (s->surf == g && s->real) swap_drop_real(s);   // made on the old window
      if (g->real) real_vkDestroySurfaceKHR(g->inst, g->real, NULL);
      g->real = VK_NULL_HANDLE;
@@ -180,6 +183,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
 +#endif
      ci.surface = s->surf->real; ci.oldSwapchain = VK_NULL_HANDLE; ci.minImageCount = s->want_min;
      ci.imageUsage |= VK_IMAGE_USAGE_TRANSFER_DST_BIT;
+     uint32_t least = 1;   // the fewest images worth asking Android for
      if (last_physical) {   // Android lists IDENTITY / rotations and OPAQUE / INHERIT; a Switch game may ask for a transform or alpha the Android surface lacks
          VkSurfaceCapabilitiesKHR caps;
          if (real_vkGetPhysicalDeviceSurfaceCapabilitiesKHR(last_physical, ci.surface, &caps) == VK_SUCCESS) {
@@ -205,11 +209,13 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
 +                    (VkCompositeAlphaFlagBitsKHR)(caps.supportedCompositeAlpha & (0u - caps.supportedCompositeAlpha));
 +#else
                  ci.compositeAlpha = caps.supportedCompositeAlpha & VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR ? VK_COMPOSITE_ALPHA_OPAQUE_BIT_KHR : VK_COMPOSITE_ALPHA_INHERIT_BIT_KHR;
+             // The surface's minimum is above the guest's ask (Android 15 and later: 4): asking for fewer is outside the spec and gives no fewer images
+             if (caps.minImageCount > s->asked) { least = caps.minImageCount; if (ci.minImageCount < least) ci.minImageCount = least; }
 +#endif
              if (!(caps.supportedUsageFlags & VK_IMAGE_USAGE_TRANSFER_DST_BIT)) VRED("guest swapchain: the Android surface lists no transfer destination use (0x%x)", caps.supportedUsageFlags);
              static int told; if (told++ < 4) VLOG("guest surface caps: current %ux%u transform 0x%x (supported 0x%x), alpha 0x%x, images %u..%u", caps.currentExtent.width, caps.currentExtent.height,
                   caps.currentTransform, caps.supportedTransforms, caps.supportedCompositeAlpha, caps.minImageCount, caps.maxImageCount);
-@@ -238,6 +340,9 @@
+@@ -243,6 +346,9 @@ static int swap_window(GSwap *s) {
      FP_IN; VkResult r = real_vkCreateSwapchainKHR(s->dev, &ci, NULL, &s->real); FP_OUT;
      // The Switch gives exactly the images asked for. Android's WSI adds the compositor's undequeued buffers: ask for fewer until the count matches (crash with a 4th image, 2026-11-30)
      uint32_t n = 0;
@@ -219,7 +225,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
      for (int tries = 0; r == VK_SUCCESS && tries < 4; tries++) {
          n = 0; real_vkGetSwapchainImagesKHR(s->dev, s->real, &n, NULL);
          VLOG("guest swapchain: %u images for minImageCount %u (game asked %u)", n, ci.minImageCount, s->asked);
-@@ -247,7 +352,8 @@
+@@ -252,7 +358,8 @@ static int swap_window(GSwap *s) {
          ci.minImageCount = want;
          FP_IN; r = real_vkCreateSwapchainKHR(s->dev, &ci, NULL, &s->real); FP_OUT;
      }
@@ -229,7 +235,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
      if (r == VK_SUCCESS) { s->nreal = n; real_vkGetSwapchainImagesKHR(s->dev, s->real, &s->nreal, s->img); }
      VkSemaphoreCreateInfo sci = {.sType = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO};
      for (uint32_t i = 0; r == VK_SUCCESS && i < s->nreal; i++) {
-@@ -256,11 +362,18 @@
+@@ -261,12 +368,19 @@ static int swap_window(GSwap *s) {
      }
      VLOG("guest vkCreateSwapchainKHR: %d (%ux%u, format %d, %u images, transform 0x%x, present mode %d; Android swapchain under the guest's)", r, ci.imageExtent.width, ci.imageExtent.height,
           ci.imageFormat, s->nreal, ci.preTransform, ci.presentMode);
@@ -243,12 +249,13 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
 +    s->real_extent = ci.imageExtent; ++s->serial;
 +    VLOG("guest swapchain: Linux %u real images for %u guest images, %ux%u", s->nreal, s->n, ci.imageExtent.width, ci.imageExtent.height);
 +#else
-     if (s->nreal != s->n) VRED("guest swapchain: %u Android images for the guest's %u", s->nreal, s->n);
+     if (s->nreal < s->n) VRED("guest swapchain: %u Android images for the guest's %u", s->nreal, s->n);
+     else if (s->nreal > s->n) VLOG("guest swapchain: %u Android images for the guest's %u (the guest gets its own in turn)", s->nreal, s->n);
 +#endif
      return 1;
  }
  
-@@ -365,17 +478,45 @@
+@@ -371,6 +485,28 @@ static void guest_vkGetDeviceQueue(VkDevice d, uint32_t family, uint32_t index,
      if (g && surf_window(g) && vka_guest_begin_wsi(g->epoch)) { VkSurfaceKHR rs = g->real; r = real_##name args; vka_guest_end_wsi(); } \
      pthread_mutex_unlock(&present_mu); return r; }
  SURFACE_QUERY(vkGetPhysicalDeviceSurfaceSupportKHR, (VkPhysicalDevice d, uint32_t queue, VkSurfaceKHR s, VkBool32 *out), (d, queue, rs, out))
@@ -274,7 +281,13 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
 +    return r;
 +}
 +#else
- SURFACE_QUERY(vkGetPhysicalDeviceSurfaceCapabilitiesKHR, (VkPhysicalDevice d, VkSurfaceKHR s, VkSurfaceCapabilitiesKHR *out), (d, rs, out))
+ // A guest may ask for the surface's minimum image count, yet size its per-frame arrays for 3 and index them with the acquired image index.
+ // Android 15 and later surfaces report a minimum of 4 (Qualcomm's driver and Turnip alike); image 3 then reads past those arrays. The guest's
+ // images are this file's own (GSwap, handed out in turn), so the guest is told a minimum of at most 3, what Android 13 reports
+@@ -385,16 +521,22 @@ static VkResult guest_vkGetPhysicalDeviceSurfaceCapabilitiesKHR(VkPhysicalDevice
+     }
+     return r;
+ }
 +#endif
  SURFACE_QUERY(vkGetPhysicalDeviceSurfaceFormatsKHR, (VkPhysicalDevice d, VkSurfaceKHR s, uint32_t *n, VkSurfaceFormatKHR *out), (d, rs, n, out))
  SURFACE_QUERY(vkGetPhysicalDeviceSurfacePresentModesKHR, (VkPhysicalDevice d, VkSurfaceKHR s, uint32_t *n, VkPresentModeKHR *out), (d, rs, n, out))
@@ -295,7 +308,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
      pthread_mutex_unlock(&present_mu);
      if (!ok) return VK_NOT_READY;
      if (!vka_guest_begin_wsi(e)) return VK_NOT_READY;
-@@ -399,19 +540,47 @@
+@@ -418,20 +560,47 @@ static VkResult guest_vkAcquireNextImageKHR(VkDevice d, VkSwapchainKHR h, uint64
      for (;;) {
          uint64_t spent = now_ns() - start, left = timeout == UINT64_MAX ? UINT64_MAX : timeout > spent ? timeout - spent : 0;
          uint32_t j = 0;
@@ -323,12 +336,12 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
          if (r == VK_SUCCESS) {
 +#ifdef NX_LINUX
 +            uint32_t i = slot;
-+#else
-             uint32_t i = j % s->n;
-+#endif
-             pthread_mutex_lock(&present_mu);
-+#ifdef NX_LINUX
++            pthread_mutex_lock(&present_mu);
 +            s->acquired_real[i] = j; s->acquired_serial[i] = serial;
++#else
+             pthread_mutex_lock(&present_mu);
+             uint32_t i = s->turn++ % s->n;   // in turn, as the Switch gives them: Android may have more real images than the guest
+             s->real_of[i] = j;
 +#endif
              if (s->busy[i]) { FP_IN; fpreal_vkWaitForFences(s->dev, 1, &s->done[i], VK_TRUE, UINT64_MAX); FP_OUT; }   // the last copy out of this image (a present after a window change)
              pthread_mutex_unlock(&present_mu);
@@ -345,7 +358,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
          if (r == VK_NOT_READY) { if (!waiting++) VLOG("guest vkAcquireNextImageKHR: no window: waiting for one"); wait_window(); }
      }
  }
-@@ -455,7 +624,11 @@
+@@ -475,7 +644,11 @@ static VkResult copy_submit(GSwap *s, VkQueue q, uint32_t i, uint32_t j, const V
          VkQueueFamilyProperties fp[16]; uint32_t nf = 16;
          px_vkGetPhysicalDeviceQueueFamilyProperties(last_physical, &nf, fp);
          uint32_t fam = UINT32_MAX; VkQueue cq = VK_NULL_HANDLE; unsigned nq = atomic_load(&nqueues);
@@ -357,7 +370,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
          for (unsigned k = 0; k < nq; k++) if (queues[k].q == q && queues[k].family < nf && (fp[queues[k].family].queueFlags & runs)) { cq = q; fam = queues[k].family; }
          for (unsigned k = 0; k < nq && !cq; k++) if (queues[k].family < nf && (fp[queues[k].family].queueFlags & VK_QUEUE_GRAPHICS_BIT)) { cq = queues[k].q; fam = queues[k].family; }
          if (!cq) { VRED("guest present: no queue of the game's runs transfer commands (present queue %p)", (void *)q); return VK_ERROR_INITIALIZATION_FAILED; }
-@@ -478,9 +651,27 @@
+@@ -498,9 +671,27 @@ static VkResult copy_submit(GSwap *s, VkQueue q, uint32_t i, uint32_t j, const V
      px_vkBeginCommandBuffer(cb, &bi);
      barrier(cb, s->proxy[i], VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, 0, VK_ACCESS_TRANSFER_READ_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT);
      barrier(cb, s->img[j], VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 0, VK_ACCESS_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_ALL_COMMANDS_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT);
@@ -388,8 +401,18 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
      barrier(cb, s->img[j], VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, VK_ACCESS_TRANSFER_WRITE_BIT, 0, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT);
      barrier(cb, s->proxy[i], VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, VK_IMAGE_LAYOUT_PRESENT_SRC_KHR, 0, 0, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT);
      px_vkEndCommandBuffer(cb);
-@@ -514,13 +705,17 @@
-     // The guest's image i goes to real image i, which its acquire took. After a window change that real image is not acquired: the host takes one
+@@ -528,19 +719,27 @@ static VkResult guest_vkQueuePresentKHR(VkQueue q, const VkPresentInfoKHR *info)
+         if (info->pResults) for (uint32_t i = 0; i < info->swapchainCount; ++i) info->pResults[i] = VK_ERROR_SURFACE_LOST_KHR;
+         return VK_ERROR_SURFACE_LOST_KHR;
+     }
++    #ifdef NX_LINUX
++    uint32_t i = info->pImageIndices[0], j = i;
++#else
+     uint32_t i = info->pImageIndices[0], j = s->real_of[i];
++#endif
+     VkSemaphore own = VK_NULL_HANDLE;
+     VkResult r = VK_SUCCESS;
+     // The guest's image i goes to the real image its acquire took. After a window change that real image is not acquired: the host takes one
      // itself (its own semaphore), waiting for a window as the acquire does
      int same = s->real && s->epoch == s->surf->epoch && s->epoch == now_epoch();
 +#ifdef NX_LINUX
@@ -407,7 +430,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
              pthread_mutex_lock(&present_mu);
              if (r == VK_SUCCESS) { own = sem; break; }
              if (r != VK_TIMEOUT && r != VK_NOT_READY) break;
-@@ -541,6 +736,7 @@
+@@ -561,6 +760,7 @@ static VkResult guest_vkQueuePresentKHR(VkQueue q, const VkPresentInfoKHR *info)
          goto done;
      }
      if (r == VK_SUCCESS) {
@@ -415,7 +438,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
          // The Android swapchain scales the queued source rectangle to the window. Do not redraw or resize the guest image
          int xywh[4]; dm_vi_layer_crop(xywh);
          guest_crop_rect rect = guest_buffer_crop(xywh, s->ci.imageExtent.width, s->ci.imageExtent.height);
-@@ -549,6 +745,7 @@
+@@ -569,6 +769,7 @@ static VkResult guest_vkQueuePresentKHR(VkQueue q, const VkPresentInfoKHR *info)
              if (err) VRED("guest VI buffer crop rejected: %d", err);
              else { last_crop = rect; crop_applied = 1; VLOG("guest VI source [%d,%d..%d,%d] on %ux%u (empty = full)", rect.left, rect.top, rect.right, rect.bottom, s->ci.imageExtent.width, s->ci.imageExtent.height); }
          }
@@ -423,7 +446,7 @@ diff --git a/dm/gfx/vk_android/vka_guest.c b/dm/gfx/vk_android/vka_guest.c
          r = copy_submit(s, q, i, j, info, own);
          if (r == VK_SUCCESS) {
              VkPresentInfoKHR pi = {.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR, .waitSemaphoreCount = 1, .pWaitSemaphores = &s->copied[j],
-@@ -567,6 +764,9 @@
+@@ -587,6 +788,9 @@ static VkResult guest_vkQueuePresentKHR(VkQueue q, const VkPresentInfoKHR *info)
          if (r == VK_SUBOPTIMAL_KHR || r == VK_ERROR_OUT_OF_DATE_KHR || r == VK_ERROR_SURFACE_LOST_KHR) r = VK_SUCCESS;
      }
  done:
