@@ -434,15 +434,21 @@ def import_compressed(cache, paths, keys, title, version, env, pack_dump):
 
 
 def build_pack(source, title, version, pack, env, profile=None):
-    sys.path.insert(0, str(TOOLS / "peanuts/scripts"))
-    from peanuts_build import PC_DECODE, PC_REFUSE
-    if profile is None and title in PC_REFUSE:
-        die(f"Upstream desktop packer has not validated this game: {PC_REFUSE[title]}")
-    if profile is None and PC_DECODE.get(title):
-        env["DM_OODLE_OOZ"] = str(SHARED / "bin/unoodle")
-    shader_map = TOOLS / "dm/games" / title / "shader_map.tsv"
-    if profile is None and title in PC_DECODE and shader_map.is_file() and "/ue_shaders/" in shader_map.read_text(errors="replace"):
-        env["DM_UE_DECODE"] = str(pack.parent / "ue-decoded")
+    if profile is None:
+        sys.path.insert(0, str(TOOLS / "peanuts/scripts"))
+        from peanuts_build import pc_build
+
+        # The locked upstream now records desktop shader preparation per title.
+        # ROCKNIX already packages its ARM64 decoder; don't build tools at runtime.
+        decode, reason = pc_build(title)
+        if decode == "refuse":
+            die(f"Upstream desktop packer has not validated this game: {reason}")
+        if decode == "oodle":
+            env["DM_OODLE_OOZ"] = str(SHARED / "bin/unoodle")
+        shader_map = TOOLS / "dm/games" / title / "shader_map.tsv"
+        if (decode in ("oodle", "unreal") and shader_map.is_file()
+                and "/ue_shaders/" in shader_map.read_text(errors="replace")):
+            env["DM_UE_DECODE"] = str(pack.parent / "ue-decoded")
     jobs = max(1, min(4, os.cpu_count() or 1))
     run([sys.executable, TOOLS / "scripts/pack_android.py", source,
          "--version", version, "--out", pack, "-j", 2, "-J", jobs,
