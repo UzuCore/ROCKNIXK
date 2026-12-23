@@ -7,7 +7,7 @@ PKG_SHA256="e9615bad3794121be740aef7270fe3bec75e9b372fbaadaf8a07bb8fe2aa016a"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/scummvm/scummvm"
 PKG_URL="${PKG_SITE}/archive/refs/tags/v${PKG_VERSION}.tar.gz"
-PKG_DEPENDS_TARGET="toolchain SDL2 SDL2_net freetype fluidsynth soundfont-generaluser pipewire libtheora giflib"
+PKG_DEPENDS_TARGET="toolchain SDL2 SDL2_net freetype fluidsynth soundfont-generaluser pipewire libtheora giflib libvorbis libogg libjpeg-turbo libpng libvpx zlib libmpeg2 curl"
 PKG_LONGDESC="Script Creation Utility for Maniac Mansion Virtual Machine"
 PKG_BUILD_FLAGS="-cfg-libs"
 
@@ -21,7 +21,7 @@ PKG_CONFIGURE_OPTS_TARGET="--host=${TARGET_NAME} \
                            --enable-optimizations"
 
 case ${DEVICE} in
-  SM8550|SM8650)
+  SM8550|SM7675|SM8650)
     PKG_CONFIGURE_OPTS_TARGET+=" --disable-opengl-game --disable-opengl-game-classic --disable-opengl-game-shaders --opengl-mode=none"
     ;;
   *)

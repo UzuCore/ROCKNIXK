@@ -3,12 +3,12 @@
 # Copyright (C) 2023 JELOS (https://github.com/JustEnoughLinuxOS)
 
 PKG_NAME="ppsspp-sa"
+PKG_VERSION="267700baf996270cbc17dc8df31d6f817f6a25b2" # v2.0.1
+CHEAT_DB_VERSION="3c471523c923e6a3dcd57f68bbee97ffcdfd413c" # Update cheat.db (02/12/2026)
+PKG_LICENSE="GPL-2.0-or-later"
 PKG_SITE="https://github.com/hrydgard/ppsspp"
 PKG_URL="${PKG_SITE}.git"
-PKG_VERSION="d357e6a32934800d3d80b49f910a603e1b069751" # v1.20.3
-CHEAT_DB_VERSION="dda4bf5e2d4f4980ded2459c8e0095b59978caf8" # Update cheat.db (30/03/2026)
-PKG_LICENSE="GPLv2"
-PKG_DEPENDS_TARGET="toolchain libzip SDL2 zlib"
+PKG_DEPENDS_TARGET="toolchain libzip SDL3 SDL3_ttf zlib"
 PKG_LONGDESC="PPSSPPDL"
 
 
@@ -90,7 +90,6 @@ pre_make_target() {
 makeinstall_target() {
   mkdir -p ${INSTALL}/usr/bin
   cp ${PKG_DIR}/scripts/* ${INSTALL}/usr/bin
-  #cp PPSSPPSDL ${INSTALL}/usr/bin/ppsspp
   cp PPSSPPGold ${INSTALL}/usr/bin/ppsspp
   chmod 0755 ${INSTALL}/usr/bin/*
   ln -sf /storage/.config/ppsspp/assets ${INSTALL}/usr/bin/assets

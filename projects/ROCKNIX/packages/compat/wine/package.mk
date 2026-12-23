@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present JELOS (https://github.com/JustEnoughLinuxOS)
 
 PKG_NAME="wine"
-PKG_VERSION="11.18"
-PKG_SHA256="a903e2c6f555ee897e764b3525f1163c8ca129fd257933ea570d4070bf47e1c3"
+PKG_VERSION="12.0-rc2"
+PKG_SHA256="e807265f423b58406a40e8f1ec4cceee924f68d86b54817fbad9651e1c3823e3"
 PKG_LICENSE="MIT"
 PKG_SITE="https://github.com/Kron4ek/Wine-Builds"
 PKG_URL="${PKG_SITE}/releases/download/${PKG_VERSION}/wine-${PKG_VERSION}-staging-tkg-amd64-wow64.tar.xz"

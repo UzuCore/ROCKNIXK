@@ -155,7 +155,15 @@ steam_scope_reexec_if_needed() {
 
 steam_dual_screen_begin() {
   if [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ]; then
-    PREFER_OUTPUT="--prefer-output $SDL_VIDEO_DISPLAY_PRIORITY"
+    # An external display is the main output while connected (output_monitor),
+    # and W/H/refresh above come from it.
+    local main=$(output_list | awk '$5 == "true" { print $1; exit }')
+    local prefer=${SDL_VIDEO_DISPLAY_PRIORITY}
+    case ",${prefer}," in
+      *",${main},"*) ;;
+      *) prefer=${main:+${main},}${prefer} ;;
+    esac
+    PREFER_OUTPUT="--prefer-output ${prefer}"
   fi
 }
 
@@ -169,6 +177,10 @@ steam_arm64_binfmt_and_proton_prep() {
   echo 0 > /proc/sys/fs/binfmt_misc/box32
   echo 0 > /proc/sys/fs/binfmt_misc/box64
   rm "/storage/.local/share/Steam/compatibilitytools.d/compatibilitytool.vdf"
+  # x86 games load steamclient.so via ~/.steam/sdk64|sdk32, which the linuxarm64 client does not create.
+  mkdir -p /storage/.steam
+  ln -sfn /storage/.local/share/Steam/linux64 /storage/.steam/sdk64
+  ln -sfn /storage/.local/share/Steam/linux32 /storage/.steam/sdk32
 }
 
 steam_launch_bigpicture() {

@@ -272,9 +272,9 @@ function clear_setting() {
       log "Remove setting [${1}]"
       if [ ! -f "${TMP_CONFIG}.sed" ]
       then
-          echo -n 'sed -i "/^'${1}'/d;' >${TMP_CONFIG}.sed
+          echo -n 'sed -i "/^'${1}' = /d;' >${TMP_CONFIG}.sed
       else
-          echo -n ' /^'${1}'/d;' >>${TMP_CONFIG}.sed
+          echo -n ' /^'${1}' = /d;' >>${TMP_CONFIG}.sed
       fi
 }
 
@@ -692,6 +692,8 @@ function set_integerscale() {
 function set_shader() {
     local SHADER="$(game_setting shaderset)"
     case ${SHADER} in
+        "")
+        ;;
         0|false|none)
             add_setting "none" "video_shader_enable" "false"
         ;;
@@ -1095,6 +1097,23 @@ EOF
     fi
 }
 
+function set_azaharopts() {
+    log "Set up Azahar..."
+    if [ "${CORE}" = "azahar" ] && [ "${DEVICE_HAS_DUAL_SCREEN}" = "true" ]
+    then
+        local AZAHARDIR="${RETROARCH_PATH}/config/Azahar"
+        if [ ! -d "${AZAHARDIR}" ]
+        then
+            mkdir -p "${AZAHARDIR}"
+        fi
+
+        if ! grep -q "^citra_layout_option = " "${AZAHARDIR}/Azahar.opt" 2>/dev/null
+        then
+            echo 'citra_layout_option = "default"' >>"${AZAHARDIR}/Azahar.opt"
+        fi
+    fi
+}
+
 function set_atari() {
     log "Set up Atari (FIXME)..."
     if [ "${CORE}" = "atari800" ]
@@ -1363,6 +1382,7 @@ set_dreamcastopts &
 ### a single process when all forks complete.
 wait
 set_melondsdsopts
+set_azaharopts
 flush_settings
 
 cleanup

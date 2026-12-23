@@ -28,7 +28,7 @@ fi
 
 # Ship ARMSX2's Turnip on supported Adreno devices.
 case ${DEVICE} in
-  SM4450|SM6115|SM8250|SM8550|SM8650|SM8750|SDM845)
+  SM4450|SM6115|SM7675|SM8250|SM8550|SM8650|SM8750|SDM845)
     PKG_DEPENDS_TARGET+=" armsx2-turnip"
     ;;
 esac
