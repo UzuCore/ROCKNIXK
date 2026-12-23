@@ -1,0 +1,26 @@
+diff --git a/linux/appimage/AppRun b/linux/appimage/AppRun
+--- a/linux/appimage/AppRun
++++ b/linux/appimage/AppRun
+@@ -10,7 +10,7 @@
+ # Settings: ~/.config/banananative/settings.env (every game) and <title ID>.env (one game), lines KEY=VALUE
+ # (docs/env_switches.tsv). Saves, caches and logs: ~/.local/share/banananative/<title ID>/.
+ APPDIR=${APPDIR:-$(cd "$(dirname "$0")" && pwd)}
+-BIN="$APPDIR/usr/bin"
++BIN="${BANANANATIVE_HOST_DIR:-$APPDIR/usr/bin}"
+ ids() { for f in "$BIN"/nxhost_*; do [ -x "$f" ] && echo "${f##*/nxhost_}"; done; }
+ # launcher.log: one block per start (what was asked, the display environment, why it stopped), since Steam shows none of it
+ LLOG="${XDG_DATA_HOME:-$HOME/.local/share}/banananative/launcher.log"; mkdir -p "${LLOG%/*}" 2>/dev/null
+diff --git a/linux/appimage/launcher.py b/linux/appimage/launcher.py
+--- a/linux/appimage/launcher.py
++++ b/linux/appimage/launcher.py
+@@ -33,7 +33,9 @@
+ SRC = source()
+ 
+ def hosts():
+-    return {f[len('nxhost_'):] for f in os.listdir(os.path.join(APPDIR, 'usr/bin')) if f.startswith('nxhost_')}
++    host_dir = os.environ.get('BANANANATIVE_HOST_DIR', os.path.join(APPDIR, 'usr/bin'))
++    return {f[len('nxhost_'):] for f in os.listdir(host_dir) if f.startswith('nxhost_')
++            and os.access(os.path.join(host_dir, f), os.X_OK)} if os.path.isdir(host_dir) else set()
+ 
+ def tsv(path):
+     d = {}

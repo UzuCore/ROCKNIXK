@@ -146,6 +146,11 @@ case "${DEVICE}" in
     ;;
 esac
 
+# BananaNative is currently packaged only for SM8750.
+if [ "${DEVICE}" = "SM8750" ]; then
+  PKG_EMUS+=" banananative-sa"
+fi
+
 # Split building emulators into 2 stages, needed to fit the jobs into the 6 hour GH runner time limit.
 case "${TARGET_TYPE}" in
   cores_only)
@@ -760,6 +765,9 @@ makeinstall_target() {
   case ${DEVICE} in
     SDM845|SM8250|SM8550|SM8650|SM8750)
       add_emu_core switch2 lichii lichii-sa true
+      if [ "${DEVICE}" = "SM8750" ]; then
+        add_emu_core switch2 banananative banananative-sa false
+      fi
       add_es_system switch2
       install_script "Start Lichii.sh"
     ;;
