@@ -1,0 +1,57 @@
+diff --git a/src/dedicated_room/yuzu_room.cpp b/src/dedicated_room/yuzu_room.cpp
+--- a/src/dedicated_room/yuzu_room.cpp
++++ b/src/dedicated_room/yuzu_room.cpp
+@@ -140,9 +140,9 @@
+     int option_index = 0;
+     char* endarg;
+ 
+-    char* new_argv0 = argv[0];
++    std::string help_command = argv[0];
+     if (called_by_option) {
+-        strncat(new_argv0, " --room", 8);
++        help_command += " --room";
+     }
+ 
+     std::string room_name;
+@@ -225,7 +225,7 @@
+                 log_file.assign(optarg);
+                 break;
+             case 'h':
+-                PrintHelp(argv[0]);
++                PrintHelp(help_command.c_str());
+                 std::exit(0);
+             case 'v':
+                 PrintVersion();
+@@ -238,12 +238,12 @@
+ 
+     if (room_name.empty()) {
+         LOG_ERROR(Network, "Room name is empty!");
+-        PrintHelp(argv[0]);
++        PrintHelp(help_command.c_str());
+         std::exit(-1);
+     }
+     if (preferred_game.empty()) {
+         LOG_ERROR(Network, "Preferred game is empty!");
+-        PrintHelp(argv[0]);
++        PrintHelp(help_command.c_str());
+         std::exit(-1);
+     }
+     if (preferred_game_id == 0) {
+@@ -255,7 +255,7 @@
+         LOG_ERROR(Network,
+                   "max_members needs to be in the range 2 - {}!",
+                   Network::MaxConcurrentConnections);
+-        PrintHelp(argv[0]);
++        PrintHelp(help_command.c_str());
+         std::exit(-1);
+     }
+     if (bind_address.empty()) {
+@@ -263,7 +263,7 @@
+     }
+     if (port > UINT16_MAX) {
+         LOG_ERROR(Network, "Port needs to be in the range 0 - 65535!");
+-        PrintHelp(argv[0]);
++        PrintHelp(help_command.c_str());
+         std::exit(-1);
+     }
+     if (ban_list_file.empty()) {

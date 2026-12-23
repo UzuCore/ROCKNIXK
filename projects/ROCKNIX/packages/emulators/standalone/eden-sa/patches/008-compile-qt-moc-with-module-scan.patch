@@ -1,0 +1,127 @@
+--- a/src/qt_common/CMakeLists.txt
++++ b/src/qt_common/CMakeLists.txt
+@@ -42,6 +42,11 @@
+     discord/discord.h
+     render/context.h
+     render/emu_thread.h render/emu_thread.cpp)
++
++# CMake < 4.5 does not scan its auto-generated mocs_compilation.cpp.
++if (CMAKE_VERSION VERSION_LESS "4.5")
++    target_sources(qt_common PRIVATE module_moc.cpp)
++endif()
+ 
+ create_target_directory_groups(qt_common)
+ 
+--- /dev/null
++++ b/src/qt_common/module_moc.cpp
+@@ -0,0 +1,9 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++// Compile Qt metaobjects in a module-scanned source on CMake before 4.5.
++#include "abstract/moc_frontend.cpp"
++#include "abstract/moc_progress.cpp"
++#include "game_list/moc_model.cpp"
++#include "game_list/moc_worker.cpp"
++#include "moc_qt_string_lookup.cpp"
++#include "render/moc_emu_thread.cpp"
+--- a/src/yuzu/CMakeLists.txt
++++ b/src/yuzu/CMakeLists.txt
+@@ -478,6 +478,11 @@
+ # Remember that the linker is incredibly stupid.
+ target_link_libraries(yuzu PRIVATE OpenSSL::SSL OpenSSL::Crypto SDL3::SDL3)
+ 
++# CMake < 4.5 does not scan its auto-generated mocs_compilation.cpp.
++if (CMAKE_VERSION VERSION_LESS "4.5")
++    target_sources(yuzu PRIVATE module_moc.cpp)
++endif()
++
+ create_target_directory_groups(yuzu)
+ 
+ # Small updater shim.
+--- /dev/null
++++ b/src/yuzu/module_moc.cpp
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-3.0-or-later
++
++// Compile Qt metaobjects in a module-scanned source on CMake before 4.5.
++#include "moc_about_dialog.cpp"
++#include "applets/moc_qt_amiibo_settings.cpp"
++#include "applets/moc_qt_controller.cpp"
++#include "applets/moc_qt_error.cpp"
++#include "applets/moc_qt_profile_select.cpp"
++#include "applets/moc_qt_software_keyboard.cpp"
++#include "applets/moc_qt_web_browser.cpp"
++#include "moc_bootmanager.cpp"
++#include "configuration/addon/moc_mod_select_dialog.cpp"
++#include "configuration/moc_configuration_shared.cpp"
++#include "configuration/moc_configure_audio.cpp"
++#include "configuration/moc_configure_camera.cpp"
++#include "configuration/moc_configure_cpu.cpp"
++#include "configuration/moc_configure_cpu_debug.cpp"
++#include "configuration/moc_configure_debug.cpp"
++#include "configuration/moc_configure_debug_controller.cpp"
++#include "configuration/moc_configure_debug_tab.cpp"
++#include "configuration/moc_configure_dialog.cpp"
++#include "configuration/moc_configure_filesystem.cpp"
++#include "configuration/moc_configure_general.cpp"
++#include "configuration/moc_configure_graphics.cpp"
++#include "configuration/moc_configure_graphics_advanced.cpp"
++#include "configuration/moc_configure_graphics_extensions.cpp"
++#include "configuration/moc_configure_hotkeys.cpp"
++#include "configuration/moc_configure_input.cpp"
++#include "configuration/moc_configure_input_advanced.cpp"
++#include "configuration/moc_configure_input_per_game.cpp"
++#include "configuration/moc_configure_input_player.cpp"
++#include "configuration/moc_configure_input_player_widget.cpp"
++#include "configuration/moc_configure_input_profile_dialog.cpp"
++#include "configuration/moc_configure_motion_touch.cpp"
++#include "configuration/moc_configure_mouse_panning.cpp"
++#include "configuration/moc_configure_network.cpp"
++#include "configuration/moc_configure_per_game.cpp"
++#include "configuration/moc_configure_per_game_addons.cpp"
++#include "configuration/moc_configure_player_assignment.cpp"
++#include "configuration/moc_configure_post_processing.cpp"
++#include "configuration/moc_configure_profile_manager.cpp"
++#include "configuration/moc_configure_ringcon.cpp"
++#include "configuration/moc_configure_system.cpp"
++#include "configuration/moc_configure_tas.cpp"
++#include "configuration/moc_configure_touch_from_button.cpp"
++#include "configuration/moc_configure_touch_widget.cpp"
++#include "configuration/moc_configure_touchscreen_advanced.cpp"
++#include "configuration/moc_configure_ui.cpp"
++#include "configuration/moc_configure_vibration.cpp"
++#include "configuration/moc_configure_web.cpp"
++#include "configuration/moc_shared_widget.cpp"
++#include "configuration/system/moc_new_user_dialog.cpp"
++#include "moc_data_dialog.cpp"
++#include "debugger/moc_controller.cpp"
++#include "moc_deps_dialog.cpp"
++#include "game/moc_carousel.cpp"
++#include "game/moc_game_card.cpp"
++#include "game/moc_game_grid.cpp"
++#include "game/moc_game_list.cpp"
++#include "game/moc_game_tree.cpp"
++#include "game/moc_search_field.cpp"
++#include "moc_hotkeys.cpp"
++#include "moc_install_dialog.cpp"
++#include "moc_libqt_common.cpp"
++#include "moc_loading_screen.cpp"
++#include "moc_main_window.cpp"
++#include "moc_migration_dialog.cpp"
++#include "moc_migration_worker.cpp"
++#include "multiplayer/moc_chat_room.cpp"
++#include "multiplayer/moc_client_room.cpp"
++#include "multiplayer/moc_direct_connect.cpp"
++#include "multiplayer/moc_host_room.cpp"
++#include "multiplayer/moc_lobby.cpp"
++#include "multiplayer/moc_message.cpp"
++#include "multiplayer/moc_moderation_dialog.cpp"
++#include "multiplayer/moc_state.cpp"
++#include "render/moc_performance_overlay.cpp"
++#include "moc_ryujinx_dialog.cpp"
++#include "moc_set_play_time_dialog.cpp"
++#include "util/moc_clickable_label.cpp"
++#include "util/moc_controller_navigation.cpp"
++#include "util/moc_limitable_input_dialog.cpp"
++#include "util/moc_overlay_dialog.cpp"
++#include "util/sequence_dialog/moc_sequence_dialog.cpp"

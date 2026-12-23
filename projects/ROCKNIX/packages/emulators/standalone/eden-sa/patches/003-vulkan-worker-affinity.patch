@@ -1,0 +1,112 @@
+diff --git a/src/video_core/renderer_vulkan/vk_scheduler.cpp b/src/video_core/renderer_vulkan/vk_scheduler.cpp
+--- a/src/video_core/renderer_vulkan/vk_scheduler.cpp
++++ b/src/video_core/renderer_vulkan/vk_scheduler.cpp
+@@ -10,6 +10,15 @@
+ #include <utility>
+ 
+ #include <format>
++
++#if defined(__linux__) && defined(__aarch64__) && !defined(__ANDROID__)
++#include <array>
++#include <cstdlib>
++#include <cstring>
++#include <fstream>
++#include <sched.h>
++#include <string>
++#endif
+ 
+ #include "video_core/renderer_vulkan/vk_query_cache.h"
+ 
+@@ -24,10 +33,82 @@
+ #include "video_core/vulkan_common/vulkan_device.h"
+ #include "video_core/vulkan_common/vulkan_wrapper.h"
+ 
++#if defined(__linux__) && defined(__aarch64__) && !defined(__ANDROID__)
++#include "common/logging.h"
++#endif
++
+ import common.thread;
+ import common.settings;
+ 
+ namespace Vulkan {
++
++#if defined(__linux__) && defined(__aarch64__) && !defined(__ANDROID__)
++namespace {
++
++void MaybePlaceLinuxVulkanWorker() {
++    const char* enabled = std::getenv("EDEN_LINUX_VK_WORKER_AFFINITY");
++    if (!enabled || std::strcmp(enabled, "1") != 0) {
++        return;
++    }
++
++    cpu_set_t allowed;
++    if (sched_getaffinity(0, sizeof(allowed), &allowed) != 0) {
++        LOG_INFO(Render_Vulkan, "Linux Vulkan worker affinity: allowed mask unavailable");
++        return;
++    }
++
++    // Discover topology within this thread's inherited mask, never the full machine.
++    std::array<unsigned int, CPU_SETSIZE> capacity{};
++    unsigned int fastest = 0;
++    int allowed_count = 0;
++    for (int cpu = 0; cpu < CPU_SETSIZE; ++cpu) {
++        if (!CPU_ISSET(cpu, &allowed)) {
++            continue;
++        }
++        ++allowed_count;
++        std::ifstream file{"/sys/devices/system/cpu/cpu" + std::to_string(cpu) + "/cpu_capacity"};
++        if (!(file >> capacity[cpu]) || capacity[cpu] == 0) {
++            LOG_INFO(Render_Vulkan, "Linux Vulkan worker affinity: capacity unavailable for CPU {}",
++                     cpu);
++            return;
++        }
++        if (capacity[cpu] > fastest) {
++            fastest = capacity[cpu];
++        }
++    }
++
++    cpu_set_t target;
++    CPU_ZERO(&target);
++    int selected = 0;
++    for (int cpu = 0; cpu < CPU_SETSIZE; ++cpu) {
++        if (CPU_ISSET(cpu, &allowed) && 100ULL * capacity[cpu] >= 85ULL * fastest) {
++            CPU_SET(cpu, &target);
++            ++selected;
++        }
++    }
++    // Avoid confining the worker to a single core or rewriting a homogeneous mask.
++    if (selected < 2 || selected >= allowed_count) {
++        LOG_INFO(Render_Vulkan, "Linux Vulkan worker affinity: unchanged (selected {}/{})",
++                 selected, allowed_count);
++        return;
++    }
++
++    if (sched_setaffinity(0, sizeof(target), &target) != 0) {
++        LOG_INFO(Render_Vulkan, "Linux Vulkan worker affinity: set failed");
++        return;
++    }
++    cpu_set_t actual;
++    if (sched_getaffinity(0, sizeof(actual), &actual) == 0 && CPU_EQUAL(&actual, &target)) {
++        LOG_INFO(Render_Vulkan, "Linux Vulkan worker affinity: active (selected {}/{})",
++                 selected, allowed_count);
++    } else {
++        LOG_INFO(Render_Vulkan, "Linux Vulkan worker affinity: target not confirmed; restore {}",
++                 sched_setaffinity(0, sizeof(allowed), &allowed) == 0 ? "requested" : "failed");
++    }
++}
++
++} // namespace
++#endif
+ 
+ void Scheduler::CommandChunk::ExecuteAll(vk::CommandBuffer cmdbuf,
+                                          vk::CommandBuffer upload_cmdbuf) {
+@@ -273,6 +354,9 @@
+     Common::SetCurrentThreadName("VulkanWorker");
+     Common::SetCurrentThreadPriority(Common::ThreadPriority::Critical);
+     Common::SetCurrentThreadToPerformanceCores();
++#if defined(__linux__) && defined(__aarch64__) && !defined(__ANDROID__)
++    MaybePlaceLinuxVulkanWorker();
++#endif
+ 
+     const auto TryPopQueue{[this](auto& work) -> bool {
+         if (work_queue.empty()) {
