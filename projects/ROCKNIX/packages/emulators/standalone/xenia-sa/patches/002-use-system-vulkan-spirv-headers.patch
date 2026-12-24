@@ -8,7 +8,7 @@ index 0f266d4..4aac3f4 100644
    ${PROJECT_SOURCE_DIR}/third_party/glslang
 -  ${PROJECT_SOURCE_DIR}/third_party/Vulkan-Headers/include
  )
- target_link_libraries(xenia-gpu PUBLIC dxbc fmt snappy xxhash xenia-base xenia-ui)
+ target_link_libraries(xenia-gpu PUBLIC fmt snappy xxhash xenia-base xenia-ui)
  target_link_libraries(xenia-gpu PRIVATE glslang-spirv)
 diff --git a/src/xenia/gpu/null/CMakeLists.txt b/src/xenia/gpu/null/CMakeLists.txt
 index 0cd9672..c02f9ba 100644
