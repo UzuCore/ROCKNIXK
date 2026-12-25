@@ -1,0 +1,131 @@
+--- a/linux/host/CMakeLists.txt
++++ b/linux/host/CMakeLists.txt
+@@ -6,7 +6,7 @@
+ if(NOT CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
+   message(FATAL_ERROR "nxhost runs the game's own ARM64 code: build for aarch64")
+ endif()
+-if(NOT GAME)
++if(NOT GAME AND NOT NX_GAMES)
+   message(FATAL_ERROR "GAME is not set: -DGAME=<base game title ID> (the profiles are in dm/games)")
+ endif()
+ find_package(Python3 REQUIRED COMPONENTS Interpreter)
+@@ -68,16 +68,31 @@
+ target_compile_options(dav1d PRIVATE -O2 -w -fvisibility=hidden)
+ target_compile_definitions(dav1d PRIVATE _GNU_SOURCE)
+ 
+-set(GAME_H ${GEN}/${GAME}/game_profile.h)
+-add_custom_command(OUTPUT ${GAME_H} COMMAND ${Python3_EXECUTABLE} ${ROOT}/dm/games/game.py header ${GAME} ${GAME_H}
+-  DEPENDS ${ROOT}/dm/games/${GAME}/game.tsv ${ROOT}/dm/games/game.py COMMENT "game profile ${GAME}")
+-set(SEED_H ${GEN}/${GAME}/vk_prewarm_seed.h)
+-add_custom_target(nxhost_seed COMMAND ${Python3_EXECUTABLE} ${ROOT}/dm/games/game.py seed ${GAME} ${SEED_H} BYPRODUCTS ${SEED_H} COMMENT "prewarm seed ${GAME}")
++if(NX_GAMES)
++  set(PROFILE_DIR ${GEN}/catalog)
++  set(GAME_H ${PROFILE_DIR}/game_profile.h)
++  set(SEED_H ${PROFILE_DIR}/vk_prewarm_seed.h)
++  add_custom_target(nxhost_seed
++    COMMAND ${Python3_EXECUTABLE} ${AND}/catalog.py "${NX_GAMES}" ${PROFILE_DIR}
++    BYPRODUCTS ${GAME_H} ${SEED_H} ${PROFILE_DIR}/catalog.inc VERBATIM)
++  list(APPEND HOST_C ${AND}/catalog.c)
++  set(HOST_NAME nxhost)
++  string(REPLACE "," ";" PROFILE_IDS "${NX_GAMES}")
++  list(GET PROFILE_IDS 0 FIRST_PROFILE)
++else()
++  set(PROFILE_DIR ${GEN}/${GAME})
++  set(HOST_NAME nxhost_${GAME})
++  set(GAME_H ${GEN}/${GAME}/game_profile.h)
++  add_custom_command(OUTPUT ${GAME_H} COMMAND ${Python3_EXECUTABLE} ${ROOT}/dm/games/game.py header ${GAME} ${GAME_H}
++    DEPENDS ${ROOT}/dm/games/${GAME}/game.tsv ${ROOT}/dm/games/game.py COMMENT "game profile ${GAME}")
++  set(SEED_H ${GEN}/${GAME}/vk_prewarm_seed.h)
++  add_custom_target(nxhost_seed COMMAND ${Python3_EXECUTABLE} ${ROOT}/dm/games/game.py seed ${GAME} ${SEED_H} BYPRODUCTS ${SEED_H} COMMENT "prewarm seed ${GAME}")
++endif()
+ 
+ # tls_slot.c first: its variable must be the first of the executable's thread-local block (linux/host/tls_slot.c)
+ add_executable(nxhost ${CMAKE_CURRENT_SOURCE_DIR}/tls_slot.c ${CMAKE_CURRENT_SOURCE_DIR}/main_linux.c ${CMAKE_CURRENT_SOURCE_DIR}/front_sdl.c ${HOST_C} ${GFX_C} ${SHIM_C} ${ASM_OUT} ${GAME_H} ${SEED_H})
+ add_dependencies(nxhost nxhost_seed nx_gsr2_convert)
+-set_target_properties(nxhost PROPERTIES OUTPUT_NAME nxhost_${GAME})
++set_target_properties(nxhost PROPERTIES OUTPUT_NAME ${HOST_NAME})
+ target_include_directories(nxhost BEFORE PRIVATE ${SHIM}/include)
+ # SDL3 (window, gamepads, audio): headers and library of the target system copied into linux/sysroot, else SDL3 built from source (linux/build.sh)
+ set(NX_SYSROOT ${ROOT}/linux/sysroot CACHE PATH "include/SDL3 and lib/libSDL3.so of the target system")
+@@ -85,8 +100,11 @@
+ target_link_directories(nxhost PRIVATE ${NX_SYSROOT}/lib)
+ # run time: a libSDL3.so.0 in lib/ next to the binary wins, else the system one
+ set_target_properties(nxhost PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "\$ORIGIN/lib")
+-target_include_directories(nxhost PRIVATE ${GEN} ${GEN}/${GAME} ${GFX}/nvn/include ${TP}/vulkan-headers/include ${TP}/libvpx ${TP}/libvpx/config ${TP}/dav1d/include ${TP}/stb_vorbis ${HOST} ${NX_COOP_VENDOR_DIR})
++target_include_directories(nxhost PRIVATE ${GEN} ${PROFILE_DIR} ${GFX}/nvn/include ${TP}/vulkan-headers/include ${TP}/libvpx ${TP}/libvpx/config ${TP}/dav1d/include ${TP}/stb_vorbis ${HOST} ${NX_COOP_VENDOR_DIR})
+ target_compile_definitions(nxhost PRIVATE _GNU_SOURCE __ANDROID__=1 __ANDROID_API__=33 NX_LINUX=1 main=nx_host_main DM_NUP_ZSTD NX_COOP_VENDOR=${NX_COOP_VENDOR} $<$<BOOL:${NX_LSFG}>:NX_LSFG>)
++if(NX_GAMES)
++  target_compile_definitions(nxhost PRIVATE NX_FIRST_PROFILE="${FIRST_PROFILE}")
++endif()
+ target_compile_options(nxhost PRIVATE -O1 -g -Wall -Wno-unused-function -Wno-format -Wno-builtin-macro-redefined -fvisibility=hidden -include ${SHIM}/include/nx_linux_compat.h)
+ file(GLOB VKA_C ${GFX}/vk_android/*.c)
+ set_source_files_properties(${VKA_C} PROPERTIES COMPILE_OPTIONS -O2)
+--- a/linux/host/main_linux.c
++++ b/linux/host/main_linux.c
+@@ -3,18 +3,66 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <stdint.h>
++#include "game_profile.h"
+ struct ANativeWindow;
+ int nxhost_main(int argc, char **argv);
+ int nxhost_vk_selftest(struct ANativeWindow *w, int frames);
+ void *nx_tls_slot_app_addr(void);
+ struct ANativeWindow *nx_linux_window(void);   // front_sdl.c
+ void nxhost_set_window(struct ANativeWindow *w);
++#ifdef DM_GAME_CATALOG
++int nxhost_select(const char *title, int program);
++static int select_pack_profile(const char *pack) {
++    char *path;
++    if (asprintf(&path, "%s/pack.tsv", pack) < 0) return 0;
++    FILE *fp = fopen(path, "r");
++    free(path);
++    if (!fp) return 0;
++    char *line = NULL;
++    size_t cap = 0;
++    char title[17] = "";
++    int found = 0;
++    while (getline(&line, &cap, fp) >= 0) {
++        if (strncmp(line, "title_id\t", 9)) continue;
++        size_t len = strcspn(line + 9, "\r\n");
++        if (found++ || len != 16 || strspn(line + 9, "0123456789ABCDEF") != 16) {
++            found = 0;
++            break;
++        }
++        memcpy(title, line + 9, 16);
++    }
++    int valid = found == 1 && !ferror(fp);
++    free(line);
++    fclose(fp);
++    const char *arg = getenv("DM_PROGRAM");
++    int program = 0;
++    if (arg && *arg) {
++        if (strspn(arg, "0123456789") != strlen(arg) || strlen(arg) > 2) return 0;
++        program = atoi(arg);
++        if (program > 15) return 0;
++    }
++    return valid && nxhost_select(title, program);
++}
++#endif
++
+ int nx_linux_entry(int argc, char **argv) {
+     void **tp; __asm__ volatile("mrs %0, tpidr_el0" : "=r"(tp));
+     if ((void *)(tp + 2) != nx_tls_slot_app_addr()) {
+         fprintf(stderr, "[RED] thread slot word: tpidr_el0 + 0x10 is %p but nx_tls_slot_app is at %p: another thread-local variable comes first, or the block is aligned above 16\n", (void *)(tp + 2), nx_tls_slot_app_addr());
+         return 70;
+     }
++#ifdef DM_GAME_CATALOG
++    int selftest = argc > 1 && !strcmp(argv[1], "--vk-selftest");
++    int check = argc == 3 && !strcmp(argv[1], "--check-profile");
++    if (!(selftest ? nxhost_select(NX_FIRST_PROFILE, 0) : argc > 1 && select_pack_profile(argv[check ? 2 : 1]))) {
++        fprintf(stderr, "[RED] No supported Banana Native profile for this pack or program.\n");
++        return 2;
++    }
++    if (check) {
++        printf("%s\t%d\t%s\n", dm_selected->title, dm_selected->program, dm_selected->p_name);
++        return 0;
++    }
++#endif
+     if (argc > 1 && !strcmp(argv[1], "--vk-selftest")) {
+         int frames = argc > 2 ? atoi(argv[2]) : 60;
+         int r = nxhost_vk_selftest(nx_linux_window(), frames);

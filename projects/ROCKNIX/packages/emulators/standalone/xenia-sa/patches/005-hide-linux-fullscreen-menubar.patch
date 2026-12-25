@@ -1,0 +1,69 @@
+Based on the wxGTK fullscreen menu fix in dcwestra/xenia-edge (edge-linux at 2a83483120f028eca0592c52ebb15cbb113a25fb).
+
+diff --git a/src/xenia/ui/window_wx.cc b/src/xenia/ui/window_wx.cc
+index 7b72aa4..9c72cc5 100644
+--- a/src/xenia/ui/window_wx.cc
++++ b/src/xenia/ui/window_wx.cc
+@@ -45,6 +45,26 @@ DEFINE_bool(disable_doubleclick_fullscreen, false,
+ namespace xe {
+ namespace ui {
+ 
++#if XE_PLATFORM_LINUX
++namespace {
++
++void SetGtkFullscreen(wxFrame& frame, bool fullscreen) {
++  // wxGTK can draw a menu installed before the window was shown even while
++  // reporting it hidden. Manage the menu separately from the fullscreen style.
++  frame.ShowFullScreen(fullscreen,
++                       wxFULLSCREEN_ALL & ~long(wxFULLSCREEN_NOMENUBAR));
++  if (auto* menu = frame.GetMenuBar()) {
++    if (fullscreen && !menu->IsShown()) {
++      menu->Show(true);
++    }
++    menu->Show(!fullscreen);
++    frame.SendSizeEvent();
++  }
++}
++
++}  // namespace
++#endif
++
+ std::unique_ptr<Window> Window::Create(WindowedAppContext& app_context,
+                                        const std::string_view title,
+                                        uint32_t desired_logical_width,
+@@ -378,9 +398,11 @@ bool WxWindow::OpenImpl() {
+ 
+   RestoreGeometryFromConfig();
+ 
++#if !XE_PLATFORM_LINUX
+   if (IsFullscreen()) {
+     frame_->ShowFullScreen(true);
+   }
++#endif
+ 
+ #if XE_PLATFORM_MAC
+   // Without this wx uses the legacy fullscreen path, which leaves the
+@@ -389,6 +411,11 @@ bool WxWindow::OpenImpl() {
+ #endif
+ 
+   frame_->Show(true);
++#if XE_PLATFORM_LINUX
++  if (IsFullscreen()) {
++    SetGtkFullscreen(*frame_, true);
++  }
++#endif
+   render_target()->SetFocus();
+ 
+   wxSize client_size = render_target()->GetClientSize();
+@@ -419,7 +446,11 @@ void WxWindow::ApplyNewFullscreen() {
+   if (fullscreen && !frame_->IsFullScreen()) {
+     SaveGeometryToConfig();
+   }
++#if XE_PLATFORM_LINUX
++  SetGtkFullscreen(*frame_, fullscreen);
++#else
+   frame_->ShowFullScreen(fullscreen);
++#endif
+   if (content_visibility_callback_) {
+     content_visibility_callback_();
+   }

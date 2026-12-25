@@ -43,6 +43,14 @@ fi
   pactl load-module module-switch-on-connect blocklist="Dirtywave_M8|DirtyWave_M8|hdmi" 2>/dev/null
   /usr/bin/hdmi_sense 2>/dev/null
 
+  CURRENT_DEF_SOURCE=$(pactl info 2>/dev/null | awk -F': ' '/Default Source/ {print $2}')
+  case "${CURRENT_DEF_SOURCE}" in
+    *.sink|*.sink.monitor|*.monitor|"")
+      MIC_SOURCE=$(pactl list short sources 2>/dev/null | awk '/HiFi__Mic__source/ {print $2; exit}')
+      [ -n "${MIC_SOURCE}" ] && pactl set-default-source "${MIC_SOURCE}"
+      ;;
+  esac
+
   ### Run quantum audio hack if exists
   if [ -n "/usr/sbin/quantum" ]; then
     /usr/sbin/quantum 2>/dev/null

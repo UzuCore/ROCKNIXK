@@ -2,7 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="eden-sa"
-PKG_VERSION="26a03d2473787abf3223b2d0e65b291eee00c1e1" # 261026
+PKG_VERSION="8aeb5cdd3d727b3040d5da1f230b005f35a3c577" # 261217
+PKG_SHA256="3e67d6a42ee23dbb8fb96115853921e930be126de1a4ce551ea8689ab8368a10"
 PKG_LICENSE="GPLv2"
 PKG_DEPENDS_TARGET="toolchain llvm:host SDL3 boost libevdev libdrm ffmpeg zlib zstd opus alsa-lib qt6 libfmt"
 PKG_LONGDESC="Eden is a high-performance and easy-to-use emulator, tailored for enthusiasts and developers alike."
@@ -27,6 +28,11 @@ EDEN_LLVM_BIN="${TOOLCHAIN}/bin"
 PGO_URL="https://github.com/Eden-CI/PGO/releases/download/v020525/eden.profdata"
 
 make_target() {
+  # This archive has no .git; don't inherit the enclosing ROCKNIX revision.
+  printf '%s\n' "${PKG_VERSION}" > "${PKG_BUILD}/GIT-COMMIT" || return 1
+  printf '%s\n' 'master' > "${PKG_BUILD}/GIT-REFSPEC" || return 1
+  printf '%s\n' 'master' > "${PKG_BUILD}/GIT-TAG" || return 1
+
   local PGO_FILE="${PKG_BUILD}/eden.profdata"
 
   if [ ! -f "$PGO_FILE" ]; then

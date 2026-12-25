@@ -1,0 +1,14 @@
+diff --git a/linux/tools/linux-pack.sh b/linux/tools/linux-pack.sh
+index 886d964c..7033436b 100755
+--- a/linux/tools/linux-pack.sh
++++ b/linux/tools/linux-pack.sh
+@@ -60,6 +60,9 @@ setup() {
+       "$ENV/venv/bin/python" "$ENV/get-pip.py" -q --no-index --find-links "$ENV/pip" "pip==$PIP_VERSION" || { rm -rf "$ENV/venv"; exit 1; }; }
+   fi
+   "$ENV/venv/bin/python" -m pip -q install --only-binary :all: $PACKAGES
++  if ! "$ENV/venv/bin/python" -c 'from compression import zstd' >/dev/null 2>&1; then
++    "$ENV/venv/bin/python" -m pip -q install --only-binary :all: backports.zstd==1.8.0
++  fi
+   if [ ! -x "$ENV/dotnet/dotnet" ] || ! "$ENV/dotnet/dotnet" --list-runtimes | grep -q '^Microsoft.NETCore.App 10\.'; then
+     a=$(rid); [ $a = arm64 ] && h=$DOTNET_ARM64_SHA512 || h=$DOTNET_X64_SHA512
+     # (ldd names musl on musl systems; /lib/ld-musl-* only counts without ldd, as glibc systems can have musl installed beside)

@@ -1,0 +1,206 @@
+diff --git a/src/common/fs/file.cpp b/src/common/fs/file.cpp
+--- a/src/common/fs/file.cpp
++++ b/src/common/fs/file.cpp
+@@ -7,6 +7,7 @@
+ module;
+ 
+ #include <cstring>
++#include <limits>
+ #include <vector>
+ #include <filesystem>
+ #include <span>
+@@ -247,6 +248,15 @@
+     std::swap(file_access_mode, other.file_access_mode);
+     std::swap(file_type, other.file_type);
+     std::swap(file, other.file);
++#ifdef _WIN32
++    std::swap(mapping_handle, other.mapping_handle);
++    std::swap(file_handle, other.file_handle);
++#else
++    std::swap(mmap_fd, other.mmap_fd);
++#endif
++    std::swap(mmap_base, other.mmap_base);
++    std::swap(mmap_size, other.mmap_size);
++    std::swap(mmap_offset, other.mmap_offset);
+ }
+ 
+ IOFile& IOFile::operator=(IOFile&& other) noexcept {
+@@ -254,6 +264,15 @@
+     std::swap(file_access_mode, other.file_access_mode);
+     std::swap(file_type, other.file_type);
+     std::swap(file, other.file);
++#ifdef _WIN32
++    std::swap(mapping_handle, other.mapping_handle);
++    std::swap(file_handle, other.file_handle);
++#else
++    std::swap(mmap_fd, other.mmap_fd);
++#endif
++    std::swap(mmap_base, other.mmap_base);
++    std::swap(mmap_size, other.mmap_size);
++    std::swap(mmap_offset, other.mmap_offset);
+     return *this;
+ }
+ 
+@@ -272,10 +291,14 @@
+ #if defined(__unix__)
+ static int PlatformMapReadOnly(IOFile& io, const char* path) {
+     io.mmap_fd = open(path, O_RDONLY);
+-    if (io.mmap_fd > 0) {
+-        struct stat st;
+-        fstat(io.mmap_fd, &st);
+-        io.mmap_size = st.st_size;
++    if (io.mmap_fd >= 0) {
++        struct stat st{};
++        if (fstat(io.mmap_fd, &st) != 0 || st.st_size <= 0 || !S_ISREG(st.st_mode)) {
++            close(io.mmap_fd);
++            io.mmap_fd = -1;
++            return -1;
++        }
++        io.mmap_size = static_cast<size_t>(st.st_size);
+ 
+         int map_flags = MAP_PRIVATE;
+ #ifdef MAP_PREFAULT_READ
+@@ -316,6 +339,8 @@
+         if (io.mmap_base == MAP_FAILED) {
+             close(io.mmap_fd);
+             io.mmap_fd = -1;
++            io.mmap_base = nullptr;
++            io.mmap_size = 0;
+         } else {
+             using namespace Common::Literals;
+             // For small files it is acceptable to use a full readahead
+@@ -330,11 +355,14 @@
+     return io.mmap_fd;
+ }
+ static void PlatformUnmap(IOFile& io) {
+-    if (io.mmap_fd != -1) {
++    if (io.mmap_fd >= 0) {
+         munmap(io.mmap_base, io.mmap_size);
+         close(io.mmap_fd);
+         io.mmap_fd = -1;
+     }
++    io.mmap_base = nullptr;
++    io.mmap_size = 0;
++    io.mmap_offset = 0;
+ }
+ #elif defined(__APPLE__)
+ // NO IMPLEMENTATION YET
+@@ -438,6 +466,7 @@
+ #else
+     PlatformUnmap(*this);
+ #endif
++    mmap_offset = 0;
+     if (file) {
+         errno = 0;
+         const auto close_result = std::fclose(file) == 0;
+@@ -557,18 +586,28 @@
+ 
+ bool IOFile::Seek(s64 offset, SeekOrigin origin) const {
+     if (IsMappedFile()) {
+-        // fuck you to whoever made this method const
++        s64 base = 0;
+         switch (origin) {
+         case SeekOrigin::SetOrigin:
+-            mmap_offset = s64(offset);
+             break;
+         case SeekOrigin::CurrentPosition:
+-            mmap_offset += s64(offset);
++            base = mmap_offset;
+             break;
+         case SeekOrigin::End:
+-            mmap_offset = s64(mmap_size) + s64(offset);
++            base = static_cast<s64>(mmap_size);
+             break;
++        default:
++            return false;
++        }
++        if ((offset > 0 && base > std::numeric_limits<s64>::max() - offset) ||
++            (offset < 0 && base < std::numeric_limits<s64>::min() - offset)) {
++            return false;
++        }
++        const s64 position = base + offset;
++        if (position < 0) {
++            return false;
+         }
++        mmap_offset = position;
+         return true;
+     }
+     if (file) {
+diff --git a/src/common/fs/file.ixx b/src/common/fs/file.ixx
+--- a/src/common/fs/file.ixx
++++ b/src/common/fs/file.ixx
+@@ -6,6 +6,7 @@
+ 
+ module;
+ 
++#include <algorithm>
+ #include <cstdio>
+ #include <cstring>
+ #include <filesystem>
+@@ -273,8 +274,17 @@
+         requires std::is_trivially_copyable_v<T>
+     [[nodiscard]] size_t ReadSpan(std::span<T> data) const {
+         if (IsMappedFile()) {
+-            std::memcpy(data.data(), mmap_base + mmap_offset, sizeof(T) * data.size());
+-            return data.size();
++            if (mmap_offset < 0 || static_cast<size_t>(mmap_offset) > mmap_size) {
++                return 0;
++            }
++            const size_t offset = static_cast<size_t>(mmap_offset);
++            const size_t count = std::min(data.size(), (mmap_size - offset) / sizeof(T));
++            if (count != 0) {
++                const size_t bytes = count * sizeof(T);
++                std::memcpy(data.data(), mmap_base + offset, bytes);
++                mmap_offset += static_cast<s64>(bytes);
++            }
++            return count;
+         }
+         return IsOpen() ? std::fread(data.data(), sizeof(T), data.size(), file) : 0;
+     }
+@@ -298,8 +308,7 @@
+     [[nodiscard]] size_t WriteSpan(std::span<const T> data) const {
+         static_assert(std::is_trivially_copyable_v<T>, "Data type must be trivially copyable.");
+         if (IsMappedFile()) {
+-            std::memcpy(mmap_base + mmap_offset, data.data(), sizeof(T) * data.size());
+-            return data.size();
++            return 0;
+         }
+         return IsOpen() ? std::fwrite(data.data(), sizeof(T), data.size(), file) : 0;
+     }
+@@ -325,12 +334,16 @@
+         static_assert(std::is_trivially_copyable_v<T>, "Data type must be trivially copyable.");
+         static_assert(!std::is_pointer_v<T>, "T must not be a pointer to an object.");
+         if (IsMappedFile()) {
+-            std::memcpy(&object, mmap_base + mmap_offset, sizeof(T));
+-#ifdef _WIN32
+-            return bool(sizeof(T));
+-#else
+-            return sizeof(T);
+-#endif
++            if (mmap_offset < 0 || static_cast<size_t>(mmap_offset) > mmap_size) {
++                return false;
++            }
++            const size_t offset = static_cast<size_t>(mmap_offset);
++            if (sizeof(T) > mmap_size - offset) {
++                return false;
++            }
++            std::memcpy(&object, mmap_base + offset, sizeof(T));
++            mmap_offset += static_cast<s64>(sizeof(T));
++            return true;
+         }
+         return IsOpen() ? std::fread(&object, sizeof(T), 1, file) == 1 : false;
+     }
+@@ -355,12 +368,7 @@
+         static_assert(std::is_trivially_copyable_v<T>, "Data type must be trivially copyable.");
+         static_assert(!std::is_pointer_v<T>, "T must not be a pointer to an object.");
+         if (IsMappedFile()) {
+-            std::memcpy(mmap_base + mmap_offset, &object, sizeof(T));
+-#ifdef _WIN32
+-            return sizeof(T) != 0;
+-#else
+-            return sizeof(T);
+-#endif
++            return false;
+         }
+         return IsOpen() ? std::fwrite(&object, sizeof(T), 1, file) == 1 : false;
+     }
