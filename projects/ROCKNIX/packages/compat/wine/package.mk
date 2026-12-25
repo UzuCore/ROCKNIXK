@@ -3,7 +3,7 @@
 
 PKG_NAME="wine"
 PKG_VERSION="12.0-rc2"
-PKG_SHA256="e807265f423b58406a40e8f1ec4cceee924f68d86b54817fbad9651e1c3823e3"
+PKG_SHA256="8d51dd93311d1c4cac463e6ea46ed7438335653db4e577ad98fcabf53da096b1"
 PKG_LICENSE="MIT"
 PKG_SITE="https://github.com/Kron4ek/Wine-Builds"
 PKG_URL="${PKG_SITE}/releases/download/${PKG_VERSION}/wine-${PKG_VERSION}-staging-tkg-amd64-wow64.tar.xz"
