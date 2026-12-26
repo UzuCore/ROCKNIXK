@@ -1,0 +1,23 @@
+--- a/rpcs3/Emu/RSX/VK/VKPresent.cpp
++++ b/rpcs3/Emu/RSX/VK/VKPresent.cpp
+@@ -38,12 +38,19 @@
+ extern atomic_t<u64> g_pipeline_cache_flush_generation;
+ extern atomic_t<recording_mode> g_recording_mode;
+ // android/src/armsx3-core.cpp: Cardboard VR, packed (see _armsx3_setCardboardVr)
++#ifdef __ANDROID__
+ extern atomic_t<u32> g_cardboard_vr;
+-// android/src/remote_play.cpp
+ extern atomic_t<u32> g_remote_play_max_size;
+ extern atomic_t<u32> g_remote_play_frames;
+ extern atomic_t<u32> g_remote_play_skipped;
+ extern atomic_t<bool> g_remote_play_hardware;
++#else
++static atomic_t<u32> g_cardboard_vr{0};
++atomic_t<u32> g_remote_play_max_size{0};
++atomic_t<u32> g_remote_play_frames{0};
++atomic_t<u32> g_remote_play_skipped{0};
++atomic_t<bool> g_remote_play_hardware{false};
++#endif
+ 
+ namespace vk
+ {
