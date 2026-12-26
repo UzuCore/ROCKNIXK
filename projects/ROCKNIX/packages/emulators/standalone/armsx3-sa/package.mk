@@ -4,7 +4,7 @@
 PKG_NAME="armsx3-sa"
 PKG_LICENSE="GPLv2"
 PKG_LONGDESC="ARMSX3 is an ARM64-focused fork of the RPCS3 PlayStation 3 emulator."
-PKG_VERSION="82b639868cc68ef51a35f929fce1344e055264c5" # 1.9.4
+PKG_VERSION="d5f48fcbf28182d52a2df629d45238dfcc626bf5" # 1.9.9
 PKG_SITE="https://github.com/ARMSX2/ARMSX3"
 PKG_URL="${PKG_SITE}.git"
 PKG_TOOLCHAIN="cmake"

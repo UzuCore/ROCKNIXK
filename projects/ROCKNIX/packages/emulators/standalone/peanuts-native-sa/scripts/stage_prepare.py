@@ -60,24 +60,33 @@ def stage(src, out, cache):
 
     repo = out / "tools"
     repo.mkdir()
+    # Package only profiles pinned to this source release. The official table
+    # manifests enumerate exact Git blob IDs; no unverified external .pnk
+    # content or mutable runtime feed is accepted by this static Linux port.
     shutil.copytree(src / "scripts", repo / "scripts", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copytree(src / "dm", repo / "dm", ignore=lambda d, names: (
-        {"games", "__pycache__"} & set(names) if Path(d) == src / "dm"
-        else {"__pycache__"} & set(names)))
-    games = repo / "dm/games"
+    shutil.copytree(src / "engine", repo / "engine", ignore=shutil.ignore_patterns("__pycache__", "*.rej"))
+    shutil.copytree(src / "packer", repo / "packer", ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(src / "third_party", repo / "third_party",
+                    ignore=shutil.ignore_patterns("__pycache__", "rust-vendor"))
+    shutil.copytree(src / "release", repo / "release")
+    games = repo / "games"
     games.mkdir()
-    titles = set((src / "peanuts/release-titles.txt").read_text().split())
-    for f in (src / "dm/games").iterdir():
+    titles = set((src / "release/release-titles.txt").read_text().split())
+    sys.path.insert(0, str(src / "games"))
+    import game
+    for f in (src / "games").iterdir():
         if f.is_file():
             shutil.copy2(f, games / f.name)
         elif f.name in titles:
             shutil.copytree(f, games / f.name, ignore=shutil.ignore_patterns(
                 "__pycache__", "README.md", "vk_prewarm.bin", "vk_programs.bin", "mod_ports"))
+            for table in game.LARGE_TABLES:
+                source = game.table_path(f, table) # verifies the pinned manifest's Git blob hash
+                if source.is_file():
+                    shutil.copy2(source, games / f.name / table)
         elif (f / "patches.py").is_file():
             (games / f.name).mkdir(exist_ok=True)
             shutil.copy2(f / "patches.py", games / f.name / "patches.py")
-    shutil.copytree(src / "peanuts/scripts", repo / "peanuts/scripts", ignore=shutil.ignore_patterns("__pycache__"))
-    shutil.copy2(src / "peanuts/release-titles.txt", repo / "peanuts/release-titles.txt")
     shutil.copy2(src / "LICENSE", repo / "LICENSE")
 
 

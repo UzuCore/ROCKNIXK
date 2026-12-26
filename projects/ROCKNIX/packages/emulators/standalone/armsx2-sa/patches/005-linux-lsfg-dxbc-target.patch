@@ -1,0 +1,14 @@
+--- a/cmake/SearchForStuff.cmake
++++ b/cmake/SearchForStuff.cmake
+@@ -185,6 +185,11 @@
+ 
+ if(USE_VULKAN)
+ 	add_subdirectory(3rdparty/vulkan EXCLUDE_FROM_ALL)
++	# The Linux package explicitly enables frame generation. Register the
++	# vendored DXBC translator as Android does, for LSFG 3.3/4.
++	if(ARMSX2_ENABLE_LSFG AND NOT ANDROID AND NOT TARGET 3rdparty::dxbc)
++		add_subdirectory(platforms/android/app/src/main/cpp/3rdparty/dxbc EXCLUDE_FROM_ALL)
++	endif()
+ endif()
+ 
+ add_subdirectory(3rdparty/cubeb EXCLUDE_FROM_ALL)

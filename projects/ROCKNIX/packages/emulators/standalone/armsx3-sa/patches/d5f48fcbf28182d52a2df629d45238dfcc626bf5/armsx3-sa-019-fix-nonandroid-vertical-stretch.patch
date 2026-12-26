@@ -1,0 +1,14 @@
+--- a/rpcs3/Emu/RSX/vertical_stretch.h
++++ b/rpcs3/Emu/RSX/vertical_stretch.h
+@@ -13,7 +13,11 @@
+ #include <algorithm>
+ 
+ // The picture's height in percent of the fitted picture's; 100 = as fitted.
++#ifdef __ANDROID__
+ extern atomic_t<u32> g_vertical_stretch;
++#else
++inline atomic_t<u32> g_vertical_stretch{100};
++#endif
+ 
+ namespace rsx
+ {

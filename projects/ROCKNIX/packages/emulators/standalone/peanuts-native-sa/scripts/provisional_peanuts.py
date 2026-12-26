@@ -62,7 +62,7 @@ def refresh_captured_shaders(cache, pack, ready, env):
 
 
 def generate(tools, source, title, version, profile, name):
-    sys.path.insert(0, str(tools / "dm/games"))
+    sys.path.insert(0, str(tools / "games"))
     sys.path.insert(0, str(tools / "scripts"))
     import pack_dump
     import profile_guess as pg
@@ -168,7 +168,7 @@ def finish(tools, profile, pack, env, run):
             with (profile / "game.tsv").open("a", encoding="utf-8") as f:
                 f.write(f"mem_used\t{used:#x}\n")
     shutil.copyfile(profile / "game.tsv", pack / "game.tsv")
-    run([sys.executable, tools / "dm/peanuts/profile/gen_runtime_profile.py",
+    run([sys.executable, tools / "engine/peanuts/profile/gen_runtime_profile.py",
          "profile", profile.name, profile / "profile.bin"], env)
     shutil.copyfile(profile / "profile.bin", pack / "profile.bin")
     (pack / "profile.seed").write_bytes(b"")

@@ -12,10 +12,22 @@ import subprocess
 import sys
 from pathlib import Path
 
-SHARED = Path("/usr/share/peanuts-native")
-DATA = Path("/storage/.local/share/peanuts-native")
-CONFIG = Path("/storage/.config/peanuts-native")
-EDEN_CONFIG = Path("/storage/.config/eden/qt-config.ini")
+TEST_ROOT = os.environ.get("ROCKNIX_PEANUTS_TEST_ROOT")
+if TEST_ROOT:
+    raw = Path(TEST_ROOT)
+    scratch = raw.resolve(strict=True)
+    # Do not allow the usual live data directories, their parent, or symlinks.
+    if scratch != raw or scratch.parent != Path("/storage") or not re.fullmatch(r"peanuts-native-test-[A-Za-z0-9_-]+", scratch.name):
+        raise RuntimeError("Invalid isolated test root (/storage/peanuts-native-test-NAME)")
+    SHARED = scratch / "share"
+    DATA = scratch / "data"
+    CONFIG = scratch / "config"
+    EDEN_CONFIG = scratch / "no-external-content.ini"
+else:
+    SHARED = Path("/usr/share/peanuts-native")
+    DATA = Path("/storage/.local/share/peanuts-native")
+    CONFIG = Path("/storage/.config/peanuts-native")
+    EDEN_CONFIG = Path("/storage/.config/eden/qt-config.ini")
 TOOLS = SHARED / "prepare/tools"
 PROFILES = SHARED / "profiles"
 IMPORTER = SHARED / "bin/nximport_cli"
@@ -23,6 +35,31 @@ COMPRESSED_EXTS = {".nsz", ".xcz"}
 EXTS = {".nsp", ".xci"} | COMPRESSED_EXTS
 TITLE = re.compile(r"01[0-9A-F]{14}\Z")
 COMMIT = None
+
+def profile_path(title, provisional):
+    return provisional if provisional is not None else TOOLS / "games" / title
+
+def current_shaders(pack, path, title, profile):
+    """Accept only the release's exact Vulkan chain/profile; no stale or untrusted kit stamp."""
+    import importlib
+    import sys
+    for folder in (TOOLS / "games", TOOLS / "packer"):
+        if str(folder) not in sys.path:
+            sys.path.insert(0, str(folder))
+    game = importlib.import_module("game")
+    chain = importlib.import_module("dmsh_chain")
+    directory = profile_path(title, profile)
+    header = (TOOLS / "engine/gfx/nvn/dmsh_chain_vk.h").read_text()
+    vk = re.search(r'#define DMSH_VK_CHAIN "([0-9a-f]+)"', header)
+    if not vk or path != (pack / "shaders" / ("v-" + vk.group(1)) / "dmsh_vk.lib").resolve():
+        return False
+    expected = chain.inputs(game.Game(directory))
+    stamp = chain.read_stamp(str(path.parent))
+    with path.open("rb") as f:
+        h = f.read(72)
+    return (len(h) == 72 and h[40:56].rstrip(b"\0").decode(errors="replace") == title
+            and h[56:72].rstrip(b"\0").decode(errors="replace") == expected
+            and stamp.get("game") == title and stamp.get("inputs") == expected)
 
 
 def die(message):
@@ -51,6 +88,8 @@ def valid_pack(pack, title, version, commit, profile=None):
         stamp = first(meta, "packer")
         if not stamp or not commit.startswith(stamp) or len(stamp) < 12:
             return False
+        if first(meta, "made_by") != "ROCKNIX Peanuts 0.2.3":
+            return False
         modules = first(meta, "modules").split()
         if not modules or any(not re.fullmatch(r"[A-Za-z0-9_-]+", m) for m in modules):
             return False
@@ -66,6 +105,17 @@ def valid_pack(pack, title, version, commit, profile=None):
         if shader:
             path = (pack / shader).resolve()
             if not path.is_relative_to(pack.resolve()) or not path.is_file() or path.stat().st_size == 0:
+                return False
+            if not current_shaders(pack, path, title, profile):
+                return False
+        elif not capture_only:
+            # Ship pre-vetted fixed profiles only. A normal NVN title cannot warm
+            # start with a pack missing its shader library.
+            game_meta = rows(profile_path(title, profile) / "game.tsv")
+            guest = first(game_meta, "guest_vulkan")
+            shader_map = profile_path(title, profile) / "shader_map.tsv"
+            if shader_map.is_file() and any(line.strip() and not line.startswith("#")
+                                            for line in shader_map.read_text().splitlines()) and not guest:
                 return False
         provisional = pack / "rocknix-provisional"
         if profile is not None:
@@ -86,8 +136,10 @@ def valid_pack(pack, title, version, commit, profile=None):
             with ref.open("rb") as f, (pack / "profile.bin").open("rb") as g:
                 if ref.stat().st_size != (pack / "profile.bin").stat().st_size or f.read(8) != g.read(8):
                     return False
+            if profile is None and (pack / "profile.bin").read_bytes() != ref.read_bytes():
+                return False # external kit/variant not supported by this fixed-profile Linux port
         return True
-    except (OSError, ValueError, IndexError):
+    except (OSError, ValueError, IndexError, ImportError, AttributeError, SystemExit):
         return False
 
 
@@ -122,8 +174,11 @@ def fingerprint(paths, commit):
 
 
 def keys_path():
-    for p in (CONFIG / "keys/prod.keys", Path("/storage/roms/bios/nsw/prod.keys"),
-              Path("/storage/roms/bios/prod.keys"), Path("/storage/.local/share/eden/keys/prod.keys")):
+    options = (CONFIG / "keys/prod.keys",)
+    if not TEST_ROOT:
+        options += (Path("/storage/roms/bios/nsw/prod.keys"), Path("/storage/roms/bios/prod.keys"),
+                    Path("/storage/.local/share/eden/keys/prod.keys"))
+    for p in options:
         if p.is_file() and p.stat().st_size:
             return p
     die("Own prod.keys required (peanuts-native/keys or the Switch BIOS folder)")
@@ -147,19 +202,19 @@ def prepare_env(cache, keys, commit):
         DOTNET_ROOT=str(runtime / "dotnet"), DOTNET_CLI_HOME=str(cache),
         DOTNET_CLI_TELEMETRY_OPTOUT="1", DOTNET_NOLOGO="1",
         DOTNET_SYSTEM_GLOBALIZATION_INVARIANT="1",
-        XLATE=str(TOOLS / "dm/gfx/tools/dmsh_xlate_bin/dmsh_xlate"),
+        XLATE=str(TOOLS / "packer/dmsh_xlate_bin/dmsh_xlate"),
         SPIRV_VAL="/usr/lib/libSPIRV-Tools-shared.so",
         DM_NXIMPORT_LIB=str(SHARED / "lib/libnximport.so"),
         DM_REWRITE_NATIVE=str(SHARED / "lib/libdmsh_rwspin.so"),
         DMSH_VK_SPVN=str(SHARED / "lib/libdmsh_spvn.so"),
         DM_PACKER_COMMIT=commit[:12], TMPDIR=str(cache / "tmp"),
-        XDG_CACHE_HOME=str(cache / "xdg-cache"),
+        XDG_CACHE_HOME=str(cache / "xdg-cache"), HOME=str(cache / "home"),
         PATH=str(runtime / "dotnet") + ":" + env.get("PATH", "/usr/bin:/bin"),
         PYTHONUNBUFFERED="1",
     )
     if keys:
         env["DM_NX_KEYS"] = str(keys)
-    for folder in ("tmp", "xdg-cache"):
+    for folder in ("tmp", "xdg-cache", "home"):
         (cache / folder).mkdir(exist_ok=True)
     return env
 
@@ -170,7 +225,7 @@ def profile_builds(title, experimental=False):
     if experimental and not (PROFILES / (title + ".profile.bin")).is_file():
         return {}
     check_title(title)
-    profile = TOOLS / "dm/games" / title / "game.tsv"
+    profile = TOOLS / "games" / title / "game.tsv"
     builds = {}
     for fields in rows(profile).get("build", []):
         if len(fields) >= 2 and re.fullmatch(r"v\d+", fields[0]):
@@ -185,7 +240,7 @@ def check_version(title, version, direct=False, experimental=False):
     if version not in builds:
         if experimental:
             return None
-        name = first(rows(TOOLS / "dm/games" / title / "game.tsv"), "name") or title
+        name = first(rows(TOOLS / "games" / title / "game.tsv"), "name") or title
         supported = ", ".join(f"{label} (v{v})" for v, label in sorted(builds.items()))
         hint = (
             " Place the matching update NSP/XCI/NSZ/XCZ next to the game "
@@ -435,7 +490,7 @@ def import_compressed(cache, paths, keys, title, version, env, pack_dump):
 
 def build_pack(source, title, version, pack, env, profile=None):
     if profile is None:
-        sys.path.insert(0, str(TOOLS / "peanuts/scripts"))
+        sys.path.insert(0, str(TOOLS / "scripts"))
         from peanuts_build import pc_build
 
         # The locked upstream now records desktop shader preparation per title.
@@ -445,14 +500,14 @@ def build_pack(source, title, version, pack, env, profile=None):
             die(f"Upstream desktop packer has not validated this game: {reason}")
         if decode == "oodle":
             env["DM_OODLE_OOZ"] = str(SHARED / "bin/unoodle")
-        shader_map = TOOLS / "dm/games" / title / "shader_map.tsv"
+        shader_map = TOOLS / "games" / title / "shader_map.tsv"
         if (decode in ("oodle", "unreal") and shader_map.is_file()
                 and "/ue_shaders/" in shader_map.read_text(errors="replace")):
             env["DM_UE_DECODE"] = str(pack.parent / "ue-decoded")
     jobs = max(1, min(4, os.cpu_count() or 1))
     run([sys.executable, TOOLS / "scripts/pack_android.py", source,
          "--version", version, "--out", pack, "-j", 2, "-J", jobs,
-         "--made-by", "ROCKNIX 0.1.11-1"], env)
+         "--made-by", "ROCKNIX Peanuts 0.2.3"], env)
     if profile is not None:
         from provisional_peanuts import finish
         finish(TOOLS, profile, pack, env, run)
@@ -477,11 +532,11 @@ def plan(rom, explicit_pack):
     cache.mkdir(parents=True, exist_ok=True)
     env = prepare_env(cache, keys, COMMIT)
     for name in ("DM_GAMES_DIR", "DM_GAMES_FIRST", "ROCKNIX_PROVISIONAL_PROFILE",
-                 "ROCKNIX_PROVISIONAL_REFRESH"):
+                 "ROCKNIX_PROVISIONAL_REFRESH", "DM_TABLES_STORE"):
         env.pop(name, None)
         os.environ.pop(name, None)
     os.environ.update(env)
-    sys.path.insert(0, str(TOOLS / "dm/peanuts"))
+    sys.path.insert(0, str(TOOLS / "engine/peanuts"))
     sys.path.insert(0, str(TOOLS / "scripts"))
     import nsp_romfs
     import pack_dump
@@ -554,13 +609,22 @@ def plan(rom, explicit_pack):
             print(f"Experimental (unverified): {profile}", flush=True)
         candidates = [pack]
         if explicit_pack:
+            if TEST_ROOT and not explicit_pack.resolve().is_relative_to(Path(TEST_ROOT)):
+                die("Isolated test can only use a copied pack below test root")
             candidates.insert(0, explicit_pack)
-        if not direct:
+        if not direct and not TEST_ROOT:
             candidates += [rom.parent / (title + "-work") / "android-pack",
                            rom.parent / "PeanutsNative/packs" / title,
                            Path("/storage/roms/switch/PeanutsNative/packs") / title]
+        def ready_matches(p):
+            if p != pack:
+                return True
+            try:
+                return json.loads(ready.read_text()) == {"title_id": title, "version": version, "commit": COMMIT}
+            except (ValueError, OSError):
+                return False
         chosen = next((p for p in candidates if valid_pack(p, title, version, COMMIT, profile)
-                       and (p != pack or ready.is_file())), None)
+                       and ready_matches(p)), None)
         if chosen is None:
             print(f"Preparing {title} v{version} (first launch or changed input)", flush=True)
             ready.unlink(missing_ok=True)

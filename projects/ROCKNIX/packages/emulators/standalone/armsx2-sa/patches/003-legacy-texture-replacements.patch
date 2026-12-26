@@ -1,13 +1,13 @@
 --- a/pcsx2/GS/Renderers/HW/GSTextureReplacements.h
 +++ b/pcsx2/GS/Renderers/HW/GSTextureReplacements.h
-@@ -39,6 +39,7 @@ namespace GSTextureReplacements
+@@ -45,6 +45,7 @@ namespace GSTextureReplacements
  	u32 CalcMipmapLevelsForReplacement(u32 width, u32 height);
  
  	bool HasAnyReplacementTextures();
 +	bool HasLegacyTextureReplacements();
  	bool HasReplacementTextureWithOtherPalette(const GSTextureCache::HashCacheKey& hash);
  	GSTexture* LookupReplacementTexture(const GSTextureCache::HashCacheKey& hash, bool mipmap, bool* pending, std::pair<u8, u8>* alpha_minmax);
- 	GSTexture* CreateReplacementTexture(const ReplacementTexture& rtex, bool mipmap);
+ 	GSTexture* CreateReplacementTexture(const ReplacementTexture& rtex);
 --- a/pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp
 +++ b/pcsx2/GS/Renderers/HW/GSTextureReplacements.cpp
 @@ -127,6 +127,7 @@ namespace GSTextureReplacements
