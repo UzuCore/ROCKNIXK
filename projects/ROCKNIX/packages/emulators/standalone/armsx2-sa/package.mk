@@ -2,8 +2,8 @@
 # Copyright (C) 2024-present ROCKNIX (https://github.com/ROCKNIX)
 
 PKG_NAME="armsx2-sa"
-PKG_VERSION="3.0.4"
-PKG_SHA256="140373be8d5f524a00dcdb55f72ef3ecc7931de2b16bd424fb58b6c95cddde56"
+PKG_VERSION="3.0.6"
+PKG_SHA256="7e534386405bb4e0e7eea033fd671315368029d29b75f86246b5ffca4dfc5401"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/ARMSX2/ARMSX2"
 PKG_URL="${PKG_SITE}/archive/${PKG_VERSION}.tar.gz"
