@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 PKG_NAME="peanuts-native-sa"
-PKG_VERSION="b208b0cc8ca47ddb38acfe956aa6e7a6a07847d2"
+PKG_VERSION="cd676cc6d68df43675f784ad2942ad8f6ce42a57"
 PKG_LICENSE="GPL-3.0-or-later"
 PKG_SITE="https://github.com/igawa6/peanuts-native"
 PKG_URL="${PKG_SITE}.git"
@@ -39,14 +39,14 @@ make_target() {
     -DNX_SYSROOT="${SYSROOT_PREFIX}/usr" -DNX_LSFG=OFF || return 1
   ninja -C "${build_dir}" -j"${CONCURRENCY_MAKE_LEVEL:-4}" || return 1
 
-  cmake "${cross_opts[@]}" -S "${PKG_BUILD}/dm/peanuts/import" -B "${build_dir}/import" || return 1
+  cmake "${cross_opts[@]}" -S "${PKG_BUILD}/engine/peanuts/import" -B "${build_dir}/import" || return 1
   ninja -C "${build_dir}/import" -j"${CONCURRENCY_MAKE_LEVEL:-4}" nximport nximport_cli || return 1
 
   local -a cc=("${TOOLCHAIN}/bin/clang" "--target=${TARGET_NAME}" "--sysroot=${SYSROOT_PREFIX}" -fuse-ld=lld)
   local -a cxx=("${TOOLCHAIN}/bin/clang++" "--target=${TARGET_NAME}" "--sysroot=${SYSROOT_PREFIX}" -fuse-ld=lld)
   local native="${build_dir}/native"
-  local rw="${PKG_BUILD}/dm/tools/rwspin_native/rwspin.c"
-  local spv="${PKG_BUILD}/dm/gfx/tools/vk_android_spv_native/spvn.c"
+  local rw="${PKG_BUILD}/packer/rwspin_native/rwspin.c"
+  local spv="${PKG_BUILD}/packer/vk_android_spv_native/spvn.c"
   mkdir -p "${native}"
   "${cc[@]}" -shared -fPIC -O2 -std=gnu11 -fvisibility=hidden \
     "-DRWS_SOURCE=\"$(sha256sum "${rw}" | cut -d' ' -f1)\"" -o "${native}/libdmsh_rwspin.so" "${rw}" || return 1
@@ -54,19 +54,25 @@ make_target() {
     "-DSPVN_SOURCE=\"$(sha256sum "${spv}" | cut -d' ' -f1)\"" -o "${native}/libdmsh_spvn.so" "${spv}" || return 1
   for module in nxaes nxyaz0; do
     "${cc[@]}" -shared -fPIC -O2 -I"${SYSROOT_PREFIX}/usr/include/python3.14" \
-      -o "${native}/_${module}.so" "${PKG_BUILD}/dm/peanuts/pack_worker/${module}.c" || return 1
+      -o "${native}/_${module}.so" "${PKG_BUILD}/engine/peanuts/pack_worker/${module}.c" || return 1
   done
-  sh "${PKG_BUILD}/dm/third_party/ooz/build.sh" "${native}/unoodle" "${cxx[@]}" || return 1
+  sh "${PKG_BUILD}/third_party/ooz/build.sh" "${native}/unoodle" "${cxx[@]}" || return 1
 
+  # The release moved 794 generated tables outside the source tree. Reuse
+  # prior local source blobs only after SHA verification; fetch missing
+  # immutable manifest blobs with upstream tables.py.
+  export DM_TABLES_STORE="${SOURCES}/${PKG_NAME}/tables"
+  python3 "${PKG_DIR}/scripts/cache_tables.py" "${PKG_BUILD}" "${SOURCES}/${PKG_NAME}" "${DM_TABLES_STORE}" || return 1
+  (cd "${PKG_BUILD}" && python3 scripts/tables.py get) || return 1
   python3 "${PKG_DIR}/scripts/stage_prepare.py" "${PKG_BUILD}" "${build_dir}/prepare" "${SOURCES}/${PKG_NAME}/runtime" || return 1
 
   profiles="${build_dir}/profiles"
   mkdir -p "${profiles}"
   while IFS= read -r game; do
     [[ "${game}" =~ ^[0-9A-F]{16}$ ]] || return 1
-    python3 "${PKG_BUILD}/dm/peanuts/profile/gen_runtime_profile.py" profile "${game}" "${profiles}/${game}.profile.bin" || return 1
-    python3 "${PKG_BUILD}/dm/peanuts/profile/gen_runtime_profile.py" seed "${game}" "${profiles}/${game}.seed" || return 1
-  done < "${PKG_BUILD}/peanuts/release-titles.txt"
+    python3 "${PKG_BUILD}/engine/peanuts/profile/gen_runtime_profile.py" profile "${game}" "${profiles}/${game}.profile.bin" || return 1
+    python3 "${PKG_BUILD}/engine/peanuts/profile/gen_runtime_profile.py" seed "${game}" "${profiles}/${game}.seed" || return 1
+  done < "${PKG_BUILD}/release/release-titles.txt"
 }
 
 makeinstall_target() {
@@ -87,7 +93,7 @@ makeinstall_target() {
   install -Dm755 "${PKG_DIR}/scripts/start_peanuts-native.sh" "${INSTALL}/usr/bin/start_peanuts-native.sh" || return 1
   mkdir -p "${INSTALL}/usr/share/peanuts-native/profiles"
   cp -a "${build_dir}/profiles/." "${INSTALL}/usr/share/peanuts-native/profiles/"
-  install -Dm644 "${PKG_BUILD}/dm/third_party/fonts/NotoSans-Regular-subset.ttf" "${INSTALL}/usr/share/peanuts-native/fonts/standard.ttf" || return 1
-  install -Dm644 "${PKG_BUILD}/dm/third_party/fonts/OFL.txt" "${INSTALL}/usr/share/peanuts-native/fonts/OFL.txt" || return 1
-  printf 'commit %s\nversion 0.2.2.1\n' "${PKG_VERSION}" > "${INSTALL}/usr/share/peanuts-native/source"
+  install -Dm644 "${PKG_BUILD}/third_party/fonts/NotoSans-Regular-subset.ttf" "${INSTALL}/usr/share/peanuts-native/fonts/standard.ttf" || return 1
+  install -Dm644 "${PKG_BUILD}/third_party/fonts/OFL.txt" "${INSTALL}/usr/share/peanuts-native/fonts/OFL.txt" || return 1
+  printf 'commit %s\nversion 0.2.3-1\n' "${PKG_VERSION}" > "${INSTALL}/usr/share/peanuts-native/source"
 }
