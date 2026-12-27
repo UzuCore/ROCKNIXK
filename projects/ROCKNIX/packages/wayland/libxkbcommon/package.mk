@@ -14,10 +14,11 @@ PKG_LONGDESC="xkbcommon is a library to handle keyboard descriptions."
 PKG_MESON_OPTS_TARGET="-Denable-docs=false"
 
 if [ "${DISPLAYSERVER}" = "x11" ]; then
+  PKG_DEPENDS_TARGET+=" libxcb"
   PKG_MESON_OPTS_TARGET+=" -Denable-x11=true \
                            -Denable-wayland=false"
 elif [ "${DISPLAYSERVER}" = "wl" ]; then
-  PKG_DEPENDS_TARGET+=" wayland wayland-protocols"
+  PKG_DEPENDS_TARGET+=" libxcb wayland wayland-protocols"
   PKG_MESON_OPTS_TARGET+=" -Denable-x11=true \
                            -Denable-wayland=true \
                            -Dxkb-config-root=/usr/share/X11/xkb"
