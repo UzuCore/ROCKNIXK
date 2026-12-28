@@ -19,6 +19,8 @@ PKG_TOOLCHAIN="manual"
 # Qt6 + Vulkan + ffmpeg are already part of every ROCKNIX image that ships a
 # standalone Switch emulator, so reuse the same dependency set as eden-sa.
 PKG_DEPENDS_TARGET="toolchain llvm:host SDL3 boost libevdev libdrm ffmpeg zlib zstd opus alsa-lib qt6 libfmt"
+# Use a checksum-pinned, mirrorable data archive instead of a configure-time download.
+PKG_DEPENDS_UNPACK="nx-tzdb"
 
 if [ ! "${OPENGL}" = "no" ]; then
   PKG_DEPENDS_TARGET+=" ${OPENGL} glu libglvnd"
@@ -126,6 +128,7 @@ make_target() {
     -DCMAKE_RANLIB="${LICHII_LLVM_BIN}/llvm-ranlib"
     -DCMAKE_NM="${LICHII_LLVM_BIN}/llvm-nm"
 
+    -DYUZU_TZDB_PATH="$(get_build_dir nx-tzdb)"
     -DYUZU_BUILD_PRESET=custom
     -DENABLE_QT_TRANSLATION=ON
     -DUSE_DISCORD_PRESENCE=OFF
