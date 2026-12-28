@@ -13,7 +13,7 @@ PKG_TOOLCHAIN="manual"
 make_target() {
   local build_dir clang_flags game profiles module
   build_dir="${PKG_BUILD}/.${TARGET_NAME}"
-  clang_flags="$(printf '%s\n' "${CFLAGS}" | sed -E 's/(^|[[:space:]])-mabi=lp64([[:space:]]|$)/ /g')"
+  clang_flags="$(printf '%s\n' "${CFLAGS}" | sed -E 's/(^|[[:space:]])-mabi=lp64([[:space:]]|$)/ /g; s/(-mtune=[a-zA-Z0-9_-]+)[.][a-zA-Z0-9_.-]+/\1/g')"
   local -a cross_opts=(
     -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \

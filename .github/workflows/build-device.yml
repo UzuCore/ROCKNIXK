@@ -54,7 +54,7 @@ jobs:
     needs:
       - build-aarch64-toolchain
       - build-arm
-    if: ${{ always() && !cancelled() && needs.build-aarch64-toolchain.result == 'success' && (inputs.DEVICE == 'SM8650' || inputs.DEVICE == 'SM8750' || needs.build-arm.result == 'success') }}
+    if: ${{ always() && !cancelled() && needs.build-aarch64-toolchain.result == 'success' && (inputs.DEVICE == 'SM7675' || inputs.DEVICE == 'SM8650' || inputs.DEVICE == 'SM8750' || needs.build-arm.result == 'success') }}
     uses: ./.github/workflows/build-aarch64.yml
     secrets: inherit
     with:
